@@ -242,12 +242,13 @@ function Rotunda() {
         return isCut(a) ? null : <Column key={i} a={a} />
       })}
       {/* cornice (back half only, cutaway) */}
-      <mesh position={[0, WALL_H, 0]} rotation={[Math.PI / 2, 0, (-CUT_TO * Math.PI) / 180]}>
+      {/* rotation -90° on X maps the torus angle t to our polar angle a = t, so the arc starts at CUT_TO */}
+      <mesh position={[0, WALL_H, 0]} rotation={[-Math.PI / 2, 0, (CUT_TO * Math.PI) / 180]}>
         <torusGeometry args={[R - 0.5, 0.45, 8, 96, ((360 - (CUT_TO - CUT_FROM)) * Math.PI) / 180]} />
         <meshStandardMaterial {...MARBLE_DARK} />
       </mesh>
       {/* low marble rim where the wall is cut away */}
-      <mesh position={[0, 0.25, 0]} rotation={[Math.PI / 2, 0, (-CUT_FROM * Math.PI) / 180 - ((CUT_TO - CUT_FROM) * Math.PI) / 180]}>
+      <mesh position={[0, 0.25, 0]} rotation={[-Math.PI / 2, 0, (CUT_FROM * Math.PI) / 180]}>
         <torusGeometry args={[R - 0.3, 0.3, 6, 64, ((CUT_TO - CUT_FROM) * Math.PI) / 180]} />
         <meshStandardMaterial {...MARBLE_DARK} />
       </mesh>
