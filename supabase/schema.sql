@@ -1,0 +1,41 @@
+-- Musée des Futurs — Supabase schema (free tier).
+-- Run this in the Supabase dashboard: SQL Editor → New query → paste → Run.
+-- Then: Database → Replication (or Publications) → enable Realtime on the "runs" table.
+
+create table if not exists public.choice_events (
+  id bigint generated always as identity primary key,
+  room_id text not null check (room_id in ('sante', 'planete', 'espace', 'societe')),
+  door_year int not null check (door_year in (2030, 2035, 2040)),
+  prev_good boolean,
+  choice text not null check (choice in ('A', 'B')),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.runs (
+  id bigint generated always as identity primary key,
+  room_id text not null check (room_id in ('sante', 'planete', 'espace', 'societe')),
+  choices text[] not null check (array_length(choices, 1) = 3),
+  score int not null check (score between 0 and 3),
+  ending_id text not null check (char_length(ending_id) < 40),
+  created_at timestamptz not null default now()
+);
+
+-- Anonymous visitors can insert and read, never update or delete.
+alter table public.choice_events enable row level security;
+alter table public.runs enable row level security;
+
+create policy "anon insert choices" on public.choice_events for insert to anon with check (true);
+create policy "anon read choices" on public.choice_events for select to anon using (true);
+create policy "anon insert runs" on public.runs for insert to anon with check (true);
+create policy "anon read runs" on public.runs for select to anon using (true);
+
+-- "X% des visiteurs ont choisi ce futur"
+create or replace view public.choice_stats
+with (security_invoker = true) as
+select room_id, door_year, prev_good, choice, count(*) as total
+from public.choice_events
+group by room_id, door_year, prev_good, choice;
+
+grant select on public.choice_stats to anon;
+
+alter publication supabase_realtime add table public.runs;

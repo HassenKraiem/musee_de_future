@@ -1,0 +1,201 @@
+{
+  "id": "espace",
+  "title": "Espace",
+  "emoji": "🚀",
+  "color": "#7c8cff",
+  "tagline": "Explorer, comprendre, protéger",
+  "intro": {
+    "range": "2006 – 2026",
+    "scenes": [
+      {
+        "year": "2015",
+        "title": "La fusée qui revient",
+        "text": "Pour la première fois, le premier étage d'une fusée orbitale revient se poser à la verticale après un lancement. Les fusées réutilisables font baisser le coût de l'accès à l'espace."
+      },
+      {
+        "year": "2015",
+        "title": "Le cœur de Pluton",
+        "text": "Après neuf ans de voyage, la sonde New Horizons survole Pluton et révèle un immense glacier en forme de cœur."
+      },
+      {
+        "year": "2019",
+        "title": "Le premier portrait d'un trou noir",
+        "text": "Huit radiotélescopes répartis sur la Terre, réunis en un télescope virtuel, photographient l'ombre du trou noir de la galaxie M87."
+      },
+      {
+        "year": "2021",
+        "title": "Voler sur Mars",
+        "text": "Le petit hélicoptère Ingenuity réalise le premier vol motorisé sur une autre planète. Prévu pour 5 vols, il en effectuera 72."
+      },
+      {
+        "year": "2022",
+        "title": "Dévier un astéroïde",
+        "text": "Le télescope James Webb livre ses premières images de l'Univers lointain, et la mission DART modifie volontairement l'orbite d'un astéroïde : une première pour la défense planétaire."
+      }
+    ],
+    "hook": "Malgré des évènements parfois terribles, l'Humanité a trouvé une solution pour explorer les étoiles ensemble… Et toi, sauras-tu faire de même ?"
+  },
+  "doors": [
+    {
+      "year": 2030,
+      "variants": [
+        {
+          "when": { "prevGood": null },
+          "glitch": "En 2030, la première base lunaire est construite par {0} pour {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["une coopération de 40 pays", "la science et la paix"],
+              "good": true,
+              "outcome": {
+                "title": "Une Lune pour tous",
+                "text": "Astronautes de tous les continents partagent la même base au pôle Sud lunaire. On y étudie l'Univers et on y apprend à vivre loin de la Terre."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["une seule entreprise", "s'approprier les ressources lunaires"],
+              "good": false,
+              "outcome": {
+                "title": "La Lune privatisée",
+                "text": "Une entreprise revendique les cratères de glace d'eau. Les tensions montent entre puissances spatiales."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2035,
+      "variants": [
+        {
+          "when": { "prevGood": true },
+          "glitch": "En 2035, {0} annonce {1} sur une exoplanète.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["une vidéo virale truquée", "la découverte d'« extraterrestres »"],
+              "good": false,
+              "outcome": {
+                "title": "L'infox cosmique",
+                "text": "Une fausse découverte fait le tour du monde en quelques heures. Quand la vraie science parle, plus personne ne la croit."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["un télescope spatial international", "des traces d'oxygène et de vapeur d'eau"],
+              "good": true,
+              "outcome": {
+                "title": "Peut-être pas seuls",
+                "text": "Une planète rocheuse, à quelques dizaines d'années-lumière, présente une atmosphère qui pourrait abriter la vie. L'Humanité regarde le ciel autrement."
+              }
+            }
+          ]
+        },
+        {
+          "when": { "prevGood": false },
+          "glitch": "En 2035, l'orbite terrestre est saturée de débris : il faut {0} grâce à {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["nettoyer le ciel", "un traité mondial et des satellites éboueurs"],
+              "good": true,
+              "outcome": {
+                "title": "Un ciel propre",
+                "text": "Des satellites éboueurs capturent les anciens débris, et chaque nouveau lancement doit prévoir sa fin de vie. L'orbite redevient sûre."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["lancer toujours plus de satellites", "des fusées toujours moins chères"],
+              "good": false,
+              "outcome": {
+                "title": "L'effet Kessler",
+                "text": "Une collision en entraîne une autre, puis des milliers. Pendant des mois, GPS et prévisions météo deviennent peu fiables."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2040,
+      "variants": [
+        {
+          "when": { "prevGood": true },
+          "glitch": "En 2040, les premiers humains marchent sur {0} grâce à {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["Mars", "une course au drapeau précipitée"],
+              "good": false,
+              "outcome": {
+                "title": "Le prix de la vitesse",
+                "text": "La mission décolle trop tôt. Une panne force l'équipage à rentrer de justesse, sain et sauf, mais le programme est gelé pour des années."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["Mars", "une mission internationale"],
+              "good": true,
+              "outcome": {
+                "title": "Un pas sur Mars",
+                "text": "Six astronautes de six pays posent le pied sur la planète rouge. Huit milliards de personnes regardent la scène en direct."
+              }
+            }
+          ]
+        },
+        {
+          "when": { "prevGood": false },
+          "glitch": "En 2040, un astéroïde menace la Terre : {0} décide de {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["une agence spatiale mondiale", "le dévier, comme DART en 2022"],
+              "good": true,
+              "outcome": {
+                "title": "La Terre protégée",
+                "text": "Repéré dix ans à l'avance, l'astéroïde est doucement poussé hors de sa trajectoire. L'Humanité vient de se protéger elle-même."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["chaque pays", "agir seul"],
+              "good": false,
+              "outcome": {
+                "title": "La panique",
+                "text": "Les missions se contredisent et arrivent trop tard. L'astéroïde est dévié de justesse, mais des fragments tombent dans l'océan."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "score": 3,
+      "id": "espace-or",
+      "title": "Âge d'or : une Humanité parmi les étoiles",
+      "text": "En 2046, une base lunaire partagée, des pas sur Mars et peut-être une vie ailleurs : l'espace est devenu l'aventure commune de toute l'Humanité. Ton futur entre au musée !"
+    },
+    {
+      "score": 2,
+      "id": "espace-fragile",
+      "title": "Réussite fragile : les pionniers",
+      "text": "En 2046, l'exploration avance, entre exploits et rivalités. Le rêve spatial reste vivant, mais il faudra encore apprendre à le partager."
+    },
+    {
+      "score": 1,
+      "id": "espace-resilience",
+      "title": "Résilience : les yeux vers le ciel",
+      "text": "En 2046, après des erreurs coûteuses, les nations ont appris à coopérer pour protéger la Terre depuis l'espace. Le voyage vers les étoiles peut reprendre."
+    },
+    {
+      "score": 0,
+      "id": "espace-efface",
+      "title": "Souvenirs effacés…",
+      "text": "Ce futur se brouille et disparaît. Ce n'est pas celui que tu as vu en 2046 : l'Humanité y avait trouvé une autre voie. Retente ta chance pour la retrouver."
+    }
+  ]
+}

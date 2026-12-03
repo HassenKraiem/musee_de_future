@@ -1,0 +1,201 @@
+{
+  "id": "societe",
+  "title": "Société & Numérique",
+  "emoji": "💡",
+  "color": "#ffc83d",
+  "tagline": "Connecter, partager, décider ensemble",
+  "intro": {
+    "range": "2006 – 2026",
+    "scenes": [
+      {
+        "year": "2007",
+        "title": "Internet dans la poche",
+        "text": "L'arrivée des smartphones tactiles met Internet, un appareil photo et une carte du monde dans la poche de milliards de personnes."
+      },
+      {
+        "year": "2016",
+        "title": "La machine qui a appris à jouer",
+        "text": "Le programme AlphaGo bat Lee Sedol, l'un des meilleurs joueurs de go du monde, un jeu que l'on pensait trop intuitif pour une machine."
+      },
+      {
+        "year": "2018",
+        "title": "Nos données nous appartiennent",
+        "text": "L'Union européenne applique le RGPD : chaque citoyen gagne des droits sur ses données personnelles. Le texte inspirera des lois partout dans le monde."
+      },
+      {
+        "year": "2022",
+        "title": "L'IA pour tout le monde",
+        "text": "Les IA génératives, capables d'écrire, de traduire et de créer des images, deviennent accessibles au grand public et changent l'école, le travail et la création."
+      },
+      {
+        "year": "2023",
+        "title": "Deux humains sur trois connectés",
+        "text": "Selon l'Union internationale des télécommunications, environ 67 % de la population mondiale utilise désormais Internet."
+      }
+    ],
+    "hook": "Malgré des évènements parfois terribles, l'Humanité a trouvé une solution pour mettre la technologie au service de tous… Et toi, sauras-tu faire de même ?"
+  },
+  "doors": [
+    {
+      "year": 2030,
+      "variants": [
+        {
+          "when": { "prevGood": null },
+          "glitch": "En 2030, l'intelligence artificielle est {0} et sert surtout à {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["contrôlée par trois entreprises", "capter notre attention"],
+              "good": false,
+              "outcome": {
+                "title": "L'économie de l'attention",
+                "text": "Des fils d'actualité parfaitement addictifs occupent huit heures par jour. Tout le monde est connecté, et pourtant chacun se sent seul."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["ouverte et transparente", "traduire instantanément toutes les langues"],
+              "good": true,
+              "outcome": {
+                "title": "Babel réparée",
+                "text": "Plus de 7 000 langues traduites en temps réel, même les plus rares. Les élèves du monde entier apprennent ensemble, chacun dans sa langue."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2035,
+      "variants": [
+        {
+          "when": { "prevGood": true },
+          "glitch": "En 2035, chaque citoyen peut {0} grâce à {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["proposer et voter des lois", "une plateforme publique et sécurisée"],
+              "good": true,
+              "outcome": {
+                "title": "La démocratie augmentée",
+                "text": "Assemblées citoyennes tirées au sort, propositions ouvertes, votes vérifiables : les citoyens participent comme jamais aux décisions."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["être noté en permanence", "un « score social »"],
+              "good": false,
+              "outcome": {
+                "title": "La note sociale",
+                "text": "Chaque geste est noté : un retard, un avis, un ami « mal choisi ». Les gens n'osent plus rien dire."
+              }
+            }
+          ]
+        },
+        {
+          "when": { "prevGood": false },
+          "glitch": "En 2035, après {0}, le monde adopte {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["une vague de deepfakes", "la censure automatique de tout contenu douteux"],
+              "good": false,
+              "outcome": {
+                "title": "Le grand filtre",
+                "text": "Des algorithmes suppriment tout ce qui « pourrait » être faux, y compris l'humour, l'art et les opinions dérangeantes."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["une vague de deepfakes", "un label mondial d'authenticité des contenus"],
+              "good": true,
+              "outcome": {
+                "title": "La vérité certifiée",
+                "text": "Photos et vidéos portent une signature vérifiable de leur origine, et l'éducation aux médias devient une matière à l'école. Les infox perdent du terrain."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2040,
+      "variants": [
+        {
+          "when": { "prevGood": true },
+          "glitch": "En 2040, Internet atteint {0} grâce à {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["100 % de l'Humanité", "des data centers qui assèchent les rivières"],
+              "good": false,
+              "outcome": {
+                "title": "Le coût caché",
+                "text": "Tout le monde est connecté, mais les serveurs engloutissent l'eau et l'électricité de régions entières."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["100 % de l'Humanité", "des réseaux communautaires et sobres"],
+              "good": true,
+              "outcome": {
+                "title": "Tous connectés, sobrement",
+                "text": "Des réseaux locaux, des appareils réparables qui durent vingt ans, des sites légers : le numérique devient un bien commun respectueux de la planète."
+              }
+            }
+          ]
+        },
+        {
+          "when": { "prevGood": false },
+          "glitch": "En 2040, {0} nous rendent {1}.",
+          "choices": [
+            {
+              "id": "A",
+              "fills": ["des lois sur le droit à la déconnexion", "du temps libre"],
+              "good": true,
+              "outcome": {
+                "title": "Le temps retrouvé",
+                "text": "Notifications limitées, semaine de quatre jours, écrans éteints le soir : les gens se retrouvent, lisent, créent et prennent soin les uns des autres."
+              }
+            },
+            {
+              "id": "B",
+              "fills": ["des implants cérébraux publicitaires", "nos pensées rentables"],
+              "good": false,
+              "outcome": {
+                "title": "Le cerveau sponsorisé",
+                "text": "Des publicités s'invitent jusque dans les rêves. Une génération se bat pour reprendre le contrôle de sa propre tête."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "score": 3,
+      "id": "societe-or",
+      "title": "Âge d'or : la société du savoir partagé",
+      "text": "En 2046, la technologie libère au lieu d'enfermer : savoir accessible à tous, démocratie vivante, numérique sobre. Ton futur entre au musée !"
+    },
+    {
+      "score": 2,
+      "id": "societe-fragile",
+      "title": "Réussite fragile : un monde connecté",
+      "text": "En 2046, les outils numériques ont transformé la vie de chacun. Certains excès demeurent, mais les citoyens ont appris à garder le contrôle."
+    },
+    {
+      "score": 1,
+      "id": "societe-resilience",
+      "title": "Résilience : reprendre la main",
+      "text": "En 2046, après des années de dérives, une génération a reconstruit un numérique plus humain, ligne de code après ligne de code."
+    },
+    {
+      "score": 0,
+      "id": "societe-efface",
+      "title": "Souvenirs effacés…",
+      "text": "Ce futur se brouille et disparaît. Ce n'est pas celui que tu as vu en 2046 : l'Humanité y avait trouvé une autre voie. Retente ta chance pour la retrouver."
+    }
+  ]
+}
