@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { setSoundEnabled } from './sound'
 
 export interface Settings {
   reducedMotion: boolean
@@ -6,6 +7,7 @@ export interface Settings {
   dyslexiaFont: boolean
   textScale: 1 | 1.25 | 1.5
   narration: boolean
+  sound: boolean
   /** Show the 3D museum. Turned off automatically when WebGL is unavailable. */
   mode3d: boolean
 }
@@ -29,6 +31,7 @@ function defaults(): Settings {
     dyslexiaFont: false,
     textScale: 1,
     narration: false,
+    sound: true,
     mode3d: hasWebGL() && !reducedMotion,
   }
 }
@@ -65,6 +68,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       // Ignore: settings just won't persist.
     }
     if (!settings.narration) window.speechSynthesis?.cancel()
+    setSoundEnabled(settings.sound)
   }, [settings])
 
   const update = (patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch }))

@@ -25,3 +25,6 @@ dist-ssr
 
 .env
 .env.local
+
+# Placeholder art (commercial game art, local development only — never publish)
+public/scenes/placeholder/

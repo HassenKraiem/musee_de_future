@@ -30,6 +30,9 @@ export interface IntroScene {
   year: string
   title: string
   text: string
+  /** Real archive photo (see src/content/credits.json for license and author). */
+  image?: string
+  alt?: string
 }
 
 export interface Ending {

@@ -10,27 +10,37 @@
       {
         "year": "2015",
         "title": "La fusée qui revient",
-        "text": "Pour la première fois, le premier étage d'une fusée orbitale revient se poser à la verticale après un lancement. Les fusées réutilisables font baisser le coût de l'accès à l'espace."
+        "text": "Pour la première fois, le premier étage d'une fusée orbitale revient se poser à la verticale après un lancement. Les fusées réutilisables font baisser le coût de l'accès à l'espace.",
+        "image": "/images/past/espace-1.jpg",
+        "alt": "Le premier étage d'une fusée Falcon 9 se posant de nuit sur sa zone d'atterrissage"
       },
       {
         "year": "2015",
         "title": "Le cœur de Pluton",
-        "text": "Après neuf ans de voyage, la sonde New Horizons survole Pluton et révèle un immense glacier en forme de cœur."
+        "text": "Après neuf ans de voyage, la sonde New Horizons survole Pluton et révèle un immense glacier en forme de cœur.",
+        "image": "/images/past/espace-2.jpg",
+        "alt": "Pluton en couleurs réelles, avec son glacier en forme de cœur"
       },
       {
         "year": "2019",
         "title": "Le premier portrait d'un trou noir",
-        "text": "Huit radiotélescopes répartis sur la Terre, réunis en un télescope virtuel, photographient l'ombre du trou noir de la galaxie M87."
+        "text": "Huit radiotélescopes répartis sur la Terre, réunis en un télescope virtuel, photographient l'ombre du trou noir de la galaxie M87.",
+        "image": "/images/past/espace-3.jpg",
+        "alt": "Première image d'un trou noir : un anneau orange lumineux autour d'une ombre"
       },
       {
         "year": "2021",
         "title": "Voler sur Mars",
-        "text": "Le petit hélicoptère Ingenuity réalise le premier vol motorisé sur une autre planète. Prévu pour 5 vols, il en effectuera 72."
+        "text": "Le petit hélicoptère Ingenuity réalise le premier vol motorisé sur une autre planète. Prévu pour 5 vols, il en effectuera 72.",
+        "image": "/images/past/espace-4.jpg",
+        "alt": "L'hélicoptère Ingenuity posé sur le sol de Mars"
       },
       {
         "year": "2022",
         "title": "Dévier un astéroïde",
-        "text": "Le télescope James Webb livre ses premières images de l'Univers lointain, et la mission DART modifie volontairement l'orbite d'un astéroïde : une première pour la défense planétaire."
+        "text": "Le télescope James Webb livre ses premières images de l'Univers lointain, et la mission DART modifie volontairement l'orbite d'un astéroïde : une première pour la défense planétaire.",
+        "image": "/images/past/espace-5.jpg",
+        "alt": "Les « falaises cosmiques » de la nébuleuse de la Carène photographiées par le télescope James Webb"
       }
     ],
     "hook": "Malgré des évènements parfois terribles, l'Humanité a trouvé une solution pour explorer les étoiles ensemble… Et toi, sauras-tu faire de même ?"
@@ -40,12 +50,17 @@
       "year": 2030,
       "variants": [
         {
-          "when": { "prevGood": null },
+          "when": {
+            "prevGood": null
+          },
           "glitch": "En 2030, la première base lunaire est construite par {0} pour {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["une coopération de 40 pays", "la science et la paix"],
+              "fills": [
+                "une coopération de 40 pays",
+                "la science et la paix"
+              ],
               "good": true,
               "outcome": {
                 "title": "Une Lune pour tous",
@@ -54,7 +69,10 @@
             },
             {
               "id": "B",
-              "fills": ["une seule entreprise", "s'approprier les ressources lunaires"],
+              "fills": [
+                "une seule entreprise",
+                "s'approprier les ressources lunaires"
+              ],
               "good": false,
               "outcome": {
                 "title": "La Lune privatisée",
@@ -69,12 +87,17 @@
       "year": 2035,
       "variants": [
         {
-          "when": { "prevGood": true },
+          "when": {
+            "prevGood": true
+          },
           "glitch": "En 2035, {0} annonce {1} sur une exoplanète.",
           "choices": [
             {
               "id": "A",
-              "fills": ["une vidéo virale truquée", "la découverte d'« extraterrestres »"],
+              "fills": [
+                "une vidéo virale truquée",
+                "la découverte d'« extraterrestres »"
+              ],
               "good": false,
               "outcome": {
                 "title": "L'infox cosmique",
@@ -83,7 +106,10 @@
             },
             {
               "id": "B",
-              "fills": ["un télescope spatial international", "des traces d'oxygène et de vapeur d'eau"],
+              "fills": [
+                "un télescope spatial international",
+                "des traces d'oxygène et de vapeur d'eau"
+              ],
               "good": true,
               "outcome": {
                 "title": "Peut-être pas seuls",
@@ -93,12 +119,17 @@
           ]
         },
         {
-          "when": { "prevGood": false },
+          "when": {
+            "prevGood": false
+          },
           "glitch": "En 2035, l'orbite terrestre est saturée de débris : il faut {0} grâce à {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["nettoyer le ciel", "un traité mondial et des satellites éboueurs"],
+              "fills": [
+                "nettoyer le ciel",
+                "un traité mondial et des satellites éboueurs"
+              ],
               "good": true,
               "outcome": {
                 "title": "Un ciel propre",
@@ -107,7 +138,10 @@
             },
             {
               "id": "B",
-              "fills": ["lancer toujours plus de satellites", "des fusées toujours moins chères"],
+              "fills": [
+                "lancer toujours plus de satellites",
+                "des fusées toujours moins chères"
+              ],
               "good": false,
               "outcome": {
                 "title": "L'effet Kessler",
@@ -122,12 +156,17 @@
       "year": 2040,
       "variants": [
         {
-          "when": { "prevGood": true },
+          "when": {
+            "prevGood": true
+          },
           "glitch": "En 2040, les premiers humains marchent sur {0} grâce à {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["Mars", "une course au drapeau précipitée"],
+              "fills": [
+                "Mars",
+                "une course au drapeau précipitée"
+              ],
               "good": false,
               "outcome": {
                 "title": "Le prix de la vitesse",
@@ -136,7 +175,10 @@
             },
             {
               "id": "B",
-              "fills": ["Mars", "une mission internationale"],
+              "fills": [
+                "Mars",
+                "une mission internationale"
+              ],
               "good": true,
               "outcome": {
                 "title": "Un pas sur Mars",
@@ -146,12 +188,17 @@
           ]
         },
         {
-          "when": { "prevGood": false },
+          "when": {
+            "prevGood": false
+          },
           "glitch": "En 2040, un astéroïde menace la Terre : {0} décide de {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["une agence spatiale mondiale", "le dévier, comme DART en 2022"],
+              "fills": [
+                "une agence spatiale mondiale",
+                "le dévier, comme DART en 2022"
+              ],
               "good": true,
               "outcome": {
                 "title": "La Terre protégée",
@@ -160,7 +207,10 @@
             },
             {
               "id": "B",
-              "fills": ["chaque pays", "agir seul"],
+              "fills": [
+                "chaque pays",
+                "agir seul"
+              ],
               "good": false,
               "outcome": {
                 "title": "La panique",

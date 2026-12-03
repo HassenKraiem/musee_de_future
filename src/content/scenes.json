@@ -1,0 +1,383 @@
+{
+  "_help": "Each scene: image, alt text, positions in % of the image (x from left, y from top). Keep clickable objects between y 30% and 70% on square images (the screen crops top and bottom). rays = sunbeams (angle in degrees, 0 = straight down), lights = glowing sources that flicker, papers = area where loose pages flutter. placeholder: true shows a 'temporary image' badge.",
+  "attic": {
+    "image": "/scenes/placeholder/study.webp",
+    "placeholder": true,
+    "alt": "Un grenier-bureau encombré de livres, une horloge comtoise, un bureau couvert de cartes et une fenêtre baignée de soleil.",
+    "rays": [
+      {
+        "x": 86,
+        "y": 22,
+        "angle": 52,
+        "width": 34,
+        "length": 120
+      }
+    ],
+    "lights": [
+      {
+        "x": 62,
+        "y": 55,
+        "r": 9,
+        "color": "#ffcf7a"
+      }
+    ],
+    "papers": null
+  },
+  "lobby": {
+    "image": "/scenes/lobby.webp",
+    "anchorY": 72,
+    "alt": "La rotonde du Musée des Futurs : une coupole de verre, un immense portail temporel tourbillonnant au centre, des pupitres de chercheurs en cercle et quatre arches menant aux salles.",
+    "rays": [
+      {
+        "x": 50,
+        "y": 0,
+        "angle": 0,
+        "width": 30,
+        "length": 45
+      }
+    ],
+    "lights": [
+      {
+        "x": 50,
+        "y": 56,
+        "r": 22,
+        "color": "#a8e4ff"
+      },
+      {
+        "x": 50,
+        "y": 73,
+        "r": 10,
+        "color": "#9fe8ff"
+      },
+      {
+        "x": 7,
+        "y": 63,
+        "r": 3,
+        "color": "#ffcf7a"
+      },
+      {
+        "x": 21,
+        "y": 63,
+        "r": 3,
+        "color": "#ffcf7a"
+      },
+      {
+        "x": 79,
+        "y": 63,
+        "r": 3,
+        "color": "#ffcf7a"
+      },
+      {
+        "x": 93,
+        "y": 63,
+        "r": 3,
+        "color": "#ffcf7a"
+      }
+    ],
+    "papers": null,
+    "overlays": [
+      {
+        "image": "/scenes/portal.webp",
+        "x": 50,
+        "y": 55.5,
+        "w": 33,
+        "spin": 60
+      }
+    ],
+    "walk": {
+      "y": 89,
+      "yMin": 74,
+      "h": 17,
+      "far": 0.62,
+      "min": 8,
+      "max": 92,
+      "start": 50,
+      "startY": 86
+    },
+    "doors": {
+      "sante": {
+        "x": 12,
+        "y": 66
+      },
+      "planete": {
+        "x": 26,
+        "y": 65
+      },
+      "espace": {
+        "x": 75,
+        "y": 65
+      },
+      "societe": {
+        "x": 89,
+        "y": 66
+      }
+    }
+  },
+  "rooms": {
+    "sante": {
+      "image": "/scenes/placeholder/sante.jpg",
+      "placeholder": true,
+      "alt": "L'Académie de la Santé : une grande salle sous une verrière, des cuves de verre lumineuses contenant des spécimens et un corps humain, des pupitres de chercheurs.",
+      "rays": [
+        {
+          "x": 52,
+          "y": 2,
+          "angle": 0,
+          "width": 34,
+          "length": 60
+        }
+      ],
+      "lights": [
+        {
+          "x": 53,
+          "y": 48,
+          "r": 11,
+          "color": "#9fdcff"
+        },
+        {
+          "x": 13,
+          "y": 64,
+          "r": 7,
+          "color": "#9fdcff"
+        },
+        {
+          "x": 91,
+          "y": 63,
+          "r": 7,
+          "color": "#9fdcff"
+        },
+        {
+          "x": 28,
+          "y": 47,
+          "r": 5,
+          "color": "#9fdcff"
+        }
+      ],
+      "papers": null,
+      "objects": {
+        "intro": {
+          "x": 13,
+          "y": 64,
+          "label": "La vitrine des découvertes"
+        },
+        "0": {
+          "x": 28,
+          "y": 47,
+          "label": "Le caisson de verre"
+        },
+        "1": {
+          "x": 53,
+          "y": 50,
+          "label": "La colonne centrale"
+        },
+        "2": {
+          "x": 91,
+          "y": 62,
+          "label": "Le corps de verre"
+        },
+        "ending": {
+          "x": 52,
+          "y": 31,
+          "label": "La coupole sur 2046"
+        }
+      },
+      "walk": {
+        "y": 77,
+        "yMin": 64,
+        "h": 18,
+        "far": 0.65,
+        "min": 6,
+        "max": 94,
+        "start": 50
+      }
+    },
+    "planete": {
+      "image": "/scenes/placeholder/planete.jpg",
+      "placeholder": true,
+      "alt": "La serre de la Planète : un dôme de verre abritant un arbre, une végétation luxuriante, un bassin et le soleil qui traverse la verrière.",
+      "rays": [
+        {
+          "x": 73,
+          "y": 6,
+          "angle": 38,
+          "width": 30,
+          "length": 110
+        },
+        {
+          "x": 68,
+          "y": 4,
+          "angle": 26,
+          "width": 16,
+          "length": 90
+        }
+      ],
+      "lights": [
+        {
+          "x": 73,
+          "y": 12,
+          "r": 15,
+          "color": "#fff0b8"
+        }
+      ],
+      "papers": null,
+      "objects": {
+        "intro": {
+          "x": 40,
+          "y": 38,
+          "label": "L'arbre-mémoire"
+        },
+        "0": {
+          "x": 60,
+          "y": 72,
+          "label": "Le parterre de fleurs"
+        },
+        "1": {
+          "x": 86,
+          "y": 60,
+          "label": "La forêt tropicale"
+        },
+        "2": {
+          "x": 18,
+          "y": 72,
+          "label": "Le bassin"
+        },
+        "ending": {
+          "x": 72,
+          "y": 16,
+          "label": "Le ciel de 2046"
+        }
+      },
+      "walk": {
+        "y": 95,
+        "yMin": 78,
+        "h": 27,
+        "far": 0.62,
+        "min": 6,
+        "max": 94,
+        "start": 45
+      }
+    },
+    "espace": {
+      "image": "/scenes/placeholder/espace.jpg",
+      "placeholder": true,
+      "alt": "Le planétarium de l'Espace : une coupole étoilée remplie de planètes suspendues, un soleil au centre, des télescopes et un globe céleste sur un sol en damier.",
+      "rays": [
+        {
+          "x": 52,
+          "y": 22,
+          "angle": 0,
+          "width": 22,
+          "length": 60
+        }
+      ],
+      "lights": [
+        {
+          "x": 52,
+          "y": 20,
+          "r": 12,
+          "color": "#fff2b0"
+        },
+        {
+          "x": 37,
+          "y": 63,
+          "r": 5,
+          "color": "#cfe0ff"
+        }
+      ],
+      "papers": null,
+      "objects": {
+        "intro": {
+          "x": 37,
+          "y": 64,
+          "label": "Le globe céleste"
+        },
+        "0": {
+          "x": 19,
+          "y": 37,
+          "label": "Les anneaux de Saturne"
+        },
+        "1": {
+          "x": 78,
+          "y": 66,
+          "label": "La lunette"
+        },
+        "2": {
+          "x": 56,
+          "y": 58,
+          "label": "Le grand télescope"
+        },
+        "ending": {
+          "x": 52,
+          "y": 22,
+          "label": "Le soleil de 2046"
+        }
+      },
+      "walk": {
+        "y": 94,
+        "yMin": 82,
+        "h": 26,
+        "far": 0.65,
+        "min": 6,
+        "max": 94,
+        "start": 45
+      }
+    },
+    "societe": {
+      "image": "/scenes/placeholder/societe.jpg",
+      "placeholder": true,
+      "alt": "La galerie Société & Numérique : un hall immense avec des hologrammes flottants, des écrans géants, des vitrines et des cercles de lumière au sol où circulent des visiteurs.",
+      "rays": [],
+      "lights": [
+        {
+          "x": 72,
+          "y": 32,
+          "r": 13,
+          "color": "#7cf0ff"
+        },
+        {
+          "x": 21,
+          "y": 35,
+          "r": 9,
+          "color": "#ff9ae0"
+        }
+      ],
+      "papers": null,
+      "objects": {
+        "intro": {
+          "x": 42,
+          "y": 55,
+          "label": "La galerie des archives"
+        },
+        "0": {
+          "x": 21,
+          "y": 36,
+          "label": "L'hologramme"
+        },
+        "1": {
+          "x": 86,
+          "y": 60,
+          "label": "Le mur d'écrans"
+        },
+        "2": {
+          "x": 57,
+          "y": 63,
+          "label": "Le cercle de lumière"
+        },
+        "ending": {
+          "x": 72,
+          "y": 38,
+          "label": "La spirale de données"
+        }
+      },
+      "walk": {
+        "y": 77,
+        "yMin": 62,
+        "h": 16,
+        "far": 0.6,
+        "min": 6,
+        "max": 94,
+        "start": 50
+      }
+    }
+  }
+}

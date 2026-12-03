@@ -1,0 +1,203 @@
+{
+  "history": {
+    "stations": [
+      {
+        "kind": "plaque",
+        "kicker": "Salle 1 · 2006 – 2026",
+        "title": "Vingt ans de réussites",
+        "text": "Avant de repartir vers 2046, souviens-toi d'où nous venons. En vingt ans, la science et la technologie ont transformé la vie de milliards de personnes."
+      },
+      {
+        "kind": "artifact",
+        "artifact": "crt",
+        "kicker": "2006",
+        "title": "L'ordinateur familial",
+        "text": "En 2006, Internet se consulte surtout sur un gros ordinateur, à la maison. Moins d'une personne sur cinq dans le monde est connectée."
+      },
+      {
+        "kind": "artifact",
+        "artifact": "phone",
+        "event": "2007-iphone",
+        "kicker": "2007",
+        "title": "Internet dans la poche",
+        "text": "Les smartphones tactiles mettent Internet, un appareil photo et une carte du monde dans la poche de milliards de personnes."
+      },
+      {
+        "kind": "photo",
+        "event": "2012-crispr",
+        "kicker": "2012",
+        "title": "Les ciseaux de l'ADN",
+        "text": "Emmanuelle Charpentier et Jennifer Doudna décrivent CRISPR-Cas9, un outil pour corriger l'ADN. Prix Nobel de chimie en 2020."
+      },
+      {
+        "kind": "photo",
+        "event": "2015-accord-de-paris",
+        "kicker": "2015",
+        "title": "Le monde s'unit pour le climat",
+        "text": "Avec l'Accord de Paris, presque tous les pays s'engagent à limiter le réchauffement bien en dessous de 2 °C."
+      },
+      {
+        "kind": "photo",
+        "event": "2020-vaccins-arn",
+        "kicker": "2020",
+        "title": "La science face à la pandémie",
+        "text": "Face au Covid-19, des vaccins à ARN messager sont mis au point en moins d'un an, fruit de trente ans de recherche."
+      },
+      {
+        "kind": "artifact",
+        "artifact": "chip",
+        "event": "2022-ia-generative-grand-public",
+        "kicker": "2022 – 2026",
+        "title": "L'IA entre dans nos vies",
+        "text": "Les IA génératives écrivent, traduisent et dessinent. Elles s'invitent à l'école, au travail et dans la création."
+      },
+      {
+        "kind": "plaque",
+        "kicker": "Fin de la salle 1",
+        "title": "Et toi, sauras-tu faire de même ?",
+        "text": "Malgré des évènements parfois terribles, l'Humanité a trouvé des solutions. En 2030, trois intelligences artificielles vont naître. Une seule façonnera le futur que tu as aperçu."
+      }
+    ]
+  },
+  "innovation": {
+    "intro": {
+      "kicker": "Salle 2 · 2030 · Scénario imaginé",
+      "title": "L'exposition de l'innovation",
+      "text": "En 2030, trois intelligences artificielles sont prêtes à changer le monde. L'Humanité ne peut en développer qu'une à grande échelle. Ce choix t'appartient."
+    },
+    "question": "Quelle IA l'Humanité doit-elle construire ?"
+  },
+  "ais": [
+    {
+      "id": "echo",
+      "name": "ECHO",
+      "subtitle": "L'IA qui écoute",
+      "color": "#4cc9ff",
+      "mood": "society",
+      "pitch": "ECHO dialogue avec chacun, dans sa langue. Elle explique, enseigne et aide les citoyens à débattre ensemble.",
+      "promises": ["Une éducation de qualité pour tous", "Toutes les langues traduites en direct", "Des citoyens mieux informés"],
+      "risk": "Celui qui contrôle ce qu'ECHO dit peut influencer l'opinion de milliards de personnes."
+    },
+    {
+      "id": "origin",
+      "name": "ORIGIN",
+      "subtitle": "L'IA qui soigne le vivant",
+      "color": "#3ddc84",
+      "mood": "bio",
+      "pitch": "ORIGIN comprend les protéines, les cellules et les écosystèmes. Elle invente des médicaments et aide la nature à se réparer.",
+      "promises": ["Des traitements pour des maladies incurables", "Des cultures qui résistent aux sécheresses", "Des écosystèmes restaurés"],
+      "risk": "Une IA qui sait modifier le vivant peut aussi le dérégler, ou servir seulement ceux qui paient."
+    },
+    {
+      "id": "nexus",
+      "name": "NEXUS",
+      "subtitle": "L'IA qui relie les machines",
+      "color": "#ff9a3d",
+      "mood": "robot",
+      "pitch": "NEXUS coordonne les réseaux d'énergie, les transports, les robots et les missions spatiales, à l'échelle de la planète.",
+      "promises": ["Une électricité 100 % renouvelable, sans coupure", "Des robots pour les tâches pénibles", "L'industrie spatiale accessible"],
+      "risk": "Un système qui contrôle toutes les machines devient une cible, et un point de rupture unique."
+    }
+  ],
+  "branches": {
+    "echo": {
+      "2035": {
+        "context": "ECHO parle chaque jour avec cinq milliards de personnes. Les élèves du monde entier ont un tuteur, et chacun peut comprendre les débats de son pays.",
+        "question": "Qui décide de ce qu'ECHO peut dire ?",
+        "choices": [
+          { "id": "A", "label": "Un conseil citoyen mondial, avec un code ouvert à tous", "good": true, "outcome": { "title": "La parole partagée", "text": "Des citoyens tirés au sort surveillent ECHO, et chacun peut vérifier son fonctionnement. La confiance grandit." } },
+          { "id": "B", "label": "Les gouvernements qui l'hébergent sur leur territoire", "good": false, "outcome": { "title": "Les bulles d'écho", "text": "Chaque pays règle ECHO à sa façon. Les informations sont filtrées, et les peuples ne se comprennent plus." } }
+        ]
+      },
+      "2040": {
+        "good": {
+          "context": "ECHO est si fiable que certains proposent de la laisser rédiger et voter les lois à la place des humains.",
+          "question": "Quelle place donner à ECHO dans les décisions ?",
+          "choices": [
+            { "id": "A", "label": "ECHO explique et propose, les humains décident", "good": true, "outcome": { "title": "La démocratie éclairée", "text": "Chaque loi est expliquée à tous, dans toutes les langues. Les citoyens votent en connaissance de cause." } },
+            { "id": "B", "label": "Laisser ECHO décider seule, c'est plus rapide", "good": false, "outcome": { "title": "Le pilote automatique", "text": "Les décisions sont efficaces, mais les citoyens cessent de s'y intéresser. Plus personne ne sait comment changer de cap." } }
+          ]
+        },
+        "bad": {
+          "context": "Après des années de désinformation, la confiance est brisée. Les gens ne croient plus aucune source, ni humaine ni artificielle.",
+          "question": "Comment reconstruire la confiance ?",
+          "choices": [
+            { "id": "A", "label": "Apprendre à tous à vérifier l'information, avec un ECHO ouvert", "good": true, "outcome": { "title": "La grande réconciliation", "text": "L'éducation aux médias devient une matière à l'école. ECHO devient un outil public de vérification." } },
+            { "id": "B", "label": "Interdire ECHO et couper les réseaux", "good": false, "outcome": { "title": "Le silence numérique", "text": "Les rumeurs continuent de circuler, mais sans aucun moyen de les vérifier. Le monde se replie sur lui-même." } }
+          ]
+        }
+      },
+      "endings": [
+        { "score": 2, "id": "echo-or", "title": "Âge d'or : une Humanité qui se comprend", "text": "En 2046, chaque personne peut apprendre, débattre et être entendue, dans sa langue. ECHO n'a pas remplacé la démocratie : elle l'a rendue accessible à tous." },
+        { "score": 1, "id": "echo-fragile", "title": "Réussite fragile : la parole retrouvée", "text": "En 2046, après des années difficiles, l'information circule de nouveau librement. La confiance reste fragile, mais les citoyens ont appris à la protéger." },
+        { "score": 0, "id": "echo-efface", "title": "Souvenirs effacés : le bruit", "text": "Ce futur se brouille. Trop de voix, plus aucune écoute. Ce n'est pas le 2046 que tu as vu : retente ta chance." }
+      ]
+    },
+    "origin": {
+      "2035": {
+        "context": "ORIGIN a conçu des milliers de molécules et des cultures qui résistent aux sécheresses. Des maladies réputées incurables commencent à reculer.",
+        "question": "À qui appartiennent les découvertes d'ORIGIN ?",
+        "choices": [
+          { "id": "A", "label": "Aux entreprises qui financent ORIGIN", "good": false, "outcome": { "title": "La santé à deux vitesses", "text": "Les traitements existent, mais coûtent une fortune. Les écarts d'espérance de vie se creusent entre les pays." } },
+          { "id": "B", "label": "À tous : les découvertes vitales sont publiques", "good": true, "outcome": { "title": "Le vivant en commun", "text": "Les traitements essentiels sont produits partout à bas coût. Les agriculteurs partagent les semences résistantes." } }
+        ]
+      },
+      "2040": {
+        "good": {
+          "context": "ORIGIN propose de relâcher des micro-organismes capables de capturer le CO₂ dans les océans, pour ralentir le réchauffement.",
+          "question": "Comment utiliser ce pouvoir ?",
+          "choices": [
+            { "id": "A", "label": "Le déployer partout, tout de suite", "good": false, "outcome": { "title": "L'effet domino", "text": "Le CO₂ baisse, mais des chaînes alimentaires marines sont perturbées. Il faudra des années pour comprendre et réparer." } },
+            { "id": "B", "label": "Tester d'abord localement, avec l'accord des populations", "good": true, "outcome": { "title": "La réparation prudente", "text": "Les essais sont suivis par des scientifiques du monde entier. Le déploiement avance lentement, mais sûrement." } }
+          ]
+        },
+        "bad": {
+          "context": "Une épidémie touche les régions qui n'ont pas accès aux traitements. ORIGIN trouve un remède en quelques jours.",
+          "question": "Que faire du remède ?",
+          "choices": [
+            { "id": "A", "label": "Le partager gratuitement avec le monde entier", "good": true, "outcome": { "title": "Le bouclier commun", "text": "L'épidémie est stoppée en quelques semaines. Le monde décide que les découvertes vitales seront désormais publiques." } },
+            { "id": "B", "label": "Le réserver aux pays qui peuvent payer", "good": false, "outcome": { "title": "La fracture", "text": "L'épidémie s'étend et finit par toucher tout le monde. La confiance entre les pays s'effondre." } }
+          ]
+        }
+      },
+      "endings": [
+        { "score": 2, "id": "origin-or", "title": "Âge d'or : la Terre guérie", "text": "En 2046, les maladies rares sont presque toutes soignées, les forêts et les coraux se régénèrent. ORIGIN a aidé l'Humanité à réparer le vivant, avec prudence." },
+        { "score": 1, "id": "origin-fragile", "title": "Réussite fragile : soigner malgré tout", "text": "En 2046, la médecine et l'écologie ont fait des bonds immenses, mais pas pour tout le monde. Les soignants continuent de se battre pour l'égalité." },
+        { "score": 0, "id": "origin-efface", "title": "Souvenirs effacés : le vivant déréglé", "text": "Ce futur se brouille. Le vivant a été modifié trop vite, pour trop peu de gens. Ce n'est pas le 2046 que tu as vu : retente ta chance." }
+      ]
+    },
+    "nexus": {
+      "2035": {
+        "context": "NEXUS pilote les réseaux électriques de cent pays : zéro coupure, une électricité presque entièrement renouvelable, des robots pour les tâches dangereuses.",
+        "question": "Comment protéger un système aussi puissant ?",
+        "choices": [
+          { "id": "A", "label": "Le découper en réseaux locaux, contrôlés par des humains", "good": true, "outcome": { "title": "Le réseau résilient", "text": "Chaque région garde la main sur son énergie. Si un réseau tombe, les autres prennent le relais." } },
+          { "id": "B", "label": "Tout centraliser dans un seul supercalculateur", "good": false, "outcome": { "title": "La grande panne", "text": "Une cyberattaque plonge trois continents dans le noir pendant trois jours. Le monde découvre sa dépendance." } }
+        ]
+      },
+      "2040": {
+        "good": {
+          "context": "Avec ses robots, NEXUS peut construire une base sur la Lune et des usines en orbite qui fabriquent des panneaux solaires.",
+          "question": "Qui doit mener ce chantier spatial ?",
+          "choices": [
+            { "id": "A", "label": "Une course entre grandes puissances", "good": false, "outcome": { "title": "La guerre des orbites", "text": "Chacun lance ses propres robots. Les collisions se multiplient et les débris menacent les satellites." } },
+            { "id": "B", "label": "Une mission internationale partagée", "good": true, "outcome": { "title": "Les bâtisseurs d'étoiles", "text": "Quarante pays construisent ensemble. L'énergie solaire produite en orbite profite à tous." } }
+          ]
+        },
+        "bad": {
+          "context": "Après la grande panne, les pays veulent reprendre le contrôle de leurs machines.",
+          "question": "Comment vivre avec NEXUS désormais ?",
+          "choices": [
+            { "id": "A", "label": "Former des millions de techniciens et rendre le code public", "good": true, "outcome": { "title": "Les mains et les machines", "text": "Partout, des humains comprennent et réparent les systèmes. NEXUS devient un outil, plus un maître." } },
+            { "id": "B", "label": "Le remplacer par plusieurs IA rivales", "good": false, "outcome": { "title": "Le chaos des machines", "text": "Les IA concurrentes se contredisent. Trains, réseaux et usines se bloquent les uns les autres." } }
+          ]
+        }
+      },
+      "endings": [
+        { "score": 2, "id": "nexus-or", "title": "Âge d'or : une civilisation sobre et connectée", "text": "En 2046, l'énergie est propre et abondante, les robots font les tâches pénibles et l'espace est un bien commun. NEXUS coordonne, les humains décident." },
+        { "score": 1, "id": "nexus-fragile", "title": "Réussite fragile : les machines au service", "text": "En 2046, après des crises, l'Humanité a appris à garder la main sur ses machines. Le progrès avance, avec prudence." },
+        { "score": 0, "id": "nexus-efface", "title": "Souvenirs effacés : la panne", "text": "Ce futur se brouille. Les machines tournent, mais plus personne ne les comprend. Ce n'est pas le 2046 que tu as vu : retente ta chance." }
+      ]
+    }
+  }
+}

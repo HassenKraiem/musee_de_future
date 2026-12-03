@@ -1,0 +1,662 @@
+[
+  {
+    "id": "2006-vaccin-hpv",
+    "year": 2006,
+    "title": "Un vaccin contre un virus du cancer",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Le premier vaccin contre les papillomavirus ouvre la voie à l'élimination d'un cancer.",
+    "imageQuery": "Gardasil vaccine",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un virus derrière un cancer",
+        "text": "Le cancer du col de l'utérus est provoqué par des virus très courants : les papillomavirus humains (HPV). En juin 2006, les États-Unis autorisent le Gardasil, un vaccin qui empêche l'infection par les types de HPV les plus dangereux."
+      },
+      {
+        "kind": "stat",
+        "value": "Plus de 95 %",
+        "label": "des cancers du col de l'utérus sont dus aux HPV (OMS)",
+        "text": "Bloquer le virus, c'est donc prévenir le cancer des années à l'avance."
+      },
+      {
+        "kind": "impact",
+        "title": "Vers l'élimination d'un cancer",
+        "text": "Vacciner les jeunes avant toute exposition au virus fait chuter le nombre de cancers. En 2020, l'OMS lance une stratégie mondiale pour éliminer le cancer du col de l'utérus : une première pour un cancer."
+      }
+    ],
+    "hiddenFact": "Une grande étude suédoise publiée en 2020 a montré que les filles vaccinées avant 17 ans avaient un risque de cancer du col réduit de près de 90 %.",
+    "image": "/images/events/2006-vaccin-hpv.jpg"
+  },
+  {
+    "id": "2006-nobel-microcredit",
+    "year": 2006,
+    "title": "Le microcrédit reçoit le prix Nobel",
+    "category": "societe",
+    "status": "fait",
+    "mood": "society",
+    "headline": "Muhammad Yunus et la Grameen Bank prouvent que les plus pauvres peuvent emprunter et rembourser.",
+    "imageQuery": "Muhammad Yunus",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Prêter à ceux que les banques refusent",
+        "text": "Dans les années 1970, l'économiste bangladais Muhammad Yunus prête de petites sommes à des villageoises pour lancer une activité. De cette expérience naît la Grameen Bank, qui prête surtout à des femmes pauvres, sans garantie."
+      },
+      {
+        "kind": "stat",
+        "value": "27 $",
+        "label": "le tout premier prêt de Yunus, partagé entre 42 villageoises en 1976",
+        "text": "Une somme minuscule, mais qui suffisait à libérer ces femmes des usuriers."
+      },
+      {
+        "kind": "impact",
+        "title": "La finance ouverte aux exclus",
+        "text": "En 2006, le prix Nobel de la paix récompense Yunus et sa banque. Le microcrédit s'est répandu dans le monde entier. Ses effets sur la pauvreté font débat, mais il a donné accès au crédit à des millions de personnes oubliées."
+      }
+    ],
+    "hiddenFact": "En août 2024, à 84 ans, Muhammad Yunus a été nommé à la tête du gouvernement intérimaire du Bangladesh.",
+    "image": "/images/events/2006-nobel-microcredit.jpg"
+  },
+  {
+    "id": "2007-iphone",
+    "year": 2007,
+    "title": "L'iPhone met Internet dans la poche",
+    "category": "numerique",
+    "status": "fait",
+    "mood": "digital",
+    "headline": "Un écran tactile, pas de clavier : le smartphone moderne est né.",
+    "image": "/images/past/societe-1.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Trois appareils en un",
+        "text": "Le 9 janvier 2007, à la conférence Macworld de San Francisco, Steve Jobs présente l'iPhone : un téléphone, un baladeur et un accès à Internet, le tout piloté du bout des doigts sur un grand écran tactile."
+      },
+      {
+        "kind": "stat",
+        "value": "1 milliard",
+        "label": "d'iPhone vendus, un cap atteint en 2016",
+        "text": "Et les concurrents, notamment sous Android, ont généralisé le smartphone partout."
+      },
+      {
+        "kind": "impact",
+        "title": "Le monde dans la main",
+        "text": "Le smartphone a changé notre façon de communiquer, de nous orienter, de payer, d'apprendre et de nous informer. Dans de nombreux pays, il est devenu le premier, voire le seul, accès à Internet."
+      }
+    ],
+    "hiddenFact": "Le premier iPhone ne savait ni copier-coller du texte, ni filmer des vidéos, ni installer d'applications : l'App Store n'est arrivé qu'en juillet 2008."
+  },
+  {
+    "id": "2007-cellules-ips",
+    "year": 2007,
+    "title": "Remonter le temps des cellules",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Shinya Yamanaka transforme des cellules de peau humaine en cellules capables de tout devenir.",
+    "imageQuery": "Shinya Yamanaka",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Une reprogrammation inédite",
+        "text": "Fin 2007, le Japonais Shinya Yamanaka montre qu'on peut « rajeunir » des cellules de peau humaine adulte. Elles redeviennent des cellules souches, capables de se transformer en neurones, en cellules cardiaques ou de la rétine."
+      },
+      {
+        "kind": "stat",
+        "value": "4",
+        "label": "gènes suffisent à reprogrammer une cellule adulte",
+        "text": "On les appelle aujourd'hui les « facteurs de Yamanaka »."
+      },
+      {
+        "kind": "impact",
+        "title": "Des cellules souches sans embryon",
+        "text": "Ces cellules « iPS » évitent d'utiliser des embryons et permettent d'étudier des maladies en laboratoire. Dès 2014, une première greffe de cellules de rétine issues d'iPS est réalisée au Japon. Prix Nobel en 2012."
+      }
+    ],
+    "hiddenFact": "John Gurdon, co-lauréat du Nobel avec Yamanaka, gardait un bulletin scolaire qui jugeait « ridicule » son rêve de devenir scientifique.",
+    "image": "/images/events/2007-cellules-ips.jpg"
+  },
+  {
+    "id": "2008-lhc",
+    "year": 2008,
+    "title": "Le LHC, plus grande machine du monde",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Sous la frontière franco-suisse, un anneau géant recrée les conditions des débuts de l'Univers.",
+    "imageQuery": "Large Hadron Collider tunnel",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un anneau sous la terre",
+        "text": "Le 10 septembre 2008, le CERN fait circuler un premier faisceau dans le Grand collisionneur de hadrons (LHC), près de Genève. Des protons y tournent presque à la vitesse de la lumière avant d'entrer en collision."
+      },
+      {
+        "kind": "stat",
+        "value": "27 km",
+        "label": "de circonférence, enfouis à environ 100 mètres sous terre",
+        "text": "Des milliers de chercheurs de plus de 100 pays travaillent sur ses expériences."
+      },
+      {
+        "kind": "impact",
+        "title": "La découverte du boson de Higgs",
+        "text": "Après un incident qui l'arrête plus d'un an, le LHC redémarre. Le 4 juillet 2012, le CERN annonce la découverte du boson de Higgs, la particule liée à l'origine de la masse. Prix Nobel de physique en 2013."
+      }
+    ],
+    "hiddenFact": "Les aimants du LHC sont refroidis à -271,3 °C, soit plus froid que l'espace intersidéral.",
+    "image": "/images/events/2008-lhc.jpg"
+  },
+  {
+    "id": "2008-tesla-roadster",
+    "year": 2008,
+    "title": "La voiture électrique devient désirable",
+    "category": "planete",
+    "status": "fait",
+    "mood": "climate",
+    "headline": "Le Tesla Roadster prouve qu'une voiture électrique peut être rapide et rouler loin.",
+    "imageQuery": "Tesla Roadster 2008",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Des batteries d'ordinateur",
+        "text": "En 2008, la jeune entreprise Tesla livre ses premiers Roadster. C'est la première voiture électrique de série homologuée pour l'autoroute à utiliser des batteries lithium-ion, les mêmes que celles des ordinateurs portables."
+      },
+      {
+        "kind": "stat",
+        "value": "Plus de 300 km",
+        "label": "d'autonomie avec une seule charge",
+        "text": "Bien plus que les voitures électriques de l'époque, souvent limitées à de petits trajets."
+      },
+      {
+        "kind": "impact",
+        "title": "Le début d'une vague",
+        "text": "Le Roadster ne s'est vendu qu'à environ 2 500 exemplaires, mais il a changé l'image de la voiture électrique. En 2023, près de 14 millions de voitures électriques ont été vendues dans le monde."
+      }
+    ],
+    "hiddenFact": "En février 2018, un Tesla Roadster a été envoyé dans l'espace par la fusée Falcon Heavy, avec un mannequin en scaphandre au volant.",
+    "image": "/images/events/2008-tesla-roadster.jpg"
+  },
+  {
+    "id": "2009-kepler",
+    "year": 2009,
+    "title": "Kepler, chasseur de planètes",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Un télescope spatial révèle que les planètes sont partout dans notre galaxie.",
+    "imageQuery": "Kepler space telescope",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Guetter les ombres",
+        "text": "Lancé par la NASA en mars 2009, Kepler fixe sans relâche une même région du ciel. Il surveille plus de 150 000 étoiles et repère les minuscules baisses de lumière quand une planète passe devant son étoile."
+      },
+      {
+        "kind": "stat",
+        "value": "Plus de 2 600",
+        "label": "exoplanètes confirmées grâce à Kepler",
+        "text": "Parmi elles, des planètes de la taille de la Terre situées dans la zone où l'eau liquide est possible."
+      },
+      {
+        "kind": "impact",
+        "title": "Nous ne sommes pas une exception",
+        "text": "Kepler a montré que la plupart des étoiles ont des planètes. Il y en aurait des milliards rien que dans la Voie lactée. La question de la vie ailleurs est devenue un vrai sujet scientifique."
+      }
+    ],
+    "hiddenFact": "Après la panne de deux de ses roues de stabilisation, Kepler a continué sa mission en s'équilibrant grâce à la pression de la lumière du Soleil.",
+    "image": "/images/events/2009-kepler.jpg"
+  },
+  {
+    "id": "2009-imagenet",
+    "year": 2009,
+    "title": "ImageNet apprend aux machines à voir",
+    "category": "ia",
+    "status": "fait",
+    "mood": "ai",
+    "headline": "Une immense base d'images annotées va déclencher la révolution de l'apprentissage profond.",
+    "imageQuery": "Fei-Fei Li",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Des données avant tout",
+        "text": "En 2009, la chercheuse Fei-Fei Li et son équipe présentent ImageNet : des millions de photos classées une à une par des humains (chats, voitures, champignons...). Son pari : pour apprendre à voir, une IA a besoin d'énormément d'exemples."
+      },
+      {
+        "kind": "stat",
+        "value": "14 millions",
+        "label": "d'images annotées, réparties en plus de 20 000 catégories",
+        "text": "Le travail d'étiquetage a été confié à des internautes du monde entier."
+      },
+      {
+        "kind": "impact",
+        "title": "Le déclic de 2012",
+        "text": "En 2012, le réseau de neurones AlexNet écrase la compétition ImageNet. C'est le grand départ de l'apprentissage profond, qui alimente aujourd'hui la reconnaissance d'images, la voix et les IA génératives."
+      }
+    ],
+    "hiddenFact": "Selon Fei-Fei Li, près de 50 000 personnes de 167 pays ont participé à l'étiquetage des images d'ImageNet.",
+    "image": "/images/events/2009-imagenet.jpg"
+  },
+  {
+    "id": "2010-droit-eau",
+    "year": 2010,
+    "title": "L'eau potable devient un droit humain",
+    "category": "societe",
+    "status": "fait",
+    "mood": "society",
+    "headline": "L'ONU reconnaît que boire une eau saine et disposer de toilettes est un droit pour tous.",
+    "imageQuery": "village water pump children",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un vote historique",
+        "text": "Le 28 juillet 2010, l'Assemblée générale des Nations unies adopte une résolution, portée par la Bolivie, qui reconnaît le droit à l'eau potable et à l'assainissement comme un droit de l'homme."
+      },
+      {
+        "kind": "stat",
+        "value": "122",
+        "label": "pays ont voté pour, aucun n'a voté contre",
+        "text": "41 pays se sont abstenus."
+      },
+      {
+        "kind": "impact",
+        "title": "Un objectif pour toute la planète",
+        "text": "En 2015, l'accès universel à l'eau devient l'un des Objectifs de développement durable de l'ONU. Les progrès sont réels, mais environ 2 milliards de personnes n'ont toujours pas d'eau potable gérée en toute sécurité."
+      }
+    ],
+    "hiddenFact": "Collecter l'eau prend encore des heures chaque jour dans certaines régions du monde, une tâche qui revient le plus souvent aux femmes et aux filles.",
+    "image": "/images/events/2010-droit-eau.jpg"
+  },
+  {
+    "id": "2010-voiture-autonome-google",
+    "year": 2010,
+    "title": "La voiture sans conducteur sort du labo",
+    "category": "robotique",
+    "status": "fait",
+    "mood": "robot",
+    "headline": "Google révèle des voitures qui roulent seules sur les routes de Californie.",
+    "imageQuery": "Google self-driving car Toyota Prius",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un projet secret dévoilé",
+        "text": "En octobre 2010, Google annonce que ses voitures robots, bourrées de capteurs, de lasers et de caméras, circulent déjà dans la vraie circulation. Un humain reste au volant, prêt à reprendre la main."
+      },
+      {
+        "kind": "stat",
+        "value": "Plus de 220 000 km",
+        "label": "parcourus en conduite autonome, avec surveillance humaine",
+        "text": "Soit environ 140 000 miles, annoncés en 2010."
+      },
+      {
+        "kind": "impact",
+        "title": "Des robotaxis bien réels",
+        "text": "Le projet devient Waymo en 2016. Quelques années plus tard, des taxis sans aucun conducteur transportent des passagers dans plusieurs villes américaines. La voiture robot est passée de la science-fiction à la rue."
+      }
+    ],
+    "hiddenFact": "Le projet était dirigé par Sebastian Thrun, dont la voiture robot Stanley avait gagné en 2005 une course de 212 km dans le désert organisée par la DARPA."
+  },
+  {
+    "id": "2011-watson-jeopardy",
+    "year": 2011,
+    "title": "Watson bat les champions de Jeopardy!",
+    "category": "ia",
+    "status": "fait",
+    "mood": "ai",
+    "headline": "Un ordinateur d'IBM comprend des questions pièges et bat les meilleurs joueurs du jeu télévisé.",
+    "imageQuery": "IBM Watson Jeopardy",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un jeu de mots et d'indices",
+        "text": "En février 2011, l'IA Watson d'IBM affronte à la télévision américaine Ken Jennings et Brad Rutter, deux légendes du jeu Jeopardy!. Il faut décrypter des indices pleins de jeux de mots, puis répondre en quelques secondes."
+      },
+      {
+        "kind": "stat",
+        "value": "77 147 $",
+        "label": "gagnés par Watson, contre 24 000 $ et 21 600 $ pour les humains",
+        "text": "IBM a reversé le prix d'un million de dollars à des associations caritatives."
+      },
+      {
+        "kind": "impact",
+        "title": "Les machines comprennent le langage",
+        "text": "Watson a montré qu'une machine pouvait traiter le langage humain, ambigu et nuancé. Ses applications médicales ont ensuite déçu, mais il a ouvert la voie aux assistants et aux IA conversationnelles."
+      }
+    ],
+    "hiddenFact": "Pendant le jeu, Watson n'était pas connecté à Internet : il puisait dans des millions de documents stockés dans sa mémoire, dont l'intégralité de Wikipédia.",
+    "image": "/images/events/2011-watson-jeopardy.jpg"
+  },
+  {
+    "id": "2011-mooc-ia",
+    "year": 2011,
+    "title": "Un cours de Stanford ouvert au monde",
+    "category": "numerique",
+    "status": "fait",
+    "mood": "digital",
+    "headline": "Un cours gratuit d'intelligence artificielle en ligne attire plus de 160 000 inscrits.",
+    "imageQuery": "Sebastian Thrun",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "L'université sans murs",
+        "text": "À l'automne 2011, deux pionniers de l'IA, Sebastian Thrun et Peter Norvig, proposent gratuitement en ligne leur cours de Stanford. Vidéos, exercices, examens : n'importe qui peut le suivre, partout dans le monde."
+      },
+      {
+        "kind": "stat",
+        "value": "160 000",
+        "label": "inscrits venus de plus de 190 pays",
+        "text": "Le même automne, le cours d'apprentissage automatique d'Andrew Ng attire lui aussi plus de 100 000 personnes."
+      },
+      {
+        "kind": "impact",
+        "title": "L'ère des MOOC",
+        "text": "En 2012 naissent Udacity, Coursera et edX. Des millions de personnes peuvent désormais suivre des cours des meilleures universités, gratuitement ou presque, depuis un simple ordinateur ou un téléphone."
+      }
+    ],
+    "hiddenFact": "Le mot MOOC (cours en ligne ouvert et massif) a été inventé en 2008 au Canada, pour un cours en ligne de l'Université du Manitoba.",
+    "image": "/images/events/2011-mooc-ia.jpg"
+  },
+  {
+    "id": "2012-crispr",
+    "year": 2012,
+    "title": "CRISPR, les ciseaux de l'ADN",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Deux chercheuses transforment une défense de bactérie en outil pour réécrire le vivant.",
+    "image": "/images/past/sante-1.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Une arme de bactérie",
+        "text": "Certaines bactéries se défendent contre les virus en découpant leur ADN. En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient dans Science la preuve qu'on peut programmer ce système, CRISPR-Cas9, pour couper l'ADN où l'on veut."
+      },
+      {
+        "kind": "stat",
+        "value": "11 ans",
+        "label": "entre l'article de 2012 et le premier traitement CRISPR autorisé",
+        "text": "En 2023, le Royaume-Uni puis les États-Unis approuvent un traitement contre la drépanocytose."
+      },
+      {
+        "kind": "impact",
+        "title": "Réparer les gènes",
+        "text": "Simple, rapide et bon marché, CRISPR est utilisé dans des milliers de laboratoires. Il permet de traiter des maladies génétiques, de créer des plantes plus résistantes et de mieux comprendre le vivant."
+      }
+    ],
+    "hiddenFact": "En 2020, Charpentier et Doudna reçoivent le prix Nobel de chimie : c'est la première fois qu'un Nobel scientifique est partagé uniquement par deux femmes."
+  },
+  {
+    "id": "2012-curiosity",
+    "year": 2012,
+    "title": "Curiosity se pose sur Mars",
+    "category": "robotique",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Un robot géologue de la taille d'une voiture atterrit sur Mars, suspendu à une grue volante.",
+    "imageQuery": "Curiosity rover selfie Mars",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un atterrissage acrobatique",
+        "text": "Le 6 août 2012 (heure de Paris), le rover Curiosity de la NASA se pose dans le cratère Gale. Trop lourd pour des airbags, il est déposé en douceur par une « grue volante » propulsée par fusées."
+      },
+      {
+        "kind": "stat",
+        "value": "7 minutes",
+        "label": "de descente, de l'entrée dans l'atmosphère au contact du sol",
+        "text": "Les ingénieurs les ont surnommées les « sept minutes de terreur » : tout devait se faire en automatique."
+      },
+      {
+        "kind": "impact",
+        "title": "Mars a été habitable",
+        "text": "En analysant les roches, Curiosity a montré que le cratère Gale abritait autrefois un lac, avec les ingrédients chimiques nécessaires à la vie microbienne. Plus de dix ans après, le robot explore toujours."
+      }
+    ],
+    "hiddenFact": "Le 5 août 2013, Curiosity a fait vibrer un de ses instruments pour jouer « Joyeux anniversaire », seul sur Mars, pour fêter sa première année.",
+    "image": "/images/events/2012-curiosity.jpg"
+  },
+  {
+    "id": "2013-hepatite-c",
+    "year": 2013,
+    "title": "On sait guérir l'hépatite C",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "De simples comprimés éliminent un virus qui détruit le foie de dizaines de millions de personnes.",
+    "imageQuery": "hepatitis C virus",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un virus silencieux",
+        "text": "L'hépatite C peut abîmer le foie pendant des décennies sans symptômes. En décembre 2013, les États-Unis autorisent le sofosbuvir, un médicament qui bloque la multiplication du virus. Combiné à d'autres, il guérit la maladie."
+      },
+      {
+        "kind": "stat",
+        "value": "Plus de 95 %",
+        "label": "de guérison avec les traitements actuels, en 8 à 12 semaines",
+        "text": "Avant, les traitements duraient jusqu'à un an, avec de lourds effets secondaires et moins de succès."
+      },
+      {
+        "kind": "impact",
+        "title": "Un virus qu'on peut éliminer",
+        "text": "Très chers au départ, ces médicaments existent aujourd'hui en versions génériques bien moins coûteuses. L'OMS vise l'élimination de l'hépatite C comme menace de santé publique d'ici 2030."
+      }
+    ],
+    "hiddenFact": "En 2018-2019, l'Égypte, l'un des pays les plus touchés, a dépisté plus de 50 millions de personnes et soigné gratuitement les malades.",
+    "image": "/images/events/2013-hepatite-c.jpg"
+  },
+  {
+    "id": "2013-steak-laboratoire",
+    "year": 2013,
+    "title": "Le premier steak cultivé en laboratoire",
+    "category": "planete",
+    "status": "fait",
+    "mood": "climate",
+    "headline": "À Londres, on goûte un steak haché fabriqué à partir de cellules, sans abattre d'animal.",
+    "imageQuery": "cultured meat hamburger Mark Post",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Une dégustation en direct",
+        "text": "Le 5 août 2013, le chercheur néerlandais Mark Post présente à Londres un steak haché fait de milliers de fibres de muscle cultivées à partir de cellules de vache. Il est cuit et goûté devant les caméras."
+      },
+      {
+        "kind": "stat",
+        "value": "250 000 €",
+        "label": "environ : le coût de ce tout premier steak",
+        "text": "Des années de recherche en laboratoire pour un seul steak haché."
+      },
+      {
+        "kind": "impact",
+        "title": "Repenser notre alimentation",
+        "text": "L'élevage pèse lourd dans les émissions de gaz à effet de serre. La viande cultivée ouvre une piste alternative : en 2020, Singapour devient le premier pays à autoriser la vente d'un produit de ce type."
+      }
+    ],
+    "hiddenFact": "Ce steak a été financé par Sergey Brin, l'un des deux cofondateurs de Google.",
+    "image": "/images/events/2013-steak-laboratoire.jpg"
+  },
+  {
+    "id": "2014-rosetta-philae",
+    "year": 2014,
+    "title": "Philae se pose sur une comète",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Après dix ans de voyage, une sonde européenne dépose un robot sur un noyau de comète.",
+    "imageQuery": "Philae lander comet 67P",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Une course-poursuite spatiale",
+        "text": "Lancée en 2004 par l'Agence spatiale européenne, la sonde Rosetta rejoint en août 2014 la comète 67P/Tchourioumov-Guérassimenko. Le 12 novembre, elle largue le petit robot Philae à sa surface."
+      },
+      {
+        "kind": "stat",
+        "value": "10 ans",
+        "label": "de voyage pour rattraper la comète",
+        "text": "Un trajet de plusieurs milliards de kilomètres, avec des passages près de la Terre et de Mars pour prendre de l'élan."
+      },
+      {
+        "kind": "impact",
+        "title": "Aux origines du Système solaire",
+        "text": "C'est le premier atterrissage en douceur sur une comète. Rosetta et Philae ont détecté des molécules organiques, briques chimiques possibles de la vie, sur ces vestiges de la naissance du Système solaire."
+      }
+    ],
+    "hiddenFact": "Ses harpons d'ancrage n'ayant pas fonctionné, Philae a rebondi deux fois ; le premier rebond a duré près de deux heures avant qu'il ne s'immobilise.",
+    "image": "/images/events/2014-rosetta-philae.jpg"
+  },
+  {
+    "id": "2014-ice-bucket-challenge",
+    "year": 2014,
+    "title": "L'Ice Bucket Challenge fait le tour du monde",
+    "category": "societe",
+    "status": "fait",
+    "mood": "society",
+    "headline": "Un seau d'eau glacée sur la tête, des millions de vidéos et des fonds records pour la recherche.",
+    "imageQuery": "Ice Bucket Challenge",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un défi viral",
+        "text": "À l'été 2014, des millions de personnes se filment en se versant un seau d'eau glacée sur la tête, puis défient leurs amis. Le but : faire connaître la maladie de Charcot (SLA) et récolter des dons pour la recherche."
+      },
+      {
+        "kind": "stat",
+        "value": "115 millions $",
+        "label": "collectés par l'association américaine ALS Association en 8 semaines",
+        "text": "Des associations d'autres pays ont aussi vu leurs dons exploser."
+      },
+      {
+        "kind": "impact",
+        "title": "Des réseaux sociaux utiles",
+        "text": "Ces fonds ont financé de nombreux projets, dont celui qui a identifié en 2016 un nouveau gène lié à la maladie, NEK1. Le défi a montré que les réseaux sociaux pouvaient mobiliser le monde pour la science."
+      }
+    ],
+    "hiddenFact": "Pete Frates, ancien joueur de baseball universitaire atteint de la maladie de Charcot, a joué un rôle clé dans la diffusion du défi. Il est décédé en 2019.",
+    "image": "/images/events/2014-ice-bucket-challenge.jpg"
+  },
+  {
+    "id": "2015-accord-de-paris",
+    "year": 2015,
+    "title": "L'Accord de Paris sur le climat",
+    "category": "planete",
+    "status": "fait",
+    "mood": "climate",
+    "headline": "Pour la première fois, presque tous les pays du monde s'engagent ensemble contre le réchauffement.",
+    "image": "/images/past/planete-2.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Applaudissements au Bourget",
+        "text": "Le 12 décembre 2015, après deux semaines de négociations lors de la COP21, près de Paris, les délégations adoptent l'Accord de Paris. Chaque pays devra présenter et renforcer régulièrement ses propres objectifs climatiques."
+      },
+      {
+        "kind": "stat",
+        "value": "195",
+        "label": "pays ont adopté l'accord",
+        "text": "Objectif : limiter le réchauffement nettement en dessous de 2 °C, et viser 1,5 °C."
+      },
+      {
+        "kind": "impact",
+        "title": "Une boussole commune",
+        "text": "L'accord n'a pas tout réglé : les efforts restent insuffisants. Mais il a fixé un cap mondial et poussé États et entreprises à viser la neutralité carbone, accélérant l'essor des énergies renouvelables."
+      }
+    ],
+    "hiddenFact": "Le 22 avril 2016, 175 parties ont signé l'accord à New York : un record pour un accord international signé en une seule journée."
+  },
+  {
+    "id": "2015-falcon9-atterrissage",
+    "year": 2015,
+    "title": "Une fusée revient se poser debout",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Le premier étage d'une Falcon 9 atterrit après un lancement orbital : la fusée devient réutilisable.",
+    "image": "/images/past/espace-1.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Retour à la base",
+        "text": "Le 21 décembre 2015, en Floride, SpaceX lance une fusée Falcon 9. Quelques minutes plus tard, son premier étage fait demi-tour, rallume ses moteurs et se pose à la verticale près de son pas de tir."
+      },
+      {
+        "kind": "stat",
+        "value": "11",
+        "label": "satellites placés en orbite lors de cette même mission",
+        "text": "Le lancement a réussi et le premier étage a été récupéré intact."
+      },
+      {
+        "kind": "impact",
+        "title": "L'espace moins cher",
+        "text": "Avant, les fusées étaient jetées après chaque vol, comme un avion qu'on détruirait après un voyage. Réutiliser le premier étage a fait baisser le coût des lancements et multiplié les missions spatiales."
+      }
+    ],
+    "hiddenFact": "Le premier étage de ce vol historique n'a jamais revolé : il est exposé devant le siège de SpaceX, à Hawthorne, en Californie."
+  },
+  {
+    "id": "2016-alphago",
+    "year": 2016,
+    "title": "AlphaGo bat le champion Lee Sedol",
+    "category": "ia",
+    "status": "fait",
+    "mood": "ai",
+    "headline": "Une IA triomphe au go, le jeu de plateau qu'on croyait hors de portée des machines.",
+    "image": "/images/past/societe-2.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Le match du siècle",
+        "text": "En mars 2016 à Séoul, AlphaGo, une IA de DeepMind, affronte Lee Sedol, l'un des meilleurs joueurs de go au monde. Le go compte tant de parties possibles qu'aucun ordinateur ne peut toutes les calculer."
+      },
+      {
+        "kind": "stat",
+        "value": "4 à 1",
+        "label": "victoire d'AlphaGo sur cinq parties",
+        "text": "Au 37e coup de la deuxième partie, AlphaGo joue un coup si inattendu que les experts le croient d'abord une erreur."
+      },
+      {
+        "kind": "impact",
+        "title": "Une IA qui apprend seule",
+        "text": "AlphaGo a appris en jouant des millions de parties contre lui-même. Cette approche a ensuite mené à AlphaFold, qui prédit la forme des protéines, récompensé par le prix Nobel de chimie 2024."
+      }
+    ],
+    "hiddenFact": "Lee Sedol a remporté la quatrième partie, la seule perdue par AlphaGo pendant ce match. Il a pris sa retraite de joueur professionnel en 2019."
+  },
+  {
+    "id": "2016-ondes-gravitationnelles",
+    "year": 2016,
+    "title": "On entend vibrer l'espace-temps",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Cent ans après Einstein, des détecteurs captent les ondes gravitationnelles de deux trous noirs.",
+    "imageQuery": "LIGO Hanford Observatory",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un frisson venu de loin",
+        "text": "Le 11 février 2016, les scientifiques de LIGO annoncent avoir capté, le 14 septembre 2015, une infime vibration de l'espace-temps. Einstein avait prédit ces ondes gravitationnelles en 1916, sans croire qu'on puisse un jour les mesurer."
+      },
+      {
+        "kind": "stat",
+        "value": "1,3 milliard",
+        "label": "d'années-lumière : la distance de la collision des deux trous noirs",
+        "text": "L'onde a voyagé pendant 1,3 milliard d'années avant de traverser la Terre."
+      },
+      {
+        "kind": "impact",
+        "title": "Un nouveau sens pour l'astronomie",
+        "text": "Jusque-là, on observait l'Univers avec la lumière. Désormais, on peut aussi « l'écouter ». Plus d'une centaine de fusions ont depuis été détectées. Prix Nobel de physique en 2017."
+      }
+    ],
+    "hiddenFact": "Pour capter ce signal, LIGO a mesuré une variation de longueur des milliers de fois plus petite que la taille d'un proton.",
+    "image": "/images/events/2016-ondes-gravitationnelles.jpg"
+  }
+]

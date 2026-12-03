@@ -10,27 +10,37 @@
       {
         "year": "2012",
         "title": "Les ciseaux génétiques",
-        "text": "Emmanuelle Charpentier et Jennifer Doudna décrivent CRISPR-Cas9, un outil capable de couper et corriger l'ADN avec précision. Elles recevront le prix Nobel de chimie en 2020."
+        "text": "Emmanuelle Charpentier et Jennifer Doudna décrivent CRISPR-Cas9, un outil capable de couper et corriger l'ADN avec précision. Elles recevront le prix Nobel de chimie en 2020.",
+        "image": "/images/past/sante-1.jpg",
+        "alt": "Portraits d'Emmanuelle Charpentier et de Jennifer Doudna"
       },
       {
         "year": "2020",
         "title": "Les vaccins à ARN messager",
-        "text": "Face à la pandémie de Covid-19, des vaccins à ARN messager sont mis au point en moins d'un an, fruit de trente ans de recherche de Katalin Karikó et Drew Weissman."
+        "text": "Face à la pandémie de Covid-19, des vaccins à ARN messager sont mis au point en moins d'un an, fruit de trente ans de recherche de Katalin Karikó et Drew Weissman.",
+        "image": "/images/past/sante-2.jpg",
+        "alt": "Un flacon de vaccin à ARN messager"
       },
       {
         "year": "2020",
         "title": "Le repliement des protéines",
-        "text": "L'intelligence artificielle AlphaFold prédit la forme 3D des protéines avec une précision inédite, un problème qui résistait aux biologistes depuis cinquante ans."
+        "text": "L'intelligence artificielle AlphaFold prédit la forme 3D des protéines avec une précision inédite, un problème qui résistait aux biologistes depuis cinquante ans.",
+        "image": "/images/past/sante-3.jpg",
+        "alt": "Structure 3D d'une protéine prédite par AlphaFold, en rubans colorés"
       },
       {
         "year": "2022",
         "title": "Un cœur venu d'ailleurs",
-        "text": "Pour la première fois, un cœur de porc génétiquement modifié est greffé sur un patient humain aux États-Unis. Une étape vers la fin de la pénurie d'organes."
+        "text": "Pour la première fois, un cœur de porc génétiquement modifié est greffé sur un patient humain aux États-Unis. Une étape vers la fin de la pénurie d'organes.",
+        "image": "/images/past/sante-4.jpg",
+        "alt": "Illustration d'un cœur humain et de ses vaisseaux"
       },
       {
         "year": "2023",
         "title": "La première thérapie CRISPR",
-        "text": "Le Royaume-Uni autorise Casgevy, premier traitement basé sur CRISPR, contre la drépanocytose et la bêta-thalassémie."
+        "text": "Le Royaume-Uni autorise Casgevy, premier traitement basé sur CRISPR, contre la drépanocytose et la bêta-thalassémie.",
+        "image": "/images/past/sante-5.jpg",
+        "alt": "Illustration comparant des globules rouges normaux et des globules rouges en forme de faucille"
       }
     ],
     "hook": "Malgré des évènements parfois terribles, l'Humanité a trouvé une solution pour soigner toujours mieux… Et toi, sauras-tu faire de même ?"
@@ -40,12 +50,17 @@
       "year": 2030,
       "variants": [
         {
-          "when": { "prevGood": null },
+          "when": {
+            "prevGood": null
+          },
           "glitch": "En 2030, des {0} permettent de détecter les cancers {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["nanocapteurs sanguins", "dès les premières cellules"],
+              "fills": [
+                "nanocapteurs sanguins",
+                "dès les premières cellules"
+              ],
               "good": true,
               "outcome": {
                 "title": "Le dépistage pour tous",
@@ -54,7 +69,10 @@
             },
             {
               "id": "B",
-              "fills": ["IA brevetées", "uniquement chez les plus riches"],
+              "fills": [
+                "IA brevetées",
+                "uniquement chez les plus riches"
+              ],
               "good": false,
               "outcome": {
                 "title": "La santé à deux vitesses",
@@ -69,12 +87,17 @@
       "year": 2035,
       "variants": [
         {
-          "when": { "prevGood": true },
+          "when": {
+            "prevGood": true
+          },
           "glitch": "En 2035, les données de millions de patients servent à {0} grâce à {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["vendre des assurances ciblées", "des fuites massives"],
+              "fills": [
+                "vendre des assurances ciblées",
+                "des fuites massives"
+              ],
               "good": false,
               "outcome": {
                 "title": "Le scandale des données",
@@ -83,7 +106,10 @@
             },
             {
               "id": "B",
-              "fills": ["créer des traitements sur mesure", "une base publique et anonymisée"],
+              "fills": [
+                "créer des traitements sur mesure",
+                "une base publique et anonymisée"
+              ],
               "good": true,
               "outcome": {
                 "title": "La médecine personnalisée ouverte",
@@ -93,12 +119,17 @@
           ]
         },
         {
-          "when": { "prevGood": false },
+          "when": {
+            "prevGood": false
+          },
           "glitch": "En 2035, face aux inégalités, {0} décident de {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["les États du monde entier", "placer les brevets médicaux vitaux dans le domaine public"],
+              "fills": [
+                "les États du monde entier",
+                "placer les brevets médicaux vitaux dans le domaine public"
+              ],
               "good": true,
               "outcome": {
                 "title": "Le grand partage",
@@ -107,7 +138,10 @@
             },
             {
               "id": "B",
-              "fills": ["quelques géants de la tech", "racheter les hôpitaux publics"],
+              "fills": [
+                "quelques géants de la tech",
+                "racheter les hôpitaux publics"
+              ],
               "good": false,
               "outcome": {
                 "title": "Les hôpitaux privatisés",
@@ -122,12 +156,17 @@
       "year": 2040,
       "variants": [
         {
-          "when": { "prevGood": true },
+          "when": {
+            "prevGood": true
+          },
           "glitch": "En 2040, une thérapie génique {0} est utilisée pour {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["CRISPR de nouvelle génération", "guérir des milliers de maladies rares"],
+              "fills": [
+                "CRISPR de nouvelle génération",
+                "guérir des milliers de maladies rares"
+              ],
               "good": true,
               "outcome": {
                 "title": "La fin des maladies orphelines",
@@ -136,7 +175,10 @@
             },
             {
               "id": "B",
-              "fills": ["non encadrée", "modifier des embryons à la demande"],
+              "fills": [
+                "non encadrée",
+                "modifier des embryons à la demande"
+              ],
               "good": false,
               "outcome": {
                 "title": "Les bébés sur catalogue",
@@ -146,12 +188,17 @@
           ]
         },
         {
-          "when": { "prevGood": false },
+          "when": {
+            "prevGood": false
+          },
           "glitch": "En 2040, après {0}, l'OMS lance {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["des années de méfiance", "des campagnes que personne ne suit"],
+              "fills": [
+                "des années de méfiance",
+                "des campagnes que personne ne suit"
+              ],
               "good": false,
               "outcome": {
                 "title": "La défiance",
@@ -160,7 +207,10 @@
             },
             {
               "id": "B",
-              "fills": ["une nouvelle pandémie", "un réseau mondial de vaccins prêts en 100 jours"],
+              "fills": [
+                "une nouvelle pandémie",
+                "un réseau mondial de vaccins prêts en 100 jours"
+              ],
               "good": true,
               "outcome": {
                 "title": "Le bouclier pandémique",

@@ -2,22 +2,29 @@
 
 > « Créez votre musée des réussites de l'Humanité » (sujet 2026, 20ème édition)
 
-A browser game. You come back from 2046 and your memories are fading. In the museum lobby, pick one of 4 themed rooms
-(**Santé, Planète & Climat, Espace, Société & Numérique**). Each room has 5 doors:
+An **illustrated storytelling game**. Painted full-screen scenes come alive (sunbeams, dust, flickering lamps,
+fluttering pages, slow camera drift), and the story is told by Mémo, the museum's archivist, in an adventure-game
+dialogue box.
 
-1. **2006 – 2026**: storytelling of *real* achievements, ending with the challenge:
-   *« L'Humanité a trouvé une solution… Et toi, sauras-tu faire de même ? »*
-2. **2030 → 2035 → 2040**: a glitched memory with gaps and **2 choices** (one good, one bad). The next door's event
-   depends on whether the previous choice was good or bad.
-3. **2046**: the ending is chosen by the number of good choices (0–3) and becomes an exhibit in the
-   *Galerie des futurs*.
+1. **Prologue** (attic): a strange machine answers « écris n'importe quoi », throws you to 2046, then back to 2026.
+2. **Lobby**: the rotunda with **4 doors**: Santé, Planète, Espace, Société.
+3. **Each room**: 5 objects to examine, in order:
+   - the great book: **real achievements 2006–2026** (archive photos pinned in the scene);
+   - the clock (2030), the map (2035), the mirror (2040): **corrupted memories**: a sentence with erased words,
+     **2 choices**, one good and one bad; the next memory depends on the previous choice; the room lights up or
+     darkens with your choices;
+   - the window: **2046**, your ending (4 possible per room), exhibited in the **Galerie des futurs**.
+
+**Art**: see `docs/ART-BRIEF.md`. The two current paintings are placeholders (commercial game art, local
+development only, git-ignored): replace them before publishing. Scenes, hotspot positions and light sources are
+configured in `src/content/scenes.json`; the story in `src/content/rooms/*.json`.
 
 ## Stack (100% free)
 
 | | |
 |---|---|
 | App | Vite + React + TypeScript |
-| 3D | three.js via @react-three/fiber + drei, GSAP camera moves |
+| Scenes | painted images + CSS/canvas animation layers (no 3D) |
 | Backend (optional) | Supabase free tier: choice stats + live gallery |
 | Hosting | Vercel / Netlify / Cloudflare Pages |
 
@@ -47,26 +54,6 @@ Note: free projects pause after ~1 week of inactivity; the game keeps working if
 2. vercel.com → *Add New Project* → import the repo (Vite is auto-detected).
 3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in *Environment Variables* (optional) → Deploy.
 
-## Writing content (no code needed)
-
-All story text lives in `src/content/rooms/*.json`. Each future door has variants:
-
-```jsonc
-{
-  "year": 2035,
-  "variants": [
-    { "when": { "prevGood": true },  "glitch": "En 2035, … {0} … {1}.", "choices": [ /* 2 choices */ ] },
-    { "when": { "prevGood": false }, "glitch": "…", "choices": [ /* 2 choices */ ] }
-  ]
-}
-```
-
-Rules:
-- The 2030 door has a single variant with `"prevGood": null`.
-- Each variant has exactly **2 choices**: one `"good": true` and one `"good": false`. Mix their order (A/B).
-- `fills` must contain one entry per gap (`{0}`, `{1}`…).
-- `endings` need one entry per score 0, 1, 2, 3.
-
 ## Accessibility
 
 - Full keyboard play: Tab / Enter, Esc closes a door, focus moves into each opened door.
@@ -74,14 +61,3 @@ Rules:
 - Settings: reduced motion, high contrast, OpenDyslexic font, text size, voice narration (Web Speech API, fr-FR),
   3D on/off. `prefers-reduced-motion` and `prefers-contrast` are respected by default.
 
-## Project structure
-
-```
-src/
-  content/rooms/*.json   story content (4 rooms)
-  engine/                types, game state reducer (localStorage), path/ending resolution
-  components/            accessible 2D overlay: Lobby, RoomView, IntroDoor, FutureDoor, EndingDoor, GlitchText…
-  scene3d/               three.js museum: lobby, room hall, doors, camera rig
-  lib/                   settings, narration, Supabase client
-supabase/schema.sql      tables, RLS policies, stats view
-```

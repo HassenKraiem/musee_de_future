@@ -1,0 +1,599 @@
+[
+  {
+    "id": "2017-transformer",
+    "year": 2017,
+    "title": "Le Transformer, moteur des IA modernes",
+    "category": "ia",
+    "status": "fait",
+    "mood": "ai",
+    "headline": "Un article de huit chercheurs invente l'architecture qui fera naître ChatGPT et ses cousins.",
+    "imageQuery": "Transformer model architecture diagram",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un article au titre culotté",
+        "text": "En juin 2017, huit chercheurs liés à Google publient « Attention Is All You Need ». Leur idée : laisser la machine regarder tous les mots d'une phrase en même temps, et peser lesquels comptent le plus. C'est le mécanisme d'« attention »."
+      },
+      {
+        "kind": "stat",
+        "value": "8",
+        "label": "auteurs signent l'article fondateur du Transformer",
+        "text": "Présenté à la conférence NeurIPS en décembre 2017, il devient l'un des articles scientifiques les plus cités du siècle."
+      },
+      {
+        "kind": "impact",
+        "title": "La base de l'IA générative",
+        "text": "Le Transformer apprend vite sur d'énormes quantités de textes. Traduction, assistants, génération d'images, analyse de protéines : presque toutes les grandes IA des années 2020 reposent sur cette architecture."
+      }
+    ],
+    "hiddenFact": "Le « T » de GPT veut dire « Transformer » : GPT signifie Generative Pre-trained Transformer.",
+    "image": "/images/events/2017-transformer.jpg"
+  },
+  {
+    "id": "2017-ondes-gravitationnelles-etoiles-neutrons",
+    "year": 2017,
+    "title": "Deux étoiles à neutrons font vibrer l'espace",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Le 17 août 2017, on capte à la fois la « vibration » et la lumière d'une collision cosmique.",
+    "imageQuery": "GW170817 kilonova neutron star merger",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un frisson venu de loin",
+        "text": "Le 17 août 2017, les détecteurs LIGO (États-Unis) et Virgo (Italie) enregistrent des ondes gravitationnelles : la fusion de deux étoiles à neutrons, à environ 130 millions d'années-lumière. Quelques secondes plus tard, des télescopes captent aussi un éclair de rayons gamma."
+      },
+      {
+        "kind": "stat",
+        "value": "≈ 70",
+        "label": "observatoires dans le monde ont observé l'événement",
+        "text": "Ondes gravitationnelles, rayons gamma, lumière visible, rayons X, ondes radio : une première pour l'astronomie."
+      },
+      {
+        "kind": "impact",
+        "title": "L'astronomie « multi-messagers »",
+        "text": "Pour la première fois, on étudie un même événement avec la gravité et la lumière. On confirme ainsi qu'une partie de l'or et du platine de l'Univers naît dans ces collisions. La même année, le prix Nobel de physique récompense la détection des ondes gravitationnelles."
+      }
+    ],
+    "hiddenFact": "Après un voyage d'environ 130 millions d'années, les rayons gamma sont arrivés à peine 1,7 seconde après les ondes gravitationnelles : la gravité voyage à la vitesse de la lumière."
+  },
+  {
+    "id": "2018-rgpd",
+    "year": 2018,
+    "title": "Le RGPD protège nos données",
+    "category": "societe",
+    "status": "fait",
+    "mood": "society",
+    "headline": "Le 25 mai 2018, l'Europe donne à chacun des droits sur ses données personnelles.",
+    "image": "/images/past/societe-3.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Nos données nous appartiennent",
+        "text": "Le Règlement général sur la protection des données (RGPD) s'applique dans toute l'Union européenne à partir du 25 mai 2018. Toute organisation qui traite les données d'Européens doit demander un consentement clair, expliquer ce qu'elle en fait et protéger ces informations."
+      },
+      {
+        "kind": "stat",
+        "value": "4 %",
+        "label": "du chiffre d'affaires mondial : l'amende maximale possible",
+        "text": "Ou 20 millions d'euros si ce montant est plus élevé. De quoi faire réfléchir même les géants du numérique."
+      },
+      {
+        "kind": "impact",
+        "title": "Un modèle copié dans le monde",
+        "text": "Droit d'accéder à ses données, de les corriger ou de les faire effacer : le RGPD a fait de la vie privée un droit concret. Il a inspiré d'autres lois, comme celle de la Californie ou la LGPD au Brésil."
+      }
+    ],
+    "hiddenFact": "En mai 2023, Meta a reçu une amende record de 1,2 milliard d'euros au titre du RGPD pour des transferts de données d'Européens vers les États-Unis."
+  },
+  {
+    "id": "2018-premier-medicament-arn-interferent",
+    "year": 2018,
+    "title": "Premier médicament à ARN interférent",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Pour la première fois, un médicament éteint un gène responsable d'une maladie.",
+    "imageQuery": "RNA interference mechanism",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Couper le message à la source",
+        "text": "Le 10 août 2018, les États-Unis autorisent le patisiran (Onpattro). Il traite une maladie génétique rare, l'amylose héréditaire à transthyrétine. Le médicament utilise de petits ARN qui bloquent la fabrication de la protéine toxique dans le foie."
+      },
+      {
+        "kind": "stat",
+        "value": "20 ans",
+        "label": "entre la découverte de l'ARN interférent (1998) et ce médicament",
+        "text": "Les découvreurs, Andrew Fire et Craig Mello, avaient reçu le prix Nobel de médecine en 2006."
+      },
+      {
+        "kind": "impact",
+        "title": "Une nouvelle famille de traitements",
+        "text": "Le patisiran ouvre la voie aux médicaments qui « réduisent au silence » un gène précis. D'autres ont suivi pour des maladies du foie, des reins ou du cholestérol. La science fondamentale devient soin."
+      }
+    ],
+    "hiddenFact": "Le patisiran est transporté dans le corps par des nanoparticules lipidiques, la même famille de technologie qui servira à livrer les vaccins à ARN messager contre la Covid-19.",
+    "image": "/images/events/2018-premier-medicament-arn-interferent.jpg"
+  },
+  {
+    "id": "2019-premiere-image-trou-noir",
+    "year": 2019,
+    "title": "Première image d'un trou noir",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Le 10 avril 2019, l'humanité voit enfin l'ombre d'un trou noir géant.",
+    "image": "/images/past/espace-3.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un télescope grand comme la Terre",
+        "text": "La collaboration Event Horizon Telescope a relié huit radiotélescopes répartis sur la planète pour créer un télescope virtuel de la taille de la Terre. Cible : le trou noir au cœur de la galaxie M87."
+      },
+      {
+        "kind": "stat",
+        "value": "6,5 milliards",
+        "label": "de fois la masse du Soleil pour le trou noir de M87",
+        "text": "Il se trouve à environ 55 millions d'années-lumière de nous."
+      },
+      {
+        "kind": "impact",
+        "title": "Einstein, encore gagnant",
+        "text": "Cet anneau de lumière autour d'une ombre noire correspond aux prédictions de la relativité générale. Ce qui n'était qu'une théorie devient une photo. En 2022, la même équipe photographie Sagittarius A*, le trou noir de notre galaxie."
+      }
+    ],
+    "hiddenFact": "Les données étaient trop volumineuses pour Internet : des centaines de disques durs ont été transportés en avion jusqu'aux centres de calcul."
+  },
+  {
+    "id": "2019-avantage-quantique",
+    "year": 2019,
+    "title": "Un ordinateur quantique bat un record",
+    "category": "numerique",
+    "status": "fait",
+    "mood": "digital",
+    "headline": "Le processeur Sycamore de Google réussit un calcul jugé hors de portée des machines classiques.",
+    "imageQuery": "Google Sycamore quantum processor",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "53 qubits au travail",
+        "text": "En octobre 2019, Google publie dans la revue Nature un résultat obtenu avec Sycamore, une puce de 53 qubits fonctionnels. Elle réalise en environ 200 secondes un calcul très spécialisé, conçu pour tester la puissance quantique."
+      },
+      {
+        "kind": "stat",
+        "value": "200 s",
+        "label": "pour un calcul estimé à 10 000 ans par Google sur un superordinateur",
+        "text": "IBM a contesté cette estimation, l'évaluant plutôt à quelques jours : la course entre quantique et classique reste vive."
+      },
+      {
+        "kind": "impact",
+        "title": "Le quantique sort du laboratoire",
+        "text": "Ce calcul n'avait pas d'utilité pratique, mais il prouve qu'une machine quantique peut dépasser les ordinateurs classiques sur certaines tâches. Il a relancé les investissements pour, un jour, simuler des molécules ou de nouveaux matériaux."
+      }
+    ],
+    "hiddenFact": "La puce Sycamore comptait 54 qubits, mais l'un d'eux ne fonctionnait pas : l'expérience s'est faite avec 53.",
+    "image": "/images/events/2019-avantage-quantique.jpg"
+  },
+  {
+    "id": "2020-vaccins-arn",
+    "year": 2020,
+    "title": "Vaccins à ARN messager contre la Covid",
+    "category": "sante",
+    "status": "fait",
+    "mood": "pandemic",
+    "headline": "Face à la pandémie, la science crée des vaccins efficaces en moins d'un an.",
+    "image": "/images/past/sante-2.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "La course contre le virus",
+        "text": "Début 2020, le SARS-CoV-2 se répand dans le monde. Dès janvier, des scientifiques chinois partagent son génome. À partir de cette « recette », des équipes conçoivent des vaccins à ARN messager, une technologie étudiée depuis des décennies."
+      },
+      {
+        "kind": "stat",
+        "value": "95 %",
+        "label": "d'efficacité contre la forme symptomatique dans l'essai clinique",
+        "text": "Résultat de l'essai de phase 3 du vaccin Pfizer-BioNTech, publié fin 2020."
+      },
+      {
+        "kind": "story",
+        "title": "Une première mondiale",
+        "text": "Le 2 décembre 2020, le Royaume-Uni autorise le premier vaccin à ARN messager. Le 8 décembre, Margaret Keenan, 90 ans, devient la première personne vaccinée hors essai clinique."
+      },
+      {
+        "kind": "impact",
+        "title": "Des millions de vies sauvées",
+        "text": "Les vaccins contre la Covid-19 ont sauvé des millions de vies. L'ARN messager est désormais étudié contre la grippe, certains cancers et d'autres maladies. Katalin Karikó et Drew Weissman ont reçu le prix Nobel de médecine 2023."
+      }
+    ],
+    "hiddenFact": "Un vaccin à ARN messager ne modifie pas notre ADN : il donne à nos cellules une recette temporaire, vite détruite, pour fabriquer une protéine du virus."
+  },
+  {
+    "id": "2020-alphafold",
+    "year": 2020,
+    "title": "AlphaFold résout le repliement des protéines",
+    "category": "ia",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Une IA prédit la forme 3D des protéines avec une précision proche des expériences.",
+    "image": "/images/past/sante-3.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un casse-tête de 50 ans",
+        "text": "Les protéines sont les machines de la vie. Leur fonction dépend de leur forme en 3D, très difficile à mesurer. En novembre 2020, lors de la compétition CASP14, AlphaFold 2 de DeepMind prédit ces formes avec une précision inédite."
+      },
+      {
+        "kind": "stat",
+        "value": "200 millions",
+        "label": "de structures de protéines prédites et partagées en 2022",
+        "text": "Presque toutes les protéines connues, mises gratuitement à disposition des chercheurs du monde entier."
+      },
+      {
+        "kind": "impact",
+        "title": "La biologie accélère",
+        "text": "Ce qui demandait parfois des années de laboratoire prend désormais quelques minutes. Vaccins, enzymes contre le plastique, médicaments : AlphaFold aide des milliers d'équipes. Ses créateurs ont reçu le prix Nobel de chimie 2024."
+      }
+    ],
+    "hiddenFact": "Le prix Nobel de chimie 2024 a été partagé entre Demis Hassabis et John Jumper (AlphaFold) et David Baker, pionnier de la conception de protéines par ordinateur."
+  },
+  {
+    "id": "2021-ingenuity-vole-sur-mars",
+    "year": 2021,
+    "title": "Ingenuity, premier vol sur une autre planète",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "Le 19 avril 2021, un petit hélicoptère décolle dans le ciel martien.",
+    "image": "/images/past/espace-4.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Voler dans un air presque vide",
+        "text": "Le 18 février 2021, le rover Perseverance se pose sur Mars, dans le cratère Jezero. Sous son ventre : Ingenuity, un hélicoptère de 1,8 kg. L'atmosphère martienne est très peu dense, ses pales doivent donc tourner extrêmement vite."
+      },
+      {
+        "kind": "stat",
+        "value": "72 vols",
+        "label": "réalisés, alors que 5 seulement étaient prévus",
+        "text": "Ingenuity a volé pendant près de trois ans, jusqu'en janvier 2024."
+      },
+      {
+        "kind": "impact",
+        "title": "Une nouvelle façon d'explorer",
+        "text": "Ingenuity prouve qu'on peut voler sur un autre monde. Les futures missions pourront utiliser des drones pour repérer le terrain, comme le fera Dragonfly sur Titan, la lune de Saturne."
+      }
+    ],
+    "hiddenFact": "Ingenuity emportait un petit morceau de tissu de l'aile du Flyer des frères Wright, le premier avion motorisé de 1903."
+  },
+  {
+    "id": "2021-vaccin-paludisme",
+    "year": 2021,
+    "title": "Premier vaccin contre le paludisme",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Le 6 octobre 2021, l'OMS recommande un vaccin contre l'une des maladies les plus meurtrières.",
+    "imageQuery": "malaria vaccine RTS,S child vaccination",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un ennemi transmis par les moustiques",
+        "text": "Le paludisme est causé par un parasite transmis par des moustiques. Il frappe surtout les jeunes enfants en Afrique. Après des essais dans plusieurs pays, l'Organisation mondiale de la santé recommande le vaccin RTS,S pour les enfants."
+      },
+      {
+        "kind": "stat",
+        "value": "≈ 600 000",
+        "label": "morts du paludisme chaque année dans le monde",
+        "text": "Selon l'OMS, la grande majorité sont des enfants de moins de 5 ans vivant en Afrique."
+      },
+      {
+        "kind": "impact",
+        "title": "Une arme de plus",
+        "text": "C'est le premier vaccin recommandé contre une maladie humaine causée par un parasite. En 2023, l'OMS recommande un second vaccin, R21. Avec les moustiquaires et les traitements, ils aident à protéger des millions d'enfants."
+      }
+    ],
+    "hiddenFact": "Le développement du vaccin RTS,S a commencé en 1987 : plus de 30 ans de recherche avant sa recommandation par l'OMS.",
+    "image": "/images/events/2021-vaccin-paludisme.jpg"
+  },
+  {
+    "id": "2022-ia-generative-grand-public",
+    "year": 2022,
+    "title": "L'IA générative arrive chez tout le monde",
+    "category": "ia",
+    "status": "fait",
+    "mood": "ai",
+    "headline": "Le 30 novembre 2022, ChatGPT permet à chacun de discuter avec une IA.",
+    "image": "/images/past/societe-4.jpg",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Une IA qui répond en français",
+        "text": "OpenAI lance ChatGPT en accès libre. On peut lui poser des questions, lui demander un résumé, un poème ou du code. Au même moment, des IA comme DALL·E ou Stable Diffusion créent des images à partir de simples phrases."
+      },
+      {
+        "kind": "stat",
+        "value": "100 millions",
+        "label": "d'utilisateurs en environ deux mois, selon les estimations",
+        "text": "À l'époque, aucune application grand public n'avait grandi aussi vite."
+      },
+      {
+        "kind": "impact",
+        "title": "Un outil pour tous",
+        "text": "L'IA n'est plus réservée aux spécialistes. Elle aide à apprendre, traduire, programmer. Elle pose aussi de nouvelles questions sur la vérité, l'école et le travail, que la société commence à débattre."
+      }
+    ],
+    "hiddenFact": "ChatGPT repose sur l'architecture Transformer, inventée en 2017 par des chercheurs de Google."
+  },
+  {
+    "id": "2022-ignition-fusion",
+    "year": 2022,
+    "title": "Fusion nucléaire : l'ignition atteinte",
+    "category": "planete",
+    "status": "fait",
+    "mood": "climate",
+    "headline": "Le 5 décembre 2022, une réaction de fusion produit plus d'énergie que les lasers n'en apportent.",
+    "image": "/images/past/planete-3.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Allumer une petite étoile",
+        "text": "Au National Ignition Facility, en Californie, 192 lasers frappent une minuscule capsule de combustible. Les atomes d'hydrogène fusionnent, comme au cœur du Soleil. Pour la première fois, la réaction libère plus d'énergie que celle des lasers."
+      },
+      {
+        "kind": "stat",
+        "value": "3,15 MJ",
+        "label": "produits pour 2,05 MJ d'énergie laser envoyée",
+        "text": "Mais faire fonctionner les lasers demande bien plus d'énergie : une centrale à fusion reste un défi pour les décennies à venir."
+      },
+      {
+        "kind": "impact",
+        "title": "Une preuve scientifique",
+        "text": "Des chercheurs poursuivaient ce but depuis plus de 60 ans. La fusion pourrait un jour fournir une électricité abondante, sans CO2 et avec peu de déchets durables. L'ignition prouve que le principe fonctionne."
+      }
+    ],
+    "hiddenFact": "La capsule de combustible visée par les lasers est plus petite qu'un grain de poivre."
+  },
+  {
+    "id": "2023-casgevy-crispr",
+    "year": 2023,
+    "title": "Premier traitement CRISPR autorisé",
+    "category": "sante",
+    "status": "fait",
+    "mood": "bio",
+    "headline": "Les « ciseaux génétiques » soignent la drépanocytose, une maladie du sang.",
+    "image": "/images/past/sante-5.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Réparer le sang",
+        "text": "La drépanocytose déforme les globules rouges, provoquant des douleurs intenses. Le 16 novembre 2023, le Royaume-Uni autorise Casgevy, premier médicament au monde basé sur CRISPR. Les États-Unis suivent le 8 décembre."
+      },
+      {
+        "kind": "stat",
+        "value": "11 ans",
+        "label": "entre l'article fondateur sur CRISPR (2012) et ce traitement",
+        "text": "Emmanuelle Charpentier et Jennifer Doudna ont reçu le prix Nobel de chimie 2020 pour cet outil."
+      },
+      {
+        "kind": "impact",
+        "title": "L'édition génétique soigne",
+        "text": "On prélève les cellules souches du patient, on les modifie avec CRISPR, puis on les réinjecte. Ce traitement reste très cher, mais il prouve que modifier l'ADN peut soigner des maladies héréditaires."
+      }
+    ],
+    "hiddenFact": "Victoria Gray, une Américaine, a été en 2019 la première patiente atteinte de drépanocytose traitée dans l'essai de ce traitement CRISPR."
+  },
+  {
+    "id": "2023-deux-tiers-humanite-en-ligne",
+    "year": 2023,
+    "title": "Deux humains sur trois connectés",
+    "category": "numerique",
+    "status": "fait",
+    "mood": "digital",
+    "headline": "Selon l'ONU, 5,4 milliards de personnes utilisent Internet en 2023.",
+    "image": "/images/past/societe-5.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Le monde dans la poche",
+        "text": "Grâce aux smartphones bon marché et aux réseaux mobiles, Internet atteint des régions qui n'avaient jamais eu de téléphone fixe. L'Union internationale des télécommunications (UIT) mesure cette progression chaque année."
+      },
+      {
+        "kind": "stat",
+        "value": "67 %",
+        "label": "de la population mondiale utilise Internet en 2023 (UIT)",
+        "text": "En 2005, c'était moins d'une personne sur cinq."
+      },
+      {
+        "kind": "impact",
+        "title": "Savoir et services pour tous",
+        "text": "Cours en ligne, paiement mobile, télémédecine, alertes météo : la connexion change la vie de milliards de personnes. Le défi est maintenant de connecter tous ceux qui restent hors ligne."
+      }
+    ],
+    "hiddenFact": "En 2023, environ 2,6 milliards de personnes n'utilisaient toujours pas Internet, selon l'UIT."
+  },
+  {
+    "id": "2024-reglement-europeen-ia",
+    "year": 2024,
+    "title": "La première grande loi sur l'IA",
+    "category": "societe",
+    "status": "fait",
+    "mood": "society",
+    "headline": "Le 1er août 2024, l'Union européenne fixe des règles pour une IA digne de confiance.",
+    "imageQuery": "European Parliament Strasbourg hemicycle",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Encadrer sans freiner",
+        "text": "Adopté par le Parlement européen en mars 2024, le règlement européen sur l'intelligence artificielle (AI Act) entre en vigueur le 1er août 2024. C'est la première loi complète sur l'IA au monde."
+      },
+      {
+        "kind": "stat",
+        "value": "7 %",
+        "label": "du chiffre d'affaires mondial : l'amende maximale prévue",
+        "text": "Ou 35 millions d'euros, pour les usages interdits de l'IA."
+      },
+      {
+        "kind": "impact",
+        "title": "Des règles selon le risque",
+        "text": "Plus une IA est risquée, plus elle est encadrée. La « notation sociale » des citoyens est interdite, et les contenus générés par IA devront être signalés. Ses obligations s'appliquent progressivement entre 2025 et 2027."
+      }
+    ],
+    "hiddenFact": "La Commission européenne avait proposé ce texte dès avril 2021, plus d'un an avant la sortie de ChatGPT.",
+    "image": "/images/events/2024-reglement-europeen-ia.jpg"
+  },
+  {
+    "id": "2024-change-6-face-cachee-lune",
+    "year": 2024,
+    "title": "Des roches de la face cachée de la Lune",
+    "category": "espace",
+    "status": "fait",
+    "mood": "space",
+    "headline": "La mission chinoise Chang'e 6 rapporte les premiers échantillons de la face cachée de la Lune.",
+    "imageQuery": "Chang'e 6 lunar far side",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Là où l'on ne voit jamais",
+        "text": "Début juin 2024, Chang'e 6 se pose dans l'immense bassin Pôle Sud-Aitken, sur la face cachée de la Lune. Comme cette face ne voit jamais la Terre, un satellite relais est indispensable pour communiquer."
+      },
+      {
+        "kind": "stat",
+        "value": "1 935 g",
+        "label": "de roches et de poussière lunaires ramenés sur Terre",
+        "text": "La capsule atterrit en Mongolie-Intérieure le 25 juin 2024."
+      },
+      {
+        "kind": "impact",
+        "title": "Comprendre l'histoire de la Lune",
+        "text": "Les deux faces de la Lune sont très différentes. Ces échantillons, une première, aident à comprendre pourquoi et à reconstituer les débuts du système solaire. Ils sont étudiés par des scientifiques de plusieurs pays."
+      }
+    ],
+    "hiddenFact": "Chang'e 6 emportait l'instrument français DORN, conçu pour mesurer le radon s'échappant du sol lunaire."
+  },
+  {
+    "id": "2025-robotaxis",
+    "year": 2025,
+    "title": "Les robotaxis entrent dans le quotidien",
+    "category": "robotique",
+    "status": "fait",
+    "mood": "robot",
+    "headline": "Dans plusieurs villes, des voitures sans conducteur transportent chaque jour des milliers de passagers.",
+    "imageQuery": "Waymo Jaguar I-Pace driverless",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Personne au volant",
+        "text": "En 2025, les robotaxis de Waymo circulent sans conducteur à Phoenix, San Francisco, Los Angeles, Austin et Atlanta. En Chine, Apollo Go de Baidu opère aussi à grande échelle, notamment à Wuhan."
+      },
+      {
+        "kind": "stat",
+        "value": "250 000",
+        "label": "courses payantes par semaine pour Waymo (avril 2025)",
+        "text": "Caméras, lidars et radars permettent à la voiture de « voir » à 360 degrés, de jour comme de nuit."
+      },
+      {
+        "kind": "impact",
+        "title": "Le robot sort de l'usine",
+        "text": "Pour la première fois, des robots autonomes partagent la rue avec le public au quotidien. Une promesse pour la sécurité routière et la mobilité des personnes qui ne peuvent pas conduire, qui soulève aussi des débats sur l'emploi."
+      }
+    ],
+    "hiddenFact": "Waymo est né en 2009 sous le nom de « projet de voiture autonome de Google ».",
+    "image": "/images/events/2025-robotaxis.jpg"
+  },
+  {
+    "id": "2025-renouvelables-depassent-charbon",
+    "year": 2025,
+    "title": "Les renouvelables dépassent le charbon",
+    "category": "planete",
+    "status": "fait",
+    "mood": "climate",
+    "headline": "Au premier semestre 2025, le monde produit plus d'électricité renouvelable qu'avec le charbon.",
+    "imageQuery": "solar farm aerial view",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Le soleil prend le relais",
+        "text": "Selon le groupe de réflexion Ember, les énergies renouvelables ont produit plus d'électricité que le charbon dans le monde au premier semestre 2025. Une première historique, portée surtout par l'essor du solaire et de l'éolien."
+      },
+      {
+        "kind": "stat",
+        "value": "-90 %",
+        "label": "de baisse du coût de l'électricité solaire entre 2010 et 2023",
+        "text": "Selon l'Agence internationale pour les énergies renouvelables (IRENA), pour les grandes centrales solaires."
+      },
+      {
+        "kind": "impact",
+        "title": "Une énergie propre et bon marché",
+        "text": "Le solaire est devenu l'une des sources d'électricité les moins chères. Des pays entiers peuvent se développer en émettant moins de CO2. La lutte contre le réchauffement reste longue, mais la transition est en marche."
+      }
+    ],
+    "hiddenFact": "L'effet photovoltaïque a été découvert en 1839 par le Français Edmond Becquerel, alors âgé de 19 ans.",
+    "image": "/images/events/2025-renouvelables-depassent-charbon.jpg"
+  },
+  {
+    "id": "2026-agents-ia-quotidien",
+    "year": 2026,
+    "title": "L'IA devient un assistant du quotidien",
+    "category": "ia",
+    "status": "recherche",
+    "mood": "ai",
+    "headline": "Les IA ne se contentent plus de répondre : des « agents » commencent à agir pour nous.",
+    "featured": true,
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "De la réponse à l'action",
+        "text": "Depuis 2025, des « agents » d'IA savent enchaîner des tâches : chercher sur le Web, écrire et tester du code, remplir un tableau. Les développeurs, les étudiants et les entreprises les utilisent de plus en plus."
+      },
+      {
+        "kind": "stat",
+        "value": "800 millions",
+        "label": "d'utilisateurs chaque semaine pour ChatGPT (octobre 2025)",
+        "text": "Moins de trois ans après son lancement, l'IA générative fait partie du quotidien de centaines de millions de personnes."
+      },
+      {
+        "kind": "impact",
+        "title": "Un nouvel outil à apprivoiser",
+        "text": "Bien utilisée, l'IA aide à apprendre, créer et soigner. Elle peut aussi se tromper avec assurance. Apprendre à vérifier ses réponses et à garder le contrôle devient une compétence essentielle."
+      }
+    ],
+    "hiddenFact": "En juillet 2025, des IA de Google DeepMind et d'OpenAI ont atteint un niveau « médaille d'or » aux Olympiades internationales de mathématiques."
+  },
+  {
+    "id": "2026-traite-haute-mer",
+    "year": 2026,
+    "title": "Le traité sur la haute mer entre en vigueur",
+    "category": "planete",
+    "status": "fait",
+    "mood": "climate",
+    "headline": "Le 17 janvier 2026, l'océan international obtient enfin une loi pour protéger sa vie marine.",
+    "image": "/images/past/planete-5.jpg",
+    "chapters": [
+      {
+        "kind": "story",
+        "title": "Un océan sans loi",
+        "text": "La haute mer commence là où s'arrêtent les eaux des pays. Elle était peu protégée. Adopté à l'ONU le 19 juin 2023, le traité sur la haute mer (BBNJ) a été ratifié par plus de 60 pays, ce qui lui permet d'entrer en vigueur en janvier 2026."
+      },
+      {
+        "kind": "stat",
+        "value": "≈ 2/3",
+        "label": "de la surface des océans se trouve en haute mer",
+        "text": "Une zone immense qui abrite baleines, tortues, coraux profonds et une biodiversité encore mal connue."
+      },
+      {
+        "kind": "impact",
+        "title": "Protéger le bien commun",
+        "text": "Le traité permet de créer des aires marines protégées en haute mer et impose des études d'impact environnemental. C'est un outil clé pour l'objectif mondial de protéger 30 % des océans d'ici 2030."
+      }
+    ],
+    "hiddenFact": "Il a fallu près de 20 ans de discussions à l'ONU pour aboutir à ce traité."
+  }
+]

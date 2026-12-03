@@ -1,55 +1,152 @@
-import { lazy, Suspense, useState } from 'react'
-import { getRoom } from './content'
+import { useEffect, useState } from 'react'
+import { getRoom, ROOMS } from './content'
 import { getProgress, useGame } from './engine/gameState'
+import { resolveEnding } from './engine/resolve'
 import { useSettings } from './lib/settings'
-import { Lobby } from './components/Lobby'
-import { RoomView } from './components/RoomView'
+import { sfx, startAmbient, stopAmbient } from './lib/sound'
 import { SettingsPanel } from './components/SettingsPanel'
+import { Prologue } from './game/Prologue'
+import { Lobby } from './game/Lobby'
+import { Room } from './game/Room'
 
-// three.js is only downloaded when the 3D mode is on.
-const MuseumCanvas = lazy(() => import('./scene3d/MuseumCanvas'))
+const INTRO_KEY = 'musee-des-futurs:intro-seen'
+
+function introSeen() {
+  try {
+    return localStorage.getItem(INTRO_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+type View = { screen: 'prologue' } | { screen: 'lobby' } | { screen: 'room'; roomId: string }
 
 export default function App() {
   const [state, dispatch] = useGame()
-  const { settings } = useSettings()
+  const { settings, update } = useSettings()
+  const [view, setView] = useState<View>(() => (introSeen() ? { screen: 'lobby' } : { screen: 'prologue' }))
+  const [entering, setEntering] = useState<string | null>(null)
+  const [fade, setFade] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const { view } = state
-  const room = view.screen === 'room' ? getRoom(view.roomId) : null
+  const [galleryOpen, setGalleryOpen] = useState(false)
+
+  // Browsers only allow audio after a user gesture.
+  useEffect(() => {
+    if (!settings.sound) return stopAmbient()
+    const start = () => startAmbient()
+    window.addEventListener('pointerdown', start, { once: true })
+    window.addEventListener('keydown', start, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', start)
+      window.removeEventListener('keydown', start)
+    }
+  }, [settings.sound])
+
+  /** Scene change: push the camera toward the door, then a warm light carries us into the next room. */
+  const go = (next: View, door?: string) => {
+    const delay = settings.reducedMotion ? 0 : 1000
+    if (door) setEntering(door)
+    sfx.door()
+    window.setTimeout(() => setFade(true), delay * 0.55)
+    window.setTimeout(() => {
+      setView(next)
+      setEntering(null)
+    }, delay)
+    window.setTimeout(() => setFade(false), delay + 450)
+  }
+
+  const endPrologue = () => {
+    try {
+      localStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      // ignore
+    }
+    go({ screen: 'lobby' })
+  }
+
+  const done = ROOMS.filter((r) => state.progress[r.id]?.endingId)
 
   return (
     <>
-      {settings.mode3d ? (
-        <Suspense fallback={<div className="stage stage--2d" aria-hidden="true" />}>
-          <MuseumCanvas
-            view={view}
-            progress={state.progress}
-            reducedMotion={settings.reducedMotion}
-            onEnterRoom={(roomId) => dispatch({ type: 'enterRoom', roomId })}
-            onOpenDoor={(door) => dispatch({ type: 'openDoor', door })}
+      <main className="game">
+        <h1 className="sr-only">Le Musée des Futurs, un jeu narratif</h1>
+        {view.screen === 'prologue' && <Prologue onDone={endPrologue} />}
+        {view.screen === 'lobby' && (
+          <Lobby progress={state.progress} entering={entering} onEnter={(id) => go({ screen: 'room', roomId: id }, id)} />
+        )}
+        {view.screen === 'room' && (
+          <Room
+            key={view.roomId}
+            room={getRoom(view.roomId)}
+            progress={getProgress(state, view.roomId)}
+            dispatch={dispatch}
+            onLobby={() => go({ screen: 'lobby' })}
           />
-        </Suspense>
-      ) : (
-        <div
-          className="stage stage--2d"
-          aria-hidden="true"
-          style={room ? { ['--room' as string]: room.color } : undefined}
-        />
-      )}
-
-      <a className="skip-link" href="#main">
-        Aller au contenu
-      </a>
-      <button className="settings-btn btn btn--ghost btn--small" onClick={() => setSettingsOpen(true)}>
-        <span aria-hidden="true">⚙</span> Accessibilité
-      </button>
-
-      <main id="main" className={`overlay overlay--${view.screen} ${settings.mode3d ? '' : 'is-2d'}`}>
-        {view.screen === 'lobby' || !room ? (
-          <Lobby progress={state.progress} onEnter={(roomId) => dispatch({ type: 'enterRoom', roomId })} />
-        ) : (
-          <RoomView room={room} progress={getProgress(state, room.id)} openDoor={view.openDoor} dispatch={dispatch} />
         )}
       </main>
+
+      {view.screen !== 'prologue' && (
+        <nav className="hud2" aria-label="Menu">
+          {view.screen === 'room' ? (
+            <button className="hud2-btn" onClick={() => go({ screen: 'lobby' })}>
+              <span aria-hidden="true">←</span> Le hall
+            </button>
+          ) : (
+            <button className="hud2-btn" onClick={() => setGalleryOpen(true)}>
+              Galerie des futurs · {done.length}/4
+            </button>
+          )}
+          <span className="hud2-right">
+            <button
+              className="hud2-icon"
+              onClick={() => update({ sound: !settings.sound })}
+              aria-pressed={settings.sound}
+              aria-label={settings.sound ? 'Couper le son' : 'Activer le son'}
+            >
+              {settings.sound ? '♪' : '✕'}
+            </button>
+            <button className="hud2-icon" onClick={() => setSettingsOpen(true)} aria-label="Accessibilité et réglages">
+              ⚙
+            </button>
+          </span>
+        </nav>
+      )}
+
+      {fade && <div className="scene-fade" aria-hidden="true" />}
+
+      {galleryOpen && (
+        <div className="gallery2" role="dialog" aria-modal="true" aria-labelledby="g2-title" onClick={() => setGalleryOpen(false)}>
+          <div className="gallery2-sheet" onClick={(e) => e.stopPropagation()}>
+            <h2 id="g2-title">Galerie des futurs</h2>
+            <p className="gallery2-sub">Chaque salle terminée expose le futur de 2046 que tu as reconstruit.</p>
+            <ul>
+              {ROOMS.map((r) => {
+                const p = getProgress(state, r.id)
+                return (
+                  <li key={r.id}>
+                    <span className="g2-room">{r.title}</span>
+                    <span className="g2-end">{p.endingId ? resolveEnding(r, p).title : 'Cadre vide : salle à explorer'}</span>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="narr-actions">
+              <button
+                className="narr-btn"
+                onClick={() => {
+                  setGalleryOpen(false)
+                  setView({ screen: 'prologue' })
+                }}
+              >
+                Revoir l'introduction
+              </button>
+              <button className="narr-btn narr-btn--primary" onClick={() => setGalleryOpen(false)} autoFocus>
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <SettingsPanel
         open={settingsOpen}
@@ -57,6 +154,7 @@ export default function App() {
         onResetAll={() => {
           dispatch({ type: 'resetAll' })
           setSettingsOpen(false)
+          setView({ screen: 'lobby' })
         }}
       />
     </>

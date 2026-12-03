@@ -10,27 +10,37 @@
       {
         "year": "2010 – 2020",
         "title": "Le soleil devient bon marché",
-        "text": "En dix ans, le prix des panneaux solaires chute d'environ 90 %. Le solaire devient l'une des sources d'électricité les moins chères de l'histoire."
+        "text": "En dix ans, le prix des panneaux solaires chute d'environ 90 %. Le solaire devient l'une des sources d'électricité les moins chères de l'histoire.",
+        "image": "/images/past/planete-1.jpg",
+        "alt": "Vue aérienne d'une ferme solaire"
       },
       {
         "year": "2015",
         "title": "L'Accord de Paris",
-        "text": "Presque tous les pays du monde s'engagent à limiter le réchauffement climatique bien en dessous de 2 °C. Une première dans l'histoire de la diplomatie."
+        "text": "Presque tous les pays du monde s'engagent à limiter le réchauffement climatique bien en dessous de 2 °C. Une première dans l'histoire de la diplomatie.",
+        "image": "/images/past/planete-2.jpg",
+        "alt": "Photo de groupe des dirigeants du monde à la COP21 à Paris"
       },
       {
         "year": "2022",
         "title": "L'étincelle de la fusion",
-        "text": "Au laboratoire national Lawrence Livermore, une réaction de fusion nucléaire produit pour la première fois plus d'énergie que celle apportée par les lasers."
+        "text": "Au laboratoire national Lawrence Livermore, une réaction de fusion nucléaire produit pour la première fois plus d'énergie que celle apportée par les lasers.",
+        "image": "/images/past/planete-3.jpg",
+        "alt": "Intérieur de la chambre cible du National Ignition Facility, tapissée de panneaux bleus"
       },
       {
         "year": "2023",
         "title": "La couche d'ozone se répare",
-        "text": "Un rapport de l'ONU confirme que la couche d'ozone est en voie de guérison grâce à l'interdiction mondiale des CFC. La preuve qu'agir ensemble fonctionne."
+        "text": "Un rapport de l'ONU confirme que la couche d'ozone est en voie de guérison grâce à l'interdiction mondiale des CFC. La preuve qu'agir ensemble fonctionne.",
+        "image": "/images/past/planete-4.jpg",
+        "alt": "Visualisation de la NOAA montrant le trou de la couche d'ozone au-dessus de l'Antarctique"
       },
       {
         "year": "2023",
         "title": "Le traité de la haute mer",
-        "text": "Les Nations unies adoptent un traité pour protéger la biodiversité marine dans les eaux internationales, qui couvrent près de la moitié de la planète."
+        "text": "Les Nations unies adoptent un traité pour protéger la biodiversité marine dans les eaux internationales, qui couvrent près de la moitié de la planète.",
+        "image": "/images/past/planete-5.jpg",
+        "alt": "Récif de corail et poissons sous l'eau"
       }
     ],
     "hook": "Malgré des évènements parfois terribles, l'Humanité a trouvé une solution pour réparer sa planète… Et toi, sauras-tu faire de même ?"
@@ -40,12 +50,17 @@
       "year": 2030,
       "variants": [
         {
-          "when": { "prevGood": null },
+          "when": {
+            "prevGood": null
+          },
           "glitch": "En 2030, pour sauver le climat, l'Humanité mise sur {0} et {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["un voile de soufre dans le ciel", "la croissance à tout prix"],
+              "fills": [
+                "un voile de soufre dans le ciel",
+                "la croissance à tout prix"
+              ],
               "good": false,
               "outcome": {
                 "title": "Le ciel blanc",
@@ -54,7 +69,10 @@
             },
             {
               "id": "B",
-              "fills": ["les énergies renouvelables", "la sobriété"],
+              "fills": [
+                "les énergies renouvelables",
+                "la sobriété"
+              ],
               "good": true,
               "outcome": {
                 "title": "La grande transition",
@@ -69,12 +87,17 @@
       "year": 2035,
       "variants": [
         {
-          "when": { "prevGood": true },
+          "when": {
+            "prevGood": true
+          },
           "glitch": "En 2035, {0} s'étendent sur {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["les aires marines protégées", "30 % des océans"],
+              "fills": [
+                "les aires marines protégées",
+                "30 % des océans"
+              ],
               "good": true,
               "outcome": {
                 "title": "Les océans respirent",
@@ -83,7 +106,10 @@
             },
             {
               "id": "B",
-              "fills": ["les mines sous-marines", "les grands fonds"],
+              "fills": [
+                "les mines sous-marines",
+                "les grands fonds"
+              ],
               "good": false,
               "outcome": {
                 "title": "Les abysses pillés",
@@ -93,12 +119,17 @@
           ]
         },
         {
-          "when": { "prevGood": false },
+          "when": {
+            "prevGood": false
+          },
           "glitch": "En 2035, après {0}, les villes décident de {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["des sécheresses records", "climatiser à outrance"],
+              "fills": [
+                "des sécheresses records",
+                "climatiser à outrance"
+              ],
               "good": false,
               "outcome": {
                 "title": "La spirale de la clim",
@@ -107,7 +138,10 @@
             },
             {
               "id": "B",
-              "fills": ["l'été le plus chaud de l'histoire", "planter des forêts urbaines et retirer le béton"],
+              "fills": [
+                "l'été le plus chaud de l'histoire",
+                "planter des forêts urbaines et retirer le béton"
+              ],
               "good": true,
               "outcome": {
                 "title": "Les villes-forêts",
@@ -122,12 +156,17 @@
       "year": 2040,
       "variants": [
         {
-          "when": { "prevGood": true },
+          "when": {
+            "prevGood": true
+          },
           "glitch": "En 2040, {0} alimente désormais {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["le premier réacteur à fusion", "une ville entière, jour et nuit"],
+              "fills": [
+                "le premier réacteur à fusion",
+                "une ville entière, jour et nuit"
+              ],
               "good": true,
               "outcome": {
                 "title": "Le soleil en bouteille",
@@ -136,7 +175,10 @@
             },
             {
               "id": "B",
-              "fills": ["le « charbon propre »", "des millions de foyers"],
+              "fills": [
+                "le « charbon propre »",
+                "des millions de foyers"
+              ],
               "good": false,
               "outcome": {
                 "title": "Le mirage du charbon propre",
@@ -146,12 +188,17 @@
           ]
         },
         {
-          "when": { "prevGood": false },
+          "when": {
+            "prevGood": false
+          },
           "glitch": "En 2040, {0} restaurent {1}.",
           "choices": [
             {
               "id": "A",
-              "fills": ["des drones privés payants", "uniquement les terres des plus riches"],
+              "fills": [
+                "des drones privés payants",
+                "uniquement les terres des plus riches"
+              ],
               "good": false,
               "outcome": {
                 "title": "Les îlots verts",
@@ -160,7 +207,10 @@
             },
             {
               "id": "B",
-              "fills": ["des millions de citoyens bénévoles", "les zones humides et les forêts brûlées"],
+              "fills": [
+                "des millions de citoyens bénévoles",
+                "les zones humides et les forêts brûlées"
+              ],
               "good": true,
               "outcome": {
                 "title": "La grande restauration",

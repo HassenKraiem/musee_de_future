@@ -1,0 +1,611 @@
+[
+  {
+    "id": "2027-ia-chercheuse-medicaments",
+    "year": 2027,
+    "title": "L'IA accélère les nouveaux médicaments",
+    "category": "ia",
+    "status": "recherche",
+    "mood": "ai",
+    "headline": "Des IA conçoivent des molécules en quelques mois au lieu de plusieurs années.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "En 2026, AlphaFold prédit déjà la forme de presque toutes les protéines connues, et des molécules imaginées par IA sont en essais cliniques. D'ici 2027, ces outils pourraient devenir le premier réflexe de chaque laboratoire." },
+      { "kind": "stat", "value": "200 M+", "label": "structures de protéines prédites par AlphaFold (base publique)" },
+      { "kind": "impact", "title": "Soigner plus vite", "text": "Un médicament demande souvent plus de 10 ans de travail. Si l'IA raccourcit les premières étapes, les maladies rares et négligées, souvent oubliées faute de rentabilité, pourraient enfin avoir leurs traitements." }
+    ],
+    "hiddenFact": "En 2024, le prix Nobel de chimie a récompensé Demis Hassabis et John Jumper (AlphaFold), ainsi que David Baker pour la conception de protéines."
+  },
+  {
+    "id": "2027-quantique-moins-erreurs",
+    "year": 2027,
+    "title": "Des qubits qui se corrigent eux-mêmes",
+    "category": "numerique",
+    "status": "recherche",
+    "mood": "digital",
+    "headline": "Les ordinateurs quantiques apprennent à corriger leurs propres erreurs.",
+    "chapters": [
+      { "kind": "story", "title": "Où en est-on ?", "text": "Aujourd'hui, les qubits sont fragiles : un rien les perturbe. Des puces comme Willow, de Google, montrent qu'on peut réduire les erreurs en ajoutant des qubits. D'ici 2027, cette correction pourrait devenir assez fiable pour de vrais calculs utiles." },
+      { "kind": "story", "title": "Pourquoi c'est dur", "text": "Un qubit peut être 0 et 1 à la fois, mais la moindre vibration ou chaleur casse cet état. Il faut le refroidir près du zéro absolu et le surveiller sans le toucher." },
+      { "kind": "impact", "title": "Simuler la matière", "text": "Des ordinateurs quantiques fiables pourraient simuler des molécules impossibles à calculer aujourd'hui : engrais moins polluants, batteries, médicaments. Un outil pour comprendre la nature à son propre niveau." }
+    ],
+    "hiddenFact": "En 2024, la puce Willow (105 qubits) a réalisé en 5 minutes un calcul test qui prendrait, selon Google, 10²⁵ ans au meilleur superordinateur."
+  },
+  {
+    "id": "2028-paludisme-recul",
+    "year": 2028,
+    "title": "Le paludisme recule en Afrique",
+    "category": "sante",
+    "status": "recherche",
+    "mood": "bio",
+    "headline": "Vaccins, moustiquaires et suivi numérique : le paludisme perd du terrain.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "Deux vaccins contre le paludisme, RTS,S et R21, sont recommandés par l'OMS et déployés dans plusieurs pays africains depuis 2024. Produits en masse, ils pourraient protéger des millions d'enfants d'ici 2028." },
+      { "kind": "stat", "value": "~600 000", "label": "décès dus au paludisme dans le monde en 2023 (OMS)", "text": "La plupart sont des enfants de moins de 5 ans, en Afrique." },
+      { "kind": "impact", "title": "Une enfance protégée", "text": "Moins de paludisme, c'est moins d'enfants malades, plus d'élèves à l'école et des familles qui respirent. Faire reculer une maladie millénaire montre ce que la coopération mondiale peut accomplir." }
+    ],
+    "hiddenFact": "Le vaccin R21/Matrix-M, conçu à l'université d'Oxford, a été recommandé par l'OMS en 2023. Il est produit à grande échelle en Inde par le Serum Institute."
+  },
+  {
+    "id": "2028-artemis-retour-lune",
+    "year": 2028,
+    "title": "Des humains de retour sur la Lune",
+    "category": "espace",
+    "status": "prevision",
+    "mood": "space",
+    "featured": true,
+    "headline": "Plus de 50 ans après Apollo, le programme Artemis vise le pôle Sud lunaire.",
+    "chapters": [
+      { "kind": "story", "title": "Le plan de la NASA", "text": "Le programme Artemis de la NASA prévoit de reposer des astronautes sur la Lune vers la fin des années 2020, près du pôle Sud, où Apollo n'est jamais allé. Les dates bougent souvent, mais le cap reste fixé." },
+      { "kind": "stat", "value": "1972", "label": "dernière fois qu'un humain a marché sur la Lune (Apollo 17)" },
+      { "kind": "impact", "title": "Apprendre à vivre ailleurs", "text": "Revenir sur la Lune, c'est apprendre à utiliser la glace sur place, à se protéger des radiations, à coopérer entre pays. Des leçons utiles pour l'espace… et pour gérer nos ressources sur Terre." }
+    ],
+    "hiddenFact": "Au pôle Sud de la Lune, certains cratères ne voient jamais le Soleil. Les scientifiques pensent qu'ils renferment de la glace d'eau."
+  },
+  {
+    "id": "2029-apophis-frole-terre",
+    "year": 2029,
+    "title": "Apophis frôle la Terre",
+    "category": "espace",
+    "status": "prevision",
+    "mood": "space",
+    "headline": "Le 13 avril 2029, un astéroïde de 340 m passera plus près que certains de nos satellites.",
+    "chapters": [
+      { "kind": "story", "title": "Un rendez-vous calculé", "text": "Les astronomes l'ont calculé : le 13 avril 2029, l'astéroïde Apophis passera à environ 32 000 km de la Terre, sans danger. Il sera visible à l'œil nu depuis l'Europe et l'Afrique. La sonde OSIRIS-APEX de la NASA doit ensuite l'étudier." },
+      { "kind": "stat", "value": "32 000 km", "label": "distance prévue, plus proche que les satellites géostationnaires" },
+      { "kind": "impact", "title": "La défense planétaire", "text": "Pour la première fois, l'humanité pourra observer de près un gros astéroïde frôlant la Terre. Mieux comprendre ces roches, c'est savoir comment dévier un jour celle qui serait dangereuse." }
+    ],
+    "hiddenFact": "En 2022, la sonde DART de la NASA a percuté l'astéroïde Dimorphos et raccourci son orbite d'environ 32 minutes : la première déviation d'astéroïde réussie."
+  },
+  {
+    "id": "2029-elt-oeil-geant",
+    "year": 2029,
+    "title": "Le plus grand œil tourné vers le ciel",
+    "category": "espace",
+    "status": "prevision",
+    "mood": "space",
+    "headline": "Au Chili, le télescope géant ELT doit ouvrir son miroir de 39 mètres.",
+    "chapters": [
+      { "kind": "story", "title": "Le projet de l'ESO", "text": "L'Observatoire européen austral (ESO) construit l'Extremely Large Telescope au sommet du Cerro Armazones, au Chili. Sa première lumière est prévue vers la fin de la décennie. Ce sera le plus grand télescope optique jamais construit." },
+      { "kind": "stat", "value": "39 m", "label": "diamètre du miroir principal de l'ELT" },
+      { "kind": "impact", "title": "Chercher d'autres mondes", "text": "L'ELT pourrait analyser l'atmosphère de planètes rocheuses autour d'autres étoiles. Savoir si nous sommes seuls changerait notre regard sur la Terre, ce petit point bleu si précieux." }
+    ],
+    "hiddenFact": "Le miroir principal de l'ELT est composé de 798 segments hexagonaux d'environ 1,4 m, assemblés comme les alvéoles d'une ruche."
+  },
+  {
+    "id": "2030-renouvelables-triplees",
+    "year": 2030,
+    "title": "Le monde triple ses énergies vertes",
+    "category": "planete",
+    "status": "prevision",
+    "mood": "climate",
+    "featured": true,
+    "headline": "À la COP28, près de 200 pays ont promis de tripler les renouvelables d'ici 2030.",
+    "chapters": [
+      { "kind": "story", "title": "L'engagement de la COP28", "text": "En 2023, à Dubaï, les pays de la COP28 se sont engagés à tripler la capacité mondiale d'énergies renouvelables d'ici 2030. Solaire et éolien battent des records chaque année : l'objectif est ambitieux, mais à portée." },
+      { "kind": "stat", "value": "x3", "label": "capacité renouvelable mondiale visée pour 2030 (objectif COP28)" },
+      { "kind": "impact", "title": "Respirer mieux", "text": "Plus de soleil et de vent, c'est moins de charbon, un air plus pur et moins de CO₂. Des millions de personnes sans électricité pourraient être raccordées grâce à de petits réseaux solaires locaux." }
+    ],
+    "hiddenFact": "En 2023, le monde a installé environ 510 gigawatts de capacités renouvelables, un record, dont les trois quarts en solaire (AIE)."
+  },
+  {
+    "id": "2030-tuteurs-ia-ecoles",
+    "year": 2030,
+    "title": "Un tuteur IA pour chaque élève",
+    "category": "societe",
+    "status": "recherche",
+    "mood": "ai",
+    "headline": "Des assistants pédagogiques aident chaque élève à avancer à son rythme.",
+    "chapters": [
+      { "kind": "story", "title": "Ce qui existe déjà", "text": "En 2026, des tuteurs IA sont testés dans des écoles : ils expliquent et posent des questions sans donner la réponse. D'ici 2030, ils pourraient aider partout, même hors ligne, aux côtés des enseignants, pas à leur place." },
+      { "kind": "story", "title": "Les garde-fous", "text": "Protéger les données des enfants, repérer les erreurs de l'IA, garder l'esprit critique : ces outils n'ont de sens que si les professeurs restent aux commandes." },
+      { "kind": "impact", "title": "L'école pour tous", "text": "Un tuteur patient, disponible dans sa langue, peut aider un élève isolé ou en difficulté. Bien utilisé, il réduit les inégalités au lieu de les creuser." }
+    ],
+    "hiddenFact": "Selon l'UNESCO, environ 250 millions d'enfants et de jeunes dans le monde n'étaient pas scolarisés en 2024."
+  },
+  {
+    "id": "2031-iss-passe-le-relais",
+    "year": 2031,
+    "title": "L'ISS passe le relais",
+    "category": "espace",
+    "status": "prevision",
+    "mood": "space",
+    "headline": "Après 30 ans d'occupation, la Station spatiale internationale doit être désorbitée.",
+    "chapters": [
+      { "kind": "story", "title": "Le plan de la NASA", "text": "La NASA prévoit de retirer l'ISS vers 2030 et de la faire rentrer dans l'atmosphère au-dessus du Pacifique, grâce à un véhicule construit par SpaceX. Des stations commerciales, soutenues par la NASA, doivent prendre le relais." },
+      { "kind": "stat", "value": "16", "label": "tours de la Terre effectués chaque jour par l'ISS" },
+      { "kind": "impact", "title": "Un héritage de paix", "text": "Américains, Russes, Européens, Japonais, Canadiens : l'ISS a montré que des pays rivaux peuvent vivre ensemble dans l'espace. Ce modèle de coopération sera son plus bel héritage." }
+    ],
+    "hiddenFact": "L'ISS est habitée en permanence depuis novembre 2000 : depuis, il y a toujours eu des humains dans l'espace."
+  },
+  {
+    "id": "2031-crispr-drepanocytose",
+    "year": 2031,
+    "title": "Guérir la drépanocytose pour tous",
+    "category": "sante",
+    "status": "recherche",
+    "mood": "bio",
+    "headline": "Une thérapie génique accessible pourrait guérir une maladie du sang très répandue.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "Depuis 2023, la thérapie Casgevy, basée sur CRISPR, peut guérir la drépanocytose. Mais elle coûte plus de 2 millions de dollars et exige un hôpital de pointe. Des chercheurs travaillent à des versions injectables, plus simples et bien moins chères." },
+      { "kind": "stat", "value": "2023", "label": "première thérapie CRISPR autorisée au monde (Royaume-Uni)" },
+      { "kind": "impact", "title": "L'équité en santé", "text": "La drépanocytose touche surtout l'Afrique subsaharienne et l'Inde. Une guérison n'a de valeur que si elle atteint ceux qui en ont besoin : c'est le vrai défi de la médecine de demain." }
+    ],
+    "hiddenFact": "Les ciseaux génétiques CRISPR-Cas9 ont valu le prix Nobel de chimie 2020 à Emmanuelle Charpentier et Jennifer Doudna."
+  },
+  {
+    "id": "2032-alertes-meteo-ia",
+    "year": 2032,
+    "title": "Des alertes météo pour toute la planète",
+    "category": "ia",
+    "status": "recherche",
+    "mood": "climate",
+    "headline": "Grâce à l'IA, chaque téléphone peut recevoir une alerte avant une catastrophe.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "En 2023, GraphCast, une IA de Google DeepMind, a produit des prévisions à 10 jours en moins d'une minute. L'ONU vise des alertes précoces pour toute l'humanité. Ensemble, ces avancées pourraient protéger les pays les plus exposés." },
+      { "kind": "stat", "value": "< 1 min", "label": "pour une prévision à 10 jours avec GraphCast (2023)" },
+      { "kind": "impact", "title": "Sauver des vies", "text": "Quelques heures d'avance suffisent pour évacuer, protéger son bétail, rentrer les bateaux. Les catastrophes ne disparaissent pas, mais elles tuent beaucoup moins quand on les voit venir." }
+    ],
+    "hiddenFact": "L'initiative de l'ONU « Alertes précoces pour tous », lancée en 2022, vise à couvrir chaque personne sur Terre par un système d'alerte d'ici fin 2027."
+  },
+  {
+    "id": "2032-traite-mondial-ia",
+    "year": 2032,
+    "title": "Un traité mondial pour l'IA",
+    "category": "societe",
+    "status": "fiction",
+    "mood": "ai",
+    "headline": "Dans ce futur, 150 pays s'accordent sur des règles communes pour l'IA.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2032 : après plusieurs scandales de deepfakes, les nations signent un traité. Toute IA puissante doit être testée, toute image générée doit être signalée, et chacun peut contester une décision prise par une machine." },
+      { "kind": "stat", "value": "150", "label": "pays signataires dans ce scénario" },
+      { "kind": "impact", "title": "La confiance retrouvée", "text": "Une technologie puissante a besoin de règles partagées, comme l'aviation ou le nucléaire. Ce traité imaginaire rappelle une idée simple : l'IA doit servir les humains, pas l'inverse." }
+    ],
+    "hiddenFact": "Adopté en 2024, le règlement européen sur l'IA (AI Act) est la première loi complète au monde qui encadre l'intelligence artificielle selon ses risques."
+  },
+  {
+    "id": "2033-interface-cerveau-parole",
+    "year": 2033,
+    "title": "Parler à nouveau par la pensée",
+    "category": "sante",
+    "status": "recherche",
+    "mood": "bio",
+    "featured": true,
+    "headline": "Des implants cérébraux rendent la parole aux personnes paralysées.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "En 2023, des équipes américaines ont permis à des patients paralysés de « parler » grâce à un implant qui lit l'activité de leur cerveau. Encore expérimentaux, ces dispositifs pourraient devenir plus petits, sans fil et accessibles d'ici 2033." },
+      { "kind": "stat", "value": "78", "label": "mots par minute atteints par une patiente implantée en 2023 (UCSF)" },
+      { "kind": "impact", "title": "Retrouver sa voix", "text": "Pour une personne enfermée dans son corps, pouvoir dire « je t'aime » ou « j'ai mal » change tout. Ces technologies posent aussi une question clé : protéger la vie privée de nos pensées." }
+    ],
+    "hiddenFact": "Une conversation normale tourne autour de 150 mots par minute : les implants de 2023 atteignaient déjà environ la moitié de ce rythme."
+  },
+  {
+    "id": "2033-drones-veilleurs-forets",
+    "year": 2033,
+    "title": "Les drones veilleurs des forêts",
+    "category": "robotique",
+    "status": "fiction",
+    "mood": "climate",
+    "headline": "Dans ce scénario, des essaims de drones éteignent les feux avant qu'ils ne grandissent.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Été 2033, record de chaleur. Dans ce futur, des satellites repèrent la moindre fumée et des drones partent en quelques minutes noyer les départs de feu. Les pompiers, guidés par une carte en direct, protègent villages et forêts." },
+      { "kind": "stat", "value": "9 sur 10", "label": "départs de feu maîtrisés en moins d'une heure dans ce scénario" },
+      { "kind": "impact", "title": "S'adapter au climat", "text": "On ne peut pas empêcher toutes les canicules, mais on peut mieux s'y préparer. Ici, la technologie aide les pompiers et protège la biodiversité, qui nous protège en retour." }
+    ],
+    "hiddenFact": "Le système FIRMS de la NASA diffuse déjà, en quasi temps réel, des alertes d'incendies détectés par satellite partout sur la planète."
+  },
+  {
+    "id": "2034-dragonfly-titan",
+    "year": 2034,
+    "title": "Un drone vole sur Titan",
+    "category": "espace",
+    "status": "prevision",
+    "mood": "space",
+    "headline": "La NASA prévoit de faire voler un drone sur Titan, la grande lune de Saturne.",
+    "chapters": [
+      { "kind": "story", "title": "La mission Dragonfly", "text": "La NASA prévoit de lancer Dragonfly en 2028, pour une arrivée sur Titan en 2034. Ce drone à huit rotors, grand comme une voiture, sautera de site en site pour étudier une chimie proche de celle de la Terre primitive." },
+      { "kind": "stat", "value": "8", "label": "rotors pour voler dans l'épaisse atmosphère de Titan" },
+      { "kind": "impact", "title": "Les origines de la vie", "text": "Titan a des lacs, des pluies et des molécules organiques. L'étudier, c'est remonter le temps pour comprendre comment la vie a pu apparaître… ici ou ailleurs." }
+    ],
+    "hiddenFact": "Sur Titan, l'atmosphère est environ 4 fois plus dense que sur Terre et la gravité 7 fois plus faible : voler y est plus facile qu'ici."
+  },
+  {
+    "id": "2034-iter-premiers-plasmas",
+    "year": 2034,
+    "title": "ITER allume son soleil artificiel",
+    "category": "planete",
+    "status": "prevision",
+    "mood": "future",
+    "headline": "Le grand réacteur expérimental de fusion doit lancer ses premières expériences.",
+    "chapters": [
+      { "kind": "story", "title": "Le calendrier d'ITER", "text": "Selon le calendrier révisé en 2024, ITER, construit en Provence par 35 pays, doit commencer ses opérations de recherche en 2034. La fusion deutérium-tritium est prévue plus tard, vers 2039." },
+      { "kind": "stat", "value": "500 MW", "label": "puissance de fusion visée pour 50 MW injectés" },
+      { "kind": "impact", "title": "Une énergie d'étoile", "text": "Imiter le Soleil, c'est espérer une énergie abondante, sans CO₂ et sans déchets à très longue vie. ITER est aussi une leçon de science partagée entre pays qui s'opposent ailleurs." }
+    ],
+    "hiddenFact": "Le tokamak d'ITER pèsera environ 23 000 tonnes, autant que trois tours Eiffel."
+  },
+  {
+    "id": "2035-lisa-ondes-gravitationnelles",
+    "year": 2035,
+    "title": "Écouter les vagues de l'espace-temps",
+    "category": "espace",
+    "status": "prevision",
+    "mood": "space",
+    "headline": "Trois satellites séparés de 2,5 millions de km doivent capter les ondes gravitationnelles.",
+    "chapters": [
+      { "kind": "story", "title": "La mission LISA", "text": "L'Agence spatiale européenne a adopté LISA en 2024, pour un lancement prévu en 2035. Trois satellites formeront un triangle géant pour détecter les ondes gravitationnelles émises par des trous noirs qui fusionnent." },
+      { "kind": "stat", "value": "2,5 M km", "label": "longueur de chaque côté du triangle de LISA" },
+      { "kind": "impact", "title": "Un nouveau sens", "text": "Pendant des siècles, on a regardé l'Univers. Avec LISA, on l'écoutera aussi. Ces ondes pourraient raconter l'histoire des premiers trous noirs et les débuts du cosmos." }
+    ],
+    "hiddenFact": "Les ondes gravitationnelles ont été détectées pour la première fois le 14 septembre 2015 par LIGO, cent ans après leur prédiction par Einstein."
+  },
+  {
+    "id": "2035-antibiotiques-ia",
+    "year": 2035,
+    "title": "L'IA contre les superbactéries",
+    "category": "sante",
+    "status": "recherche",
+    "mood": "bio",
+    "headline": "Des antibiotiques découverts par IA reprennent l'avantage sur les bactéries résistantes.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "En 2020, une IA du MIT a repéré l'halicine, une molécule capable de tuer des bactéries résistantes. D'autres découvertes ont suivi. D'ici 2035, elles pourraient donner une nouvelle génération d'antibiotiques." },
+      { "kind": "stat", "value": "1,14 million", "label": "décès directement dus à l'antibiorésistance en 2021 (The Lancet)" },
+      { "kind": "impact", "title": "Une médecine protégée", "text": "Sans antibiotiques efficaces, une simple opération devient risquée. Gagner cette course, avec un usage raisonné des médicaments, protège toute la médecine moderne." }
+    ],
+    "hiddenFact": "La pénicilline a été découverte par hasard en 1928 par Alexander Fleming, grâce à une moisissure qui avait contaminé ses boîtes de culture."
+  },
+  {
+    "id": "2036-villes-eponges",
+    "year": 2036,
+    "title": "Des villes qui boivent la pluie",
+    "category": "planete",
+    "status": "recherche",
+    "mood": "climate",
+    "headline": "Parcs inondables, toits verts, sols perméables : les villes absorbent les orages.",
+    "chapters": [
+      { "kind": "story", "title": "Ce qui existe déjà", "text": "Depuis 2015, la Chine développe des « villes-éponges » et Copenhague s'équipe contre les pluies extrêmes. D'ici 2036, ces solutions pourraient devenir la norme pour des villes moins chaudes et moins inondables." },
+      { "kind": "story", "title": "Comment ça marche", "text": "Au lieu d'évacuer l'eau dans des tuyaux, on la laisse s'infiltrer : jardins de pluie, rues plantées, bassins qui deviennent des terrains de jeu. L'eau stockée rafraîchit aussi la ville en été." },
+      { "kind": "impact", "title": "Vivre avec l'eau", "text": "Plutôt que de lutter contre la nature, on travaille avec elle. Des villes plus vertes protègent des inondations, réduisent les canicules et offrent plus d'espaces à partager." }
+    ],
+    "hiddenFact": "Après une pluie record en juillet 2011, Copenhague a lancé un plan anti-déluges : certains parcs sont conçus pour se transformer en bassins pendant les orages."
+  },
+  {
+    "id": "2036-numerique-sobre",
+    "year": 2036,
+    "title": "Un numérique qui consomme moins",
+    "category": "numerique",
+    "status": "fiction",
+    "mood": "digital",
+    "headline": "Dans ce futur, les centres de données se mettent à chauffer les villes.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, l'essor de l'IA a fait craindre une crise de l'électricité. Les ingénieurs ont répondu : puces bien plus sobres, centres de données qui chauffent les logements, applis conçues pour durer, appareils réparables." },
+      { "kind": "stat", "value": "-60 %", "label": "d'énergie par calcul en dix ans dans ce scénario" },
+      { "kind": "impact", "title": "La sobriété intelligente", "text": "Le numérique a un coût physique : métaux, eau, électricité. Ce scénario montre qu'on peut garder ses bienfaits en le concevant autrement, plus léger et plus durable." }
+    ],
+    "hiddenFact": "Selon l'Agence internationale de l'énergie, les centres de données ont consommé environ 1,5 % de l'électricité mondiale en 2024."
+  },
+  {
+    "id": "2037-pandemie-stoppee",
+    "year": 2037,
+    "title": "La pandémie stoppée en 100 jours",
+    "category": "sante",
+    "status": "fiction",
+    "mood": "pandemic",
+    "featured": true,
+    "headline": "Dans ce scénario, un nouveau virus est contenu grâce à un vaccin prêt en 100 jours.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2037 : un virus inconnu apparaît. Cette fois, le monde est prêt. Le génome est partagé en quelques heures, l'IA aide à concevoir un vaccin à ARN, et des usines sur chaque continent le produisent en même temps." },
+      { "kind": "stat", "value": "100 jours", "label": "entre l'alerte et les premières vaccinations dans ce scénario" },
+      { "kind": "story", "title": "Tirer les leçons", "text": "Après le Covid-19, les pays ont appris : partager les données, stocker du matériel, produire localement, faire confiance aux soignants. Dans ce futur, ces leçons sauvent des millions de vies." },
+      { "kind": "impact", "title": "La solidarité, meilleur vaccin", "text": "Une pandémie ne s'arrête nulle part tant qu'elle n'est pas arrêtée partout. Ce scénario montre que préparation et partage équitable comptent autant que la technologie." }
+    ],
+    "hiddenFact": "La « Mission 100 jours », portée par la CEPI et soutenue par le G7 en 2021, vise des vaccins sûrs dans les 100 jours suivant l'apparition d'une menace."
+  },
+  {
+    "id": "2037-robots-jardiniers",
+    "year": 2037,
+    "title": "Les robots jardiniers",
+    "category": "robotique",
+    "status": "fiction",
+    "mood": "robot",
+    "headline": "Dans ce futur, de petits robots désherbent sans pesticides et arrosent au goutte-à-goutte.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, des robots légers parcourent les champs jour et nuit. Ils arrachent les mauvaises herbes une à une, repèrent les plantes malades et n'arrosent que là où il faut. Les agriculteurs pilotent tout depuis leur téléphone." },
+      { "kind": "stat", "value": "-40 %", "label": "d'eau utilisée pour irriguer dans ce scénario" },
+      { "kind": "impact", "title": "Nourrir sans épuiser", "text": "Produire assez pour tous sans vider les nappes ni abîmer les sols : voilà le défi. Ici, les robots ne remplacent pas les paysans, ils les aident à prendre soin de la terre." }
+    ],
+    "hiddenFact": "Selon la FAO, l'agriculture représente environ 70 % de l'eau douce prélevée dans le monde."
+  },
+  {
+    "id": "2038-batteries-seconde-vie",
+    "year": 2038,
+    "title": "Les batteries ont une seconde vie",
+    "category": "planete",
+    "status": "fiction",
+    "mood": "climate",
+    "headline": "Dans ce scénario, presque chaque batterie usée devient une batterie neuve.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, les vieilles batteries de voitures stockent d'abord l'énergie solaire des quartiers, puis partent au recyclage. Lithium, nickel et cobalt sont récupérés et réutilisés : il faut beaucoup moins de nouvelles mines." },
+      { "kind": "stat", "value": "95 %", "label": "des métaux des batteries récupérés dans ce scénario" },
+      { "kind": "impact", "title": "Une économie circulaire", "text": "Moins de mines, c'est moins de pollution et moins de tensions entre pays. Ce scénario imagine une transition énergétique qui ne remplace pas une dépendance par une autre." }
+    ],
+    "hiddenFact": "Le règlement européen sur les batteries, adopté en 2023, impose de récupérer 50 % du lithium des batteries usagées d'ici fin 2027."
+  },
+  {
+    "id": "2038-cultures-anti-secheresse",
+    "year": 2038,
+    "title": "Des cultures qui résistent à la sécheresse",
+    "category": "planete",
+    "status": "recherche",
+    "mood": "bio",
+    "headline": "Blé, riz, sorgho : des variétés adaptées à la chaleur protègent les récoltes.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "En 2026, des chercheurs créent déjà des plantes plus résistantes à la chaleur et au manque d'eau, par sélection classique ou édition génétique. D'ici 2038, elles pourraient protéger les récoltes des régions les plus touchées." },
+      { "kind": "story", "title": "La force des semences", "text": "Des variétés anciennes et locales cachent des gènes précieux de résistance. Les conserver et les partager avec les paysans compte autant que les nouvelles technologies." },
+      { "kind": "impact", "title": "Contre la faim", "text": "Le climat change plus vite que l'agriculture ne s'adapte. Des cultures robustes, accessibles aux petits producteurs, peuvent éviter des famines et garder des familles sur leurs terres." }
+    ],
+    "hiddenFact": "En 2020, l'Argentine a été le premier pays à autoriser un blé génétiquement modifié tolérant à la sécheresse, appelé HB4."
+  },
+  {
+    "id": "2039-robots-aides-soignants",
+    "year": 2039,
+    "title": "Des robots pour aider nos aînés",
+    "category": "robotique",
+    "status": "recherche",
+    "mood": "robot",
+    "headline": "Face au vieillissement, des robots soulagent les soignants sans remplacer leur chaleur.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "Au Japon, des robots aident déjà à soulever des patients ou à animer des maisons de retraite. Plus agiles et plus sûrs d'ici 2039, ils pourraient prendre en charge les tâches pénibles et laisser plus de temps à l'humain." },
+      { "kind": "stat", "value": "29 %", "label": "des Japonais ont 65 ans ou plus (2024)" },
+      { "kind": "impact", "title": "Prendre soin ensemble", "text": "Le monde vieillit et manque de soignants. Si les robots portent, rangent et surveillent, les humains peuvent écouter, rassurer, tenir une main. La technologie au service de la dignité." }
+    ],
+    "hiddenFact": "Paro, un robot en forme de bébé phoque créé au Japon, est utilisé depuis les années 2000 auprès de personnes âgées pour les apaiser."
+  },
+  {
+    "id": "2039-xenogreffes",
+    "year": 2039,
+    "title": "Des organes de porc pour sauver des vies",
+    "category": "sante",
+    "status": "recherche",
+    "mood": "bio",
+    "headline": "Des reins issus de porcs modifiés pourraient raccourcir les listes d'attente de greffe.",
+    "chapters": [
+      { "kind": "story", "title": "Aujourd'hui", "text": "En 2024, à Boston, un rein de porc génétiquement modifié a été greffé pour la première fois sur un patient vivant. Les essais se poursuivent. D'ici 2039, ces greffes pourraient devenir une option courante." },
+      { "kind": "stat", "value": "100 000+", "label": "personnes en attente de greffe aux États-Unis" },
+      { "kind": "impact", "title": "Ne plus attendre", "text": "Chaque jour, des patients meurent faute d'organe. Des greffes disponibles à la demande changeraient leur vie, mais posent aussi des questions éthiques sur notre rapport aux animaux." }
+    ],
+    "hiddenFact": "Les porcs donneurs sont modifiés avec CRISPR : des dizaines de modifications génétiques limitent le rejet et désactivent d'anciens virus cachés dans leur ADN."
+  },
+  {
+    "id": "2040-electricite-decarbonee",
+    "year": 2040,
+    "title": "Une électricité presque sans carbone",
+    "category": "planete",
+    "status": "prevision",
+    "mood": "climate",
+    "featured": true,
+    "headline": "Selon le scénario « zéro émission nette » de l'AIE, l'électricité mondiale devient propre vers 2040.",
+    "chapters": [
+      { "kind": "story", "title": "Le scénario de l'AIE", "text": "En 2021, l'Agence internationale de l'énergie a publié une feuille de route vers zéro émission nette en 2050. Pour y arriver, l'électricité devrait être décarbonée dans les pays riches en 2035, puis partout vers 2040." },
+      { "kind": "stat", "value": "2040", "label": "électricité mondiale à zéro émission nette dans ce scénario de l'AIE" },
+      { "kind": "impact", "title": "Le socle de la transition", "text": "Voitures, chauffage, industrie : presque tout peut fonctionner à l'électricité. Si elle devient propre, c'est toute l'économie qui peut se libérer du charbon, du pétrole et du gaz." }
+    ],
+    "hiddenFact": "En 2024, les énergies bas carbone (renouvelables et nucléaire) ont produit environ 40 % de l'électricité mondiale, selon le centre de réflexion Ember."
+  },
+  {
+    "id": "2040-retour-des-coraux",
+    "year": 2040,
+    "title": "Le retour des récifs coralliens",
+    "category": "planete",
+    "status": "fiction",
+    "mood": "climate",
+    "headline": "Dans ce futur, des coraux résistants à la chaleur repeuplent les océans.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, après des années de blanchissements massifs, des pépinières sous-marines replantent des coraux sélectionnés pour supporter la chaleur. Plongeurs, pêcheurs et robots travaillent ensemble pour faire revivre les récifs." },
+      { "kind": "stat", "value": "1 000 km", "label": "de récifs replantés dans ce scénario" },
+      { "kind": "impact", "title": "Sauver les forêts de la mer", "text": "Les récifs abritent environ un quart des espèces marines et protègent les côtes des vagues. Les sauver, c'est protéger la nourriture et la sécurité de centaines de millions de personnes." }
+    ],
+    "hiddenFact": "En Australie, des chercheurs pratiquent « l'évolution assistée » : ils croisent des coraux qui supportent mieux la chaleur pour obtenir des récifs plus résistants."
+  },
+  {
+    "id": "2041-usines-orbitales",
+    "year": 2041,
+    "title": "Des usines en orbite",
+    "category": "espace",
+    "status": "fiction",
+    "mood": "space",
+    "headline": "Dans ce scénario, des médicaments et des fibres optiques sont fabriqués en apesanteur.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, de petites capsules automatiques tournent autour de la Terre. En apesanteur, elles fabriquent des cristaux de médicaments plus purs et des fibres optiques presque parfaites, puis reviennent se poser sur Terre." },
+      { "kind": "stat", "value": "300", "label": "capsules-usines en orbite dans ce scénario" },
+      { "kind": "impact", "title": "L'espace utile à la Terre", "text": "L'espace n'est pas seulement un lieu à explorer : il peut aider à mieux soigner sur Terre. À condition de limiter les débris en orbite, cette industrie pourrait rester propre et partagée." }
+    ],
+    "hiddenFact": "En 2024, une capsule de la start-up Varda est revenue sur Terre avec des cristaux de ritonavir, un médicament contre le VIH, fabriqués en orbite."
+  },
+  {
+    "id": "2041-ia-coequipiere-science",
+    "year": 2041,
+    "title": "L'IA, coéquipière des scientifiques",
+    "category": "ia",
+    "status": "fiction",
+    "mood": "ai",
+    "headline": "Dans ce futur, une IA et des chercheurs découvrent ensemble un matériau révolutionnaire.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2041 : une équipe internationale et une IA scientifique découvrent un matériau qui conduit l'électricité sans perte à température ambiante. L'IA a proposé des milliers d'idées ; les humains ont choisi, testé et compris." },
+      { "kind": "stat", "value": "10 000", "label": "hypothèses testées en simulation chaque nuit dans ce scénario" },
+      { "kind": "impact", "title": "Penser ensemble", "text": "L'IA ne remplace pas la curiosité humaine : elle l'amplifie. Les grandes questions, le sens et les choix éthiques restent humains. Le progrès naît du duo." }
+    ],
+    "hiddenFact": "En 2023, le programme GNoME de Google DeepMind a prédit environ 2,2 millions de nouveaux cristaux, dont 380 000 jugés stables."
+  },
+  {
+    "id": "2042-remarcher-pont-numerique",
+    "year": 2042,
+    "title": "Remarcher grâce à un pont numérique",
+    "category": "sante",
+    "status": "fiction",
+    "mood": "bio",
+    "headline": "Dans ce scénario, un implant relie cerveau et moelle épinière pour remarcher.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, une petite opération suffit : un implant lit l'intention de marcher dans le cerveau et la transmet à la moelle épinière, sous la blessure. Des milliers de personnes paralysées refont leurs premiers pas." },
+      { "kind": "stat", "value": "10 000", "label": "personnes ayant remarché dans ce scénario" },
+      { "kind": "impact", "title": "Réparer les liens", "text": "Rendre l'autonomie, c'est rendre une place dans la société. Ce futur montre une médecine qui ne remplace pas le corps, mais reconnecte ce qui a été brisé." }
+    ],
+    "hiddenFact": "En 2023, une équipe suisse et française a permis à Gert-Jan Oskam, paralysé, de remarcher grâce à un « pont numérique » entre son cerveau et sa moelle épinière."
+  },
+  {
+    "id": "2042-pacte-deplaces-climat",
+    "year": 2042,
+    "title": "Un pacte pour les déplacés du climat",
+    "category": "societe",
+    "status": "fiction",
+    "mood": "society",
+    "headline": "Dans ce futur, les pays s'organisent pour accueillir dignement les déplacés climatiques.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, sécheresses et montée des eaux poussent des millions de personnes à partir. Plutôt que de fermer les portes, les pays créent un passeport climatique et partagent l'accueil, les formations et le logement." },
+      { "kind": "stat", "value": "30 M", "label": "personnes réinstallées en sécurité dans ce scénario" },
+      { "kind": "impact", "title": "L'humanité solidaire", "text": "La plupart des déplacements liés au climat ont lieu à l'intérieur des pays. Les anticiper avec humanité évite des drames et transforme une crise en nouveau départ." }
+    ],
+    "hiddenFact": "Selon la Banque mondiale (rapport Groundswell, 2021), jusqu'à 216 millions de personnes pourraient migrer dans leur propre pays d'ici 2050 à cause du climat."
+  },
+  {
+    "id": "2043-indices-de-vie",
+    "year": 2043,
+    "title": "Des indices de vie sur une exoplanète",
+    "category": "espace",
+    "status": "fiction",
+    "mood": "space",
+    "featured": true,
+    "headline": "Dans ce scénario, un télescope détecte de l'eau et de l'oxygène sur un monde lointain.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2043 : un télescope spatial analyse la lumière d'une planète rocheuse à 40 années-lumière. Il y trouve de l'eau, de l'oxygène et du méthane ensemble, un mélange difficile à expliquer sans vie." },
+      { "kind": "stat", "value": "40", "label": "années-lumière jusqu'à cette planète dans ce scénario" },
+      { "kind": "story", "title": "Prudence !", "text": "Dans ce futur, les scientifiques restent prudents : il faudra des années de vérifications. Mais pour la première fois, la question « sommes-nous seuls ? » a peut-être une réponse." },
+      { "kind": "impact", "title": "Un nouveau regard", "text": "Savoir que la vie existe ailleurs ne changerait pas notre quotidien, mais notre regard. La Terre deviendrait une planète vivante parmi d'autres, et d'autant plus précieuse." }
+    ],
+    "hiddenFact": "En septembre 2025, la NASA a franchi le cap des 6 000 exoplanètes confirmées. La première autour d'une étoile semblable au Soleil a été découverte en 1995."
+  },
+  {
+    "id": "2043-robots-nettoyeurs-oceans",
+    "year": 2043,
+    "title": "Les robots nettoyeurs des océans",
+    "category": "robotique",
+    "status": "fiction",
+    "mood": "robot",
+    "headline": "Dans ce futur, des flottes de robots solaires récupèrent le plastique en mer.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, des robots flottants alimentés par le soleil patrouillent à l'embouchure des fleuves et dans les grands tourbillons de déchets. Ils trient le plastique et le ramènent à terre pour le recycler, sans gêner les poissons." },
+      { "kind": "stat", "value": "70 %", "label": "du plastique flottant récupéré dans ce scénario" },
+      { "kind": "impact", "title": "Fermer le robinet", "text": "Nettoyer ne suffit pas : il faut aussi produire moins de plastique jetable. Ce scénario réunit les deux, et les océans peuvent enfin respirer." }
+    ],
+    "hiddenFact": "Le « vortex de déchets du Pacifique nord » couvrirait environ 1,6 million de km², soit trois fois la France, selon une étude publiée en 2018."
+  },
+  {
+    "id": "2044-dix-ans-en-forme",
+    "year": 2044,
+    "title": "Dix ans de vie en bonne santé en plus",
+    "category": "sante",
+    "status": "fiction",
+    "mood": "bio",
+    "headline": "Dans ce scénario, la médecine préventive repousse les maladies du grand âge.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Dans ce futur, un bilan annuel détecte les maladies avant les symptômes. Thérapies ciblées, sport adapté, alimentation sur mesure : on ne vit pas forcément beaucoup plus vieux, mais en forme bien plus longtemps." },
+      { "kind": "stat", "value": "+10 ans", "label": "de vie en bonne santé gagnés dans ce scénario" },
+      { "kind": "impact", "title": "Vieillir sans s'effacer", "text": "Plus d'années en forme, c'est plus de temps pour transmettre, apprendre, s'engager. Le défi : que ces progrès profitent à tous, pas seulement aux pays ou aux familles riches." }
+    ],
+    "hiddenFact": "Le record officiel de longévité humaine appartient à la Française Jeanne Calment, morte en 1997 à l'âge de 122 ans."
+  },
+  {
+    "id": "2044-internet-quantique",
+    "year": 2044,
+    "title": "Naissance de l'internet quantique",
+    "category": "numerique",
+    "status": "fiction",
+    "mood": "digital",
+    "headline": "Dans ce futur, des messages protégés par les lois de la physique relient les continents.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2044 : satellites et fibres échangent entre les villes des particules de lumière intriquées. Toute tentative d'espionnage perturbe le signal et se voit aussitôt. Hôpitaux et élections sont mieux protégés." },
+      { "kind": "stat", "value": "100", "label": "villes reliées par l'internet quantique dans ce scénario" },
+      { "kind": "impact", "title": "La confiance numérique", "text": "Dans un monde où tout passe par les réseaux, protéger ses données, c'est protéger sa liberté. Ici, la physique elle-même devient la gardienne de nos secrets." }
+    ],
+    "hiddenFact": "En 2017, le satellite chinois Micius a distribué des paires de photons intriqués entre deux stations au sol distantes de 1 200 km."
+  },
+  {
+    "id": "2045-neutralite-climatique",
+    "year": 2045,
+    "title": "Des pays visent la neutralité carbone",
+    "category": "planete",
+    "status": "prevision",
+    "mood": "climate",
+    "headline": "L'Allemagne et la Suède se sont fixé par la loi la neutralité climatique pour 2045.",
+    "chapters": [
+      { "kind": "story", "title": "Ce que prévoient les lois", "text": "L'Allemagne a inscrit dans sa loi climat l'objectif de neutralité en 2045, et la Suède vise zéro émission nette la même année. L'Union européenne, elle, a fixé la neutralité climatique à 2050 dans sa loi climat de 2021." },
+      { "kind": "stat", "value": "2045", "label": "neutralité climatique fixée par la loi en Allemagne et en Suède" },
+      { "kind": "impact", "title": "Montrer la voie", "text": "Quand de grands pays industriels prouvent qu'on peut produire, se chauffer et voyager sans réchauffer la planète, ils ouvrent le chemin aux autres et rendent la transition crédible." }
+    ],
+    "hiddenFact": "La Suède a instauré une taxe carbone dès 1991, l'une des premières au monde. Elle compte aujourd'hui parmi les plus élevées."
+  },
+  {
+    "id": "2045-assemblee-citoyenne-mondiale",
+    "year": 2045,
+    "title": "La première assemblée citoyenne mondiale",
+    "category": "societe",
+    "status": "fiction",
+    "mood": "society",
+    "headline": "Dans ce futur, 1 000 citoyens tirés au sort dans le monde entier conseillent l'ONU.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2045 : 1 000 personnes tirées au sort sur tous les continents débattent du climat, de l'IA et de l'eau. Interprètes, experts et outils numériques les aident à se comprendre et à proposer des solutions." },
+      { "kind": "stat", "value": "1 000", "label": "citoyens tirés au sort dans ce scénario" },
+      { "kind": "impact", "title": "Décider ensemble", "text": "Les grands défis touchent tout le monde : il est juste que chacun ait voix au chapitre. Ce futur imagine une démocratie qui grandit au même rythme que la technologie." }
+    ],
+    "hiddenFact": "En 2019-2020, la Convention citoyenne pour le climat a réuni en France 150 citoyens tirés au sort, qui ont formulé 149 propositions."
+  },
+  {
+    "id": "2046-musee-des-reussites",
+    "year": 2046,
+    "title": "Le Musée des réussites de l'Humanité",
+    "category": "societe",
+    "status": "fiction",
+    "mood": "future",
+    "featured": true,
+    "headline": "En 2046, le monde célèbre quarante ans d'épreuves traversées et de progrès partagés.",
+    "chapters": [
+      { "kind": "story", "title": "Bienvenue en 2046", "text": "Vous voici au bout du voyage. Dans ce futur, ce musée ouvre partout à la fois, en ligne et dans chaque ville. On y expose les réussites de l'humanité, mais aussi ses erreurs, pour ne pas les oublier." },
+      { "kind": "story", "title": "Ce que l'on retient", "text": "Pandémies, canicules, crises : rien n'a été facile. Mais à chaque fois, des scientifiques, des soignants, des citoyens et des élèves comme vous ont cherché des solutions ensemble." },
+      { "kind": "impact", "title": "Et maintenant, vous", "text": "Ce futur n'est pas écrit. Il dépend des choix faits dès aujourd'hui. Le plus grand chef-d'œuvre de ce musée n'est pas une machine : c'est notre capacité à coopérer." }
+    ],
+    "hiddenFact": "La Réserve mondiale de semences du Svalbard, en Norvège, conserve plus d'un million d'échantillons de graines pour protéger la diversité des cultures."
+  },
+  {
+    "id": "2046-pacte-humains-machines",
+    "year": 2046,
+    "title": "Le pacte entre humains et machines",
+    "category": "ia",
+    "status": "fiction",
+    "mood": "ai",
+    "headline": "Dans ce futur, l'humanité choisit ce qu'elle confie aux machines et ce qu'elle garde.",
+    "chapters": [
+      { "kind": "story", "title": "Imaginons…", "text": "Imaginons 2046 : après des décennies de débats, l'humanité adopte une charte. Les machines calculent, soignent, explorent. Mais décider de punir, de faire la guerre ou d'aimer reste une affaire humaine." },
+      { "kind": "stat", "value": "3", "label": "principes dans ce scénario : transparence, contrôle, partage" },
+      { "kind": "impact", "title": "Rester humains", "text": "La technologie est un outil, jamais un but. Ce pacte imaginaire résume la leçon de quarante ans : les machines nous rendent plus forts quand elles nous aident à être plus humains." }
+    ],
+    "hiddenFact": "Le mot « robot » vient de la pièce de théâtre R.U.R. du Tchèque Karel Čapek, en 1920. Il dérive de « robota », qui signifie « travail forcé »."
+  }
+]

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { hasWebGL, useSettings, type Settings } from '../lib/settings'
+import { useSettings, type Settings } from '../lib/settings'
 
 interface Props {
   open: boolean
@@ -10,7 +10,6 @@ interface Props {
 export function SettingsPanel({ open, onClose, onResetAll }: Props) {
   const { settings, update } = useSettings()
   const ref = useRef<HTMLDialogElement>(null)
-  const webgl = hasWebGL()
 
   useEffect(() => {
     const d = ref.current
@@ -37,10 +36,11 @@ export function SettingsPanel({ open, onClose, onResetAll }: Props) {
   return (
     <dialog ref={ref} className="settings" onClose={onClose} aria-labelledby="settings-title">
       <h2 id="settings-title">Accessibilité & réglages</h2>
-      {toggle('mode3d', 'Musée en 3D', webgl ? 'Désactive pour une version 2D plus légère.' : 'WebGL indisponible : version 2D.', !webgl)}
+      {toggle('mode3d', 'Hall du musée en 3D', 'Désactive pour le hall illustré en 2D (plus léger).')}
       {toggle('reducedMotion', 'Réduire les animations', 'Supprime les effets de glitch et de mouvement.')}
       {toggle('highContrast', 'Contraste élevé')}
       {toggle('dyslexiaFont', 'Police adaptée à la dyslexie', 'OpenDyslexic')}
+      {toggle('sound', 'Son et ambiance', 'Effets sonores et musique d’ambiance générés en direct.')}
       {toggle('narration', 'Narration vocale', 'Lit les textes à voix haute (synthèse vocale du navigateur).')}
 
       <fieldset className="text-size">
