@@ -35,6 +35,8 @@ interface Props {
   progress: RoomProgress
   dispatch: (a: Action) => void
   onLobby: () => void
+  /** Changes when the room is restarted: back to exploring (without rebuilding the 3D scene). */
+  resetToken?: number
 }
 
 /** The room lights up or darkens with the visitor's choices so far. */
@@ -50,7 +52,7 @@ function roomGrade(room: RoomData, p: RoomProgress): Grade {
  * A themed room: a painted scene with five objects to examine. The story plays inside the scene:
  * the camera moves toward the object, the storyteller speaks, the room reacts to every choice.
  */
-export function Room({ room, progress, dispatch, onLobby }: Props) {
+export function Room({ room, progress, dispatch, onLobby, resetToken }: Props) {
   const scene = roomScene(room.id)
   const { settings } = useSettings()
   const use3d = settings.mode3d
@@ -58,6 +60,9 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
   const [activateRequest, setActivateRequest] = useState(0)
   const [exiting, setExiting] = useState(false)
   const [mode, setMode] = useState<Mode>({ kind: 'explore' })
+  useEffect(() => {
+    if (resetToken) setMode({ kind: 'explore' })
+  }, [resetToken])
   const [title, setTitle] = useState(true)
   const states = doorStates(progress)
   // The next point the progression allows (chronological), or -1 when the room is complete.
@@ -396,6 +401,11 @@ function Ending({
   }, [])
   return (
     <>
+      {/* Final result film: salvation (2–3 good choices) or destruction (0–1); hidden if the file is missing. */}
+      <MemoryFilm
+        src={`/cinematics/${room.id}/ending-${s >= 2 ? 'salvation' : 'destruction'}.mp4`}
+        alt={`Animation : ${ending.title}`}
+      />
       <ChapterTitle kicker={`2046 · ${'✦'.repeat(s)}${'✧'.repeat(3 - s)}`} title={ending.title.split(':')[0].trim()} />
       <Narration kicker="2046 · Ton futur" title={ending.title} text={ending.text}>
         <div className="narr-actions">

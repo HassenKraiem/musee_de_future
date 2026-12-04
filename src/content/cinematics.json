@@ -1,11 +1,20 @@
 {
-  "_help": "Memories with animated scenes in public/cinematics/{room}/{year}-{p}-{decision|success|failure}.{ext} (p = n first decision, g after a good choice, b after a bad one). Map each memory key to the file extension of its 3 files (\"mp4\" video or \"gif\").",
+  "_help": "Memories with animated scenes in public/cinematics/{room}/{year}-{p}-{decision|success|failure}.{ext} (p = n first decision, g after a good choice, b after a bad one). Map each memory key to the file extension of its 3 files (\"mp4\" video or \"gif\"). A missing file is simply skipped (the frame is hidden).",
   "available": {
-    "espace/2030-n": "gif",
     "sante/2030-n": "mp4",
     "sante/2035-g": "mp4",
     "sante/2035-b": "mp4",
     "sante/2040-g": "mp4",
-    "sante/2040-b": "mp4"
+    "sante/2040-b": "mp4",
+    "planete/2030-n": "mp4",
+    "planete/2035-g": "mp4",
+    "planete/2035-b": "mp4",
+    "planete/2040-g": "mp4",
+    "planete/2040-b": "mp4",
+    "espace/2030-n": "mp4",
+    "espace/2035-g": "mp4",
+    "espace/2035-b": "mp4",
+    "espace/2040-g": "mp4",
+    "espace/2040-b": "mp4"
   }
 }

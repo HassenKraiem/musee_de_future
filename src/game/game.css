@@ -1624,3 +1624,27 @@ html.reduced-motion .mk-tag--next { animation: none; }
     width: min(820px, calc(100vw - 440px));
   }
 }
+
+/* ---------- Reset controls ---------- */
+.hud2-left {
+  display: flex;
+  gap: 0.5rem;
+}
+.hud2-btn--quiet {
+  opacity: 0.8;
+}
+.hud2-btn--quiet:hover,
+.hud2-btn--quiet:focus-visible {
+  opacity: 1;
+}
+.narr-btn--danger {
+  color: #fff3e8;
+  background: linear-gradient(180deg, #a5432f, #6e2318);
+  border-color: #4a160e;
+}
+.confirm {
+  z-index: 40;
+}
+.confirm-sheet {
+  width: min(480px, calc(100vw - 32px));
+}
