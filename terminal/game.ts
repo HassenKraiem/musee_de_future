@@ -16,7 +16,7 @@ export interface GameState {
   v: 1
   /** pro = prologue, hall = the rotunda with the four portals, room = a themed room. */
   sc: 'pro' | 'hall' | 'room'
-  /** Prologue step: 0 attic, 1 machine, 2..5 visions, 6 error, 7 Mémo. */
+  /** Prologue step: 0 the museum rotunda, 1 machine, 2..5 visions, 6 error, 7 Mémo. */
   pp: number
   r: string
   /** Traveller sprite, top-left cell; f = facing (1 right, -1 left); w = walk frame. */
@@ -180,7 +180,7 @@ function hud(cv: Canvas, s: GameState) {
   const stops = [51, 45, 39, 75, 111, 147, 183, 219, 218, 216, 221]
   const title = ' ◆ MUSÉE DES FUTURS '
   ;[...title].forEach((ch, i) => cv.set(i, 0, ch, stops[Math.floor((i / title.length) * stops.length)], 17, true))
-  let where = s.pp >= 2 && s.pp <= 5 ? 'Des visions de 2046' : 'Le grenier, 2026'
+  let where = s.pp >= 2 && s.pp <= 5 ? 'Des visions de 2046' : 'Le Musée des Futurs, 2026'
   if (s.sc === 'hall') where = 'Le hall des quatre portails'
   if (s.sc === 'room') {
     const room = roomById(s.r)
@@ -441,21 +441,29 @@ const VISIONS = [
   'Les océans grouillent de nouveau de vie.',
   'Les maladies rares appartiennent au passé.',
 ]
-const PROMPT = "écris n'importe quoi"
+// Same opening as the web prologue (src/game/Prologue.tsx).
+const PROMPT = "Montre-moi l'Humanité dans vingt ans"
+const WARP_LINE = "Le portail se met à tourner de plus en plus vite. Une lumière aveuglante t'aspire…"
 
-function drawAttic(cv: Canvas, t: number) {
-  for (let y = 1; y < 19; y++) for (let x = 0; x < 80; x++) cv.set(x, y, ' ', 236, y < 12 ? 52 : 94)
-  for (let y = 1; y < 12; y++) for (let x = 0; x < 80; x += 6) cv.set(x, y, '│', 88, 52)
-  // Window with sunbeams.
-  cv.box(60, 2, 14, 7, 180, 24)
-  for (let k = 0; k < 6; k++) cv.text(52 - k * 3, 9 + (k % 3), '╱╱╱', 222)
-  // Desk and the memory machine.
-  cv.fill(22, 13, 36, 1, '▀', 130, 94)
-  cv.text(32, 10, '╔══════════╗', 246, 52)
-  cv.text(32, 11, `║ ${t % 2 ? '◉' : '○'}  ▒▒▒  ${t % 3 ? '◉' : '○'} ║`, 222, 52)
-  cv.text(32, 12, '╚══╤════╤══╝', 246, 52)
-  // Shelves of books.
-  for (let y = 4; y < 11; y += 3) cv.text(4, y, '▐▌▐▌█▐▌▐█▌▐▌', [131, 137, 95][y % 3], 52)
+/** The deserted museum rotunda, a few minutes before the Nuit de l'Info: the machine's portal spins in the centre. */
+function drawRotunda(cv: Canvas, t: number) {
+  // Night dome and back wall with columns.
+  for (let x = 0; x < 80; x++) cv.set(x, 1, (x + t) % 6 < 3 ? '╱' : '╲', 24, 17)
+  cv.fill(0, 2, 80, 9, ' ', 240, 236)
+  for (const x of [4, 14, 24, 55, 65, 75]) for (let y = 2; y < 11; y++) cv.set(x, y, y === 2 ? '╦' : '║', 250, 236)
+  // Marble floor.
+  for (let y = 11; y < 19; y++) for (let x = 0; x < 80; x++) cv.set(x, y, ' ', 236, ((x >> 1) + y) % 2 ? 94 : 130)
+  // The machine's portal: a ring that turns faster and faster.
+  const ring = '◜◝◞◟'
+  for (let k = 0; k < 24; k++) {
+    const a = (k / 24) * Math.PI * 2 + t * 0.35
+    cv.set(40 + Math.round(Math.cos(a) * 9), 6 + Math.round(Math.sin(a) * 3.4), ring[(k + t) % 4], [51, 87, 159, 225][k % 4], 236)
+  }
+  cv.text(38, 6, t % 2 ? '✦✧✦' : '✧✦✧', 222, 236, true)
+  // Pedestal with the keyboard of the machine.
+  cv.text(33, 11, '╔════════════╗', 246, 94)
+  cv.text(33, 12, `║ ${t % 2 ? '◉' : '○'} ▒▒▒▒▒▒ ${t % 3 ? '◉' : '○'} ║`, 222, 94)
+  cv.text(33, 13, '╚═══╤════╤═══╝', 246, 94)
 }
 
 function drawPrologue(cv: Canvas, s: GameState, t: number, fx: Fx) {
@@ -477,7 +485,7 @@ function drawPrologue(cv: Canvas, s: GameState, t: number, fx: Fx) {
     big.forEach((l, j) => cv.ink(40 - Math.floor(l.length / 2), 8 + j, l, fx.warp!.year < 2046 ? [45, 81, 117, 153, 189][fx.warp!.f % 5] : 221, true))
     const cap = fx.warp.year < 2046 ? 'souvenirs du futur' : 'ARRIVÉE EN 2046'
     cv.text(40 - Math.floor(cap.length / 2), 12, cap, fx.warp.year < 2046 ? 205 : 221, 16, true)
-    dialog(cv, 'La machine', 'Les engrenages s\'emballent. Une lumière aveuglante jaillit de la machine…', '')
+    dialog(cv, 'La machine', WARP_LINE, '')
     return
   }
   if (s.pp >= 2 && s.pp <= 5) {
@@ -485,22 +493,23 @@ function drawPrologue(cv: Canvas, s: GameState, t: number, fx: Fx) {
     cv.box(10, 4, 60, 10, 221, 58, { t: '2046 · DES VISIONS DU FUTUR', fg: 221 })
     cv.para(13, 6, [{ t: VISIONS[s.pp - 2], fg: 230, b: true }], 54, 58)
     cv.para(13, 9, [{ t: "Malgré des évènements parfois terribles, l'Humanité a trouvé un moyen de vivre et de se développer de manière intelligente.", fg: 223 }], 54, 58)
-    dialog(cv, '2046', `Vision ${s.pp - 1} sur 4`, 'Entrée · vision suivante      Échap · passer l\'introduction')
+    dialog(cv, '2046', `Vision ${s.pp - 1} sur 4`, `Entrée · ${s.pp < 5 ? 'vision suivante' : 'rester en 2046…'}      Échap · passer l'introduction`)
     return
   }
-  drawAttic(cv, t)
+  drawRotunda(cv, t)
   if (s.pp === 0) {
     cv.box(12, 3, 56, 7, 222, 233, { t: 'JEUDI 3 DÉCEMBRE 2026 · 16H39', fg: 222 })
-    cv.text(15, 5, "Un grenier, la veille de la Nuit de l'Info", 255, 233, true)
-    cv.text(15, 7, 'Sur le bureau, une étrange machine attend une question…', 245, 233)
+    cv.text(15, 5, "Quelques minutes avant la Nuit de l'Info", 255, 233, true)
+    cv.text(15, 7, 'Au centre du Musée des Futurs,', 245, 233)
+    cv.text(15, 8, 'une étrange machine attend une question…', 245, 233)
     dialog(cv, 'Le Musée des Futurs', "Un jeu narratif de la Nuit de l'Info 2026. Mets ton terminal en 80×24 au moins.", 'Entrée · commencer l\'histoire      Échap · passer l\'introduction')
   } else if (s.pp === 1) {
     cv.box(18, 3, 44, 7, 180, 230)
     cv.text(26, 4, '— La Machine aux Souvenirs —', 94, 230, true)
-    cv.text(22, 6, 'Que veux-tu voir ?', 236, 230)
+    cv.text(22, 6, 'Quel futur veux-tu voir ?', 236, 230)
     const typed = PROMPT.slice(0, fx.typed ?? PROMPT.length)
     cv.text(22, 7, typed + (t % 2 ? '▍' : ' '), 18, 230, true)
-    dialog(cv, 'La machine', (fx.typed ?? 99) < PROMPT.length ? '…' : 'Les engrenages s\'emballent. Une lumière aveuglante jaillit de la machine…', 'Entrée · continuer      Échap · passer l\'introduction')
+    dialog(cv, 'La machine', (fx.typed ?? 99) < PROMPT.length ? '…' : WARP_LINE, 'Entrée · traverser la lumière      Échap · passer l\'introduction')
   } else if (s.pp === 6) {
     cv.box(16, 6, 48, 5, 203, 52, { t: 'ERREUR TEMPORELLE', fg: 203 })
     cv.text(28, 8, 'Retour forcé vers 2026', 230, 52, true)

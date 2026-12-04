@@ -26,7 +26,7 @@ export function machineFrames(ctx: Ctx, color: boolean): Frame[] {
   const frames: Frame[] = []
   const push = (text: string, wait: number) => frames.push({ text, wait })
 
-  push((color ? `${ESC}?25l` : '') + '\n' + center(bold(C.gold('LA MACHINE À REMONTER LE TEMPS'))) + '\n' + center(C.grey('« écris n\'importe quoi »')) + '\n\n', 500)
+  push((color ? `${ESC}?25l` : '') + '\n' + center(bold(C.gold('LA MACHINE À REMONTER LE TEMPS'))) + '\n' + center(C.grey('« Montre-moi l\'Humanité dans vingt ans »')) + '\n\n', 500)
 
   // 1. Typing into the machine.
   const typed = 'curl https://futur'
