@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!assets/|images/|scenes/|cinematics/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/|assets/|images/|scenes/|cinematics/).*)", "destination": "/index.html" }]
 }

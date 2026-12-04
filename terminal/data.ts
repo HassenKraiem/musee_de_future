@@ -39,6 +39,9 @@ export function findRoom(id: string): Room | undefined {
   return ROOMS.find((r) => r.id === k || fold(r.title).startsWith(k))
 }
 
+/** Where a run was played: the web game, the curl terminal or an AI assistant through the MCP server. */
+export type RunSource = 'web' | 'terminal' | 'mcp'
+
 export interface Run {
   room_id: string
   ending_id: string
@@ -51,7 +54,7 @@ export interface Store {
   live: boolean
   saveChoice(roomId: string, doorYear: number, prevGood: boolean | null, choice: ChoiceId): Promise<void>
   choiceStats(roomId: string, doorYear: number, prevGood: boolean | null): Promise<Record<ChoiceId, number> | null>
-  saveRun(roomId: string, choices: ChoiceId[], score: number, endingId: string): Promise<void>
+  saveRun(roomId: string, choices: ChoiceId[], score: number, endingId: string, source?: RunSource): Promise<boolean>
   recentRuns(limit: number): Promise<Run[]>
   allRuns(): Promise<Pick<Run, 'room_id' | 'score' | 'ending_id'>[]>
 }
@@ -93,10 +96,10 @@ function supabaseStore(url: string, key: string): Store {
       )
       return toPercent(rows)
     },
-    async saveRun(roomId, choices, score, endingId) {
+    async saveRun(roomId, choices, score, endingId, source = 'terminal') {
       const row = { room_id: roomId, choices, score, ending_id: endingId }
       // `source` is optional in the schema: older databases reject it, so retry without.
-      if (!(await insert('runs', { ...row, source: 'terminal' }))) await insert('runs', row)
+      return (await insert('runs', { ...row, source })) || (await insert('runs', row))
     },
     async recentRuns(limit) {
       return (
@@ -133,8 +136,9 @@ function memoryStore(): Store {
       }))
       return toPercent(rows)
     },
-    async saveRun(room_id, _choices, score, ending_id) {
-      runs.unshift({ room_id, score, ending_id, created_at: new Date().toISOString(), source: 'terminal' })
+    async saveRun(room_id, _choices, score, ending_id, source = 'terminal') {
+      runs.unshift({ room_id, score, ending_id, created_at: new Date().toISOString(), source })
+      return true
     },
     async recentRuns(limit) {
       return runs.slice(0, limit)

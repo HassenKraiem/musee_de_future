@@ -770,6 +770,10 @@ body {
   background: #1d2a38;
   border-radius: 3px;
 }
+.g2-via-ai {
+  color: #2a1d05;
+  background: #f2c94c;
+}
 
 /* ---------- Prologue ---------- */
 
@@ -1406,4 +1410,147 @@ html.reduced-motion .mk-tag--next { animation: none; }
   border-radius: 3px;
   padding: 0.6rem 1.2rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Conservateur IA (api/ask.ts, same tools as the MCP server) ---------- */
+.curator {
+  position: fixed;
+  right: 14px;
+  top: 66px;
+  bottom: 14px;
+  z-index: 13;
+  width: min(380px, calc(100vw - 28px));
+  display: flex;
+  flex-direction: column;
+  color: var(--gold-hi);
+  background: rgba(20, 12, 6, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  font: 400 0.92rem var(--serif);
+}
+.curator-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(217, 168, 91, 0.35);
+}
+.curator-head strong {
+  font: 700 0.9rem var(--serif-display);
+  letter-spacing: 0.08em;
+}
+.curator-sub {
+  flex: 1;
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+.curator-head .hud2-icon {
+  width: 32px;
+  height: 30px;
+  box-shadow: none;
+}
+.curator-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.curator-msg {
+  max-width: 92%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  line-height: 1.45;
+}
+.curator-msg p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.curator-curator {
+  align-self: flex-start;
+  background: rgba(246, 217, 160, 0.08);
+  border: 1px solid rgba(217, 168, 91, 0.25);
+}
+.curator-visitor {
+  align-self: flex-end;
+  color: var(--ink);
+  background: var(--gold-hi);
+}
+.curator-busy {
+  font-style: italic;
+  opacity: 0.75;
+}
+.curator-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+.curator-tools span {
+  font: 600 0.68rem ui-monospace, Menlo, monospace;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  color: #2a1d05;
+  background: #f2c94c;
+}
+.curator-exhibit {
+  margin-top: 0.6rem;
+  width: 100%;
+  font-size: 0.78rem;
+}
+.curator-exhibit:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.curator-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 0.8rem 0.6rem;
+}
+.curator-suggest button {
+  font: 400 0.78rem var(--serif);
+  color: var(--gold-hi);
+  background: transparent;
+  border: 1px solid rgba(217, 168, 91, 0.5);
+  border-radius: 3px;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  text-align: left;
+}
+.curator-form {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-top: 1px solid rgba(217, 168, 91, 0.35);
+}
+.curator-form input {
+  flex: 1;
+  min-width: 0;
+  font: 400 0.9rem var(--serif);
+  color: var(--gold-hi);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(217, 168, 91, 0.5);
+  border-radius: 3px;
+  padding: 0.5rem 0.6rem;
+}
+.curator-form .narr-btn {
+  padding: 0.5rem 0.8rem;
+}
+.curator-form .narr-btn:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 560px) {
+  .hud2-long {
+    display: none;
+  }
+  .curator {
+    left: 8px;
+    right: 8px;
+    top: 72px;
+    bottom: 8px;
+    width: auto;
+  }
 }

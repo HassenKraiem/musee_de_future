@@ -4,8 +4,8 @@ import { next } from '@vercel/functions'
 import { handleTerminal } from './terminal/handler'
 
 export const config = {
-  // Page paths only: built assets and public media are served untouched (other files: see wantsTerminal).
-  matcher: ['/((?!assets/|images/|scenes/|cinematics/|favicon).*)'],
+  // Page paths only: built assets, public media and the API (MCP server, AI curator) are served untouched.
+  matcher: ['/((?!api/|assets/|images/|scenes/|cinematics/|favicon).*)'],
 }
 
 export default async function middleware(request: Request) {

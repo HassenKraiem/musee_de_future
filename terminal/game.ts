@@ -349,8 +349,8 @@ function drawPanel(cv: Canvas, s: GameState, t: number, fx: Fx, extra: Extra) {
       cv.text(x + 3, 11 + i, (room?.title.split(' ')[0] ?? r.room_id).padEnd(9), room ? ROOM_FG[room.id] : 250, 234)
       cv.text(x + 13, 11 + i, '✦'.repeat(r.score).padEnd(4), 221, 234)
       cv.text(x + 17, 11 + i, (ending?.title ?? r.ending_id).slice(0, 36), 250, 234)
-      const via = r.source === 'terminal' ? '>_ terminal' : r.source === 'web' ? '◉ web' : ''
-      cv.text(x + 56, 11 + i, via, r.source === 'terminal' ? 81 : 141, 234)
+      const via = r.source === 'terminal' ? '>_ terminal' : r.source === 'web' ? '◉ web' : r.source === 'mcp' ? '◆ IA mcp' : ''
+      cv.text(x + 56, 11 + i, via, r.source === 'terminal' ? 81 : r.source === 'mcp' ? 220 : 141, 234)
     })
     return
   }

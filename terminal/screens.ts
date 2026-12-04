@@ -389,7 +389,7 @@ export async function gallery(ctx: Ctx): Promise<string[]> {
   const out = [
     '',
     center(bold(C.gold('GALERIE DES FUTURS'))),
-    center(C.grey('Les futurs de 2046 exposés par les visiteurs, du web comme du terminal.')),
+    center(C.grey('Les futurs de 2046 exposés par les visiteurs : web, terminal et IA (MCP).')),
     center(LIVE_NOTE(ctx) + C.grey(` · ${all.length} futurs exposés`)),
     '',
   ]
@@ -400,7 +400,7 @@ export async function gallery(ctx: Ctx): Promise<string[]> {
   const rows = recent.map((r: Run) => {
     const room = ROOMS.find((x) => x.id === r.room_id)
     const ending = room?.endings.find((e) => e.id === r.ending_id)
-    const via = r.source === 'terminal' ? C.cyan('>_ terminal') : r.source === 'web' ? C.violet('◉ web') : C.dark('?')
+    const via = r.source === 'terminal' ? C.cyan('>_ terminal') : r.source === 'web' ? C.violet('◉ web') : r.source === 'mcp' ? C.gold('◆ IA mcp') : C.dark('?')
     return [
       C.grey(since(r.created_at)),
       room ? roomColor(room)(room.title.split(' ')[0]) : r.room_id,

@@ -10,7 +10,7 @@ function since(iso: string) {
   return `il y a ${Math.floor(s / 86400)} j`
 }
 
-/** The latest futures exhibited by every visitor, from the web game or from the terminal (curl), live. */
+/** The latest futures exhibited by every visitor, from the web game, the terminal (curl) or an AI (MCP), live. */
 export function PublicGallery() {
   const [runs, setRuns] = useState<GalleryEntry[]>([])
   useEffect(() => {
@@ -35,6 +35,7 @@ export function PublicGallery() {
               <span className="g2-room">
                 {room?.title ?? r.room_id} {'✦'.repeat(r.score)}
                 {r.source === 'terminal' && <span className="g2-via">&gt;_ terminal</span>}
+                {r.source === 'mcp' && <span className="g2-via g2-via-ai">🤖 IA</span>}
               </span>
               <span className="g2-end">
                 {ending?.title ?? r.ending_id} · {since(r.created_at)}

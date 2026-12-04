@@ -43,3 +43,8 @@ alter publication supabase_realtime add table public.runs;
 -- Where a run was played: 'web' (the game) or 'terminal' (curl version, see terminal/).
 -- Safe to run again on an existing database.
 alter table public.runs add column if not exists source text check (source in ('web', 'terminal'));
+
+-- Runs can also be played by an AI assistant through the MCP server ('mcp', see mcp/ and api/mcp.ts).
+-- Safe to run again.
+alter table public.runs drop constraint if exists runs_source_check;
+alter table public.runs add constraint runs_source_check check (source in ('web', 'terminal', 'mcp'));

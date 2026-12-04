@@ -4,6 +4,7 @@ import { getProgress, useGame } from './engine/gameState'
 import { resolveEnding } from './engine/resolve'
 import { useSettings } from './lib/settings'
 import { sfx, startAmbient, stopAmbient } from './lib/sound'
+import { Curator } from './components/Curator'
 import { PublicGallery } from './components/PublicGallery'
 import { SettingsPanel } from './components/SettingsPanel'
 import { Prologue } from './game/Prologue'
@@ -30,6 +31,7 @@ export default function App() {
   const [fade, setFade] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [galleryOpen, setGalleryOpen] = useState(false)
+  const [curatorOpen, setCuratorOpen] = useState(false)
 
   // Browsers only allow audio after a user gesture.
   useEffect(() => {
@@ -98,6 +100,9 @@ export default function App() {
             </button>
           )}
           <span className="hud2-right">
+            <button className="hud2-btn" onClick={() => setCuratorOpen((o) => !o)} aria-pressed={curatorOpen} aria-label="Conservateur IA">
+              <span className="hud2-long">Conservateur </span>IA
+            </button>
             <button
               className="hud2-icon"
               onClick={() => update({ sound: !settings.sound })}
@@ -112,6 +117,8 @@ export default function App() {
           </span>
         </nav>
       )}
+
+      {curatorOpen && view.screen !== 'prologue' && <Curator onClose={() => setCuratorOpen(false)} />}
 
       {fade && <div className="scene-fade" aria-hidden="true" />}
 
