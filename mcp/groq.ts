@@ -1,6 +1,6 @@
 // The AI side of the museum, on Groq: the curator (answers from the site's content only)
 // and the in-site agent that uses the same tools as the MCP server.
-import type { ChoiceId } from '../src/engine/types'
+import type { ChoiceId } from '../src/engine/types.js'
 import {
   curatorContext,
   exploreRoom,
@@ -12,7 +12,7 @@ import {
   searchTimeline,
   visitorStats,
   type Env,
-} from './museum'
+} from './museum.js'
 
 /** Chosen after scripts/eval-models.mjs: 36/36 over 3 rounds (see README). Override with GROQ_MODEL. */
 export const DEFAULT_MODEL = 'qwen/qwen3.8-27b'

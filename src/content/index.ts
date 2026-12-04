@@ -1,8 +1,8 @@
-import type { Room } from '../engine/types'
-import sante from './rooms/sante.json'
-import planete from './rooms/planete.json'
-import espace from './rooms/espace.json'
-import societe from './rooms/societe.json'
+import type { Room } from '../engine/types.js'
+import sante from './rooms/sante.json' with { type: 'json' }
+import planete from './rooms/planete.json' with { type: 'json' }
+import espace from './rooms/espace.json' with { type: 'json' }
+import societe from './rooms/societe.json' with { type: 'json' }
 
 /**
  * Decision points are sorted by their actual year (then by `order` for the same year) when the content is loaded,

@@ -1,13 +1,13 @@
 // Entry point of the terminal version: decides whether a request comes from a terminal client and,
 // if so, answers it in text/plain. Framework-agnostic (standard Request/Response): used by the Vercel
 // middleware in production and by a Vite plugin in development.
-import type { ChoiceId } from '../src/engine/types'
-import { pickVariant, resolvePath, resolveEnding, score } from '../src/engine/resolve'
-import { strip } from './ansi'
-import { EVENTS, findRoom, getStore } from './data'
-import { decodeKeys, decodeState, encodeState, launcher, play, preview } from './game'
-import { machineFrames } from './machine'
-import { archives, CATEGORY, eventScreen, gallery, help, home, notFound, rooms, roomScreen, type Ctx } from './screens'
+import type { ChoiceId } from '../src/engine/types.js'
+import { pickVariant, resolvePath, resolveEnding, score } from '../src/engine/resolve.js'
+import { strip } from './ansi.js'
+import { EVENTS, findRoom, getStore } from './data.js'
+import { decodeKeys, decodeState, encodeState, launcher, play, preview } from './game.js'
+import { machineFrames } from './machine.js'
+import { archives, CATEGORY, eventScreen, gallery, help, home, notFound, rooms, roomScreen, type Ctx } from './screens.js'
 
 const TERMINAL_UA = /\b(curl|wget|httpie|xh|powershell|libcurl|aria2)\b/i
 

@@ -1,6 +1,6 @@
 // Guard rails so an AI can use the museum without being able to break it:
 // signed confirmation tokens before any write, rate limits, input cleaning and a prompt-injection filter.
-import type { Env } from './museum'
+import type { Env } from './museum.js'
 
 const TOKEN_TTL_MS = 10 * 60 * 1000
 const enc = new TextEncoder()

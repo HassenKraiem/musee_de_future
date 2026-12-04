@@ -1,10 +1,10 @@
 // The same content and the same shared state as the web game: JSON content + the Supabase tables
 // (choice_events, choice_stats, runs). Without Supabase, a process-local memory store is used.
-import type { ChoiceId, Room } from '../src/engine/types'
-import { ROOMS } from '../src/content'
-import ev1 from '../src/content/events/2006-2016.json'
-import ev2 from '../src/content/events/2017-2026.json'
-import ev3 from '../src/content/events/2027-2046.json'
+import type { ChoiceId, Room } from '../src/engine/types.js'
+import { ROOMS } from '../src/content/index.js'
+import ev1 from '../src/content/events/2006-2016.json' with { type: 'json' }
+import ev2 from '../src/content/events/2017-2026.json' with { type: 'json' }
+import ev3 from '../src/content/events/2027-2046.json' with { type: 'json' }
 
 // Same loader as the web game (doors sorted chronologically), so web, terminal and MCP always agree.
 export { ROOMS }

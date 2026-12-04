@@ -1,12 +1,12 @@
 // The playable terminal version of the museum: the same story, rooms, choices and endings as the web game,
 // as a top-down 2D world drawn in 80×24 coloured cells. Each key press is one request: the game state lives
 // in a cookie (like localStorage on the web), choices and endings go to the same shared store.
-import type { ChoiceId, RoomProgress } from '../src/engine/types'
-import { doorStates, pickVariant, prevGoodFor, resolveEnding, resolvePath, score } from '../src/engine/resolve'
-import scenes from '../src/content/scenes.json'
-import { Canvas, type Seg } from './canvas'
-import { ROOMS, type Run, type Store } from './data'
-import { bigText } from './font'
+import type { ChoiceId, RoomProgress } from '../src/engine/types.js'
+import { doorStates, pickVariant, prevGoodFor, resolveEnding, resolvePath, score } from '../src/engine/resolve.js'
+import scenes from '../src/content/scenes.json' with { type: 'json' }
+import { Canvas, type Seg } from './canvas.js'
+import { ROOMS, type Run, type Store } from './data.js'
+import { bigText } from './font.js'
 
 // ───────────────────────────────────────── State
 

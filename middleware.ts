@@ -1,6 +1,6 @@
 // Vercel Routing Middleware: terminal clients (curl, wget…) get the text version of the museum,
 // browsers fall through to the normal Vite site. See terminal/handler.ts.
-import { handleTerminal } from './terminal/handler'
+import { handleTerminal } from './terminal/handler.js'
 
 export const config = {
   // Page paths only: built assets, public media and the API (MCP server, AI curator) are served untouched.

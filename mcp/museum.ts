@@ -1,10 +1,10 @@
 // The museum as plain functions: what an AI assistant can read and do on the site.
 // Used by the MCP server (api/mcp.ts) and by the in-site curator chat (api/ask.ts),
 // on the same content (src/content) and the same shared state (Supabase) as the web game and the terminal.
-import type { ChoiceId, Room } from '../src/engine/types'
-import { resolveEnding, resolvePath, score } from '../src/engine/resolve'
-import { EVENTS, ROOMS, findRoom, getStore } from '../terminal/data'
-import { checkToken, signToken } from './security'
+import type { ChoiceId, Room } from '../src/engine/types.js'
+import { resolveEnding, resolvePath, score } from '../src/engine/resolve.js'
+import { EVENTS, ROOMS, findRoom, getStore } from '../terminal/data.js'
+import { checkToken, signToken } from './security.js'
 
 export type Env = Record<string, string | undefined>
 

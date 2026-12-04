@@ -1,8 +1,8 @@
 // MCP endpoint (Streamable HTTP, stateless): https://<site>/api/mcp — see README « Serveur MCP ».
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
-import { guideHtml } from '../mcp/guide'
-import { createMcpServer } from '../mcp/server'
-import { clientId, rateLimited } from '../mcp/security'
+import { guideHtml } from '../mcp/guide.js'
+import { createMcpServer } from '../mcp/server.js'
+import { clientId, rateLimited } from '../mcp/security.js'
 
 // Node.js runtime: the Edge bundler cannot load the MCP SDK's subpath modules.
 

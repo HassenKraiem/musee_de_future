@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/cfworker'
 import { z } from 'zod'
-import { askCurator } from './groq'
+import { askCurator } from './groq.js'
 import {
   exploreRoom,
   getEvent,
@@ -14,8 +14,8 @@ import {
   searchTimeline,
   visitorStats,
   type Env,
-} from './museum'
-import { clean, INJECTION_THRESHOLD, injectionScore, rateLimited } from './security'
+} from './museum.js'
+import { clean, INJECTION_THRESHOLD, injectionScore, rateLimited } from './security.js'
 
 const room = z.enum(['sante', 'planete', 'espace', 'societe']).describe('Salle : sante, planete, espace ou societe')
 const choice = z.enum(['A', 'B'])

@@ -1,8 +1,8 @@
 // In-site AI curator: POST {question} → Groq agent using the museum tools; POST {confirm} → exhibits a previewed future.
-import { MODELS, runAgent } from '../mcp/groq'
-import { MuseumError, playFuture } from '../mcp/museum'
-import { clean, clientId, INJECTION_THRESHOLD, injectionScore, rateLimited } from '../mcp/security'
-import type { ChoiceId } from '../src/engine/types'
+import { MODELS, runAgent } from '../mcp/groq.js'
+import { MuseumError, playFuture } from '../mcp/museum.js'
+import { clean, clientId, INJECTION_THRESHOLD, injectionScore, rateLimited } from '../mcp/security.js'
+import type { ChoiceId } from '../src/engine/types.js'
 
 // Node.js runtime: the Edge bundler cannot load the MCP SDK's subpath modules.
 

@@ -1,4 +1,4 @@
-import type { Choice, DoorIndex, Ending, Room, RoomProgress, Variant } from './types'
+import type { Choice, DoorIndex, Ending, Room, RoomProgress, Variant } from './types.js'
 
 export const FUTURE_DOORS = 3
 

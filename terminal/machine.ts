@@ -1,10 +1,10 @@
 // /machine: the time machine of the prologue, as a streamed terminal animation (about 7 seconds).
-import { pickVariant } from '../src/engine/resolve'
-import { bar, bold, C, center, gradient, wrap } from './ansi'
-import { ROOMS } from './data'
-import { bigText } from './font'
-import type { Ctx } from './screens'
-import { curl } from './screens'
+import { pickVariant } from '../src/engine/resolve.js'
+import { bar, bold, C, center, gradient, wrap } from './ansi.js'
+import { ROOMS } from './data.js'
+import { bigText } from './font.js'
+import type { Ctx } from './screens.js'
+import { curl } from './screens.js'
 
 const ESC = '\x1b['
 const up = (n: number) => `${ESC}${n}A`

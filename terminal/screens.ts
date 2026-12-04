@@ -1,9 +1,9 @@
 // Every terminal screen of the museum. Each returns the lines to print (80 columns max).
-import type { Choice, ChoiceId, Room } from '../src/engine/types'
-import { fillTemplate, pickVariant, resolveEnding, resolvePath, score } from '../src/engine/resolve'
-import { bar, bold, box, C, center, COLS, gradient, indent, italic, padEnd, padStart, ROOM_COLOR, rule, table, truncate, width, wrap } from './ansi'
-import { EVENTS, ROOMS, type MuseumEvent, type Run, type Store } from './data'
-import { bigText } from './font'
+import type { Choice, ChoiceId, Room } from '../src/engine/types.js'
+import { fillTemplate, pickVariant, resolveEnding, resolvePath, score } from '../src/engine/resolve.js'
+import { bar, bold, box, C, center, COLS, gradient, indent, italic, padEnd, padStart, ROOM_COLOR, rule, table, truncate, width, wrap } from './ansi.js'
+import { EVENTS, ROOMS, type MuseumEvent, type Run, type Store } from './data.js'
+import { bigText } from './font.js'
 
 export interface Ctx {
   origin: string
