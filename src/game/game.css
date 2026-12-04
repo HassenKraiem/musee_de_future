@@ -1045,6 +1045,28 @@ body {
   margin-top: 0.3rem;
   font-size: 0.8rem;
 }
+.narr-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--gold-hi);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(217, 168, 91, 0.55);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.narr-close:hover,
+.narr-close:focus-visible {
+  background: rgba(217, 168, 91, 0.25);
+}
+.narr--top .narr-speaker {
+  padding-right: 2rem;
+}
 
 /* ---------- Future traveller ---------- */
 
