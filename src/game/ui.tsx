@@ -149,8 +149,15 @@ export function PinnedPhoto({ src, alt, caption }: { src: string; alt: string; c
 }
 
 /** An animated memory scene (GIF) shown above the storyteller box. Restarts whenever the source changes. */
-export function MemoryFilm({ src, alt }: { src: string; alt: string }) {
+export function MemoryFilm(props: { src: string; alt: string }) {
+  // Remount per file so a missing one doesn't hide the next.
+  return <MemoryFilmInner key={props.src} {...props} />
+}
+
+function MemoryFilmInner({ src, alt }: { src: string; alt: string }) {
   const { settings } = useSettings()
+  const [missing, setMissing] = useState(false)
+  if (missing) return null
   const video = /\.(mp4|webm)$/i.test(src)
   return (
     <figure className="film" key={src}>
@@ -159,11 +166,12 @@ export function MemoryFilm({ src, alt }: { src: string; alt: string }) {
         <GlitchVideo
           src={src}
           label={alt}
-          kind={/-success\./.test(src) ? 'success' : /-failure\./.test(src) ? 'failure' : 'decision'}
+          kind={/-(success|salvation)\./.test(src) ? 'success' : /-(failure|destruction)\./.test(src) ? 'failure' : 'decision'}
           calm={settings.reducedMotion}
+          onError={() => setMissing(true)}
         />
       ) : (
-        <img src={src} alt={alt} />
+        <img src={src} alt={alt} onError={() => setMissing(true)} />
       )}
     </figure>
   )

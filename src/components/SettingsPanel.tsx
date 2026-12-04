@@ -57,7 +57,7 @@ export function SettingsPanel({ open, onClose, onResetAll }: Props) {
         <button
           className="btn btn--ghost btn--small"
           onClick={() => {
-            if (window.confirm('Effacer toute ta progression et ta galerie ?')) onResetAll()
+            onResetAll()
           }}
         >
           Effacer ma progression

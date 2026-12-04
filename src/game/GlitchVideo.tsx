@@ -8,6 +8,8 @@ interface Props {
   kind: GlitchKind
   /** No glitch at all (reduced motion). */
   calm?: boolean
+  /** The file could not be loaded (missing). */
+  onError?: () => void
 }
 
 const W = 960
@@ -19,7 +21,7 @@ const H = 540
  * decision = frequent "corrupted memory" bursts · success = strong at first, then the memory clears ·
  * failure = colder, recurring bursts.
  */
-export function GlitchVideo({ src, label, kind, calm }: Props) {
+export function GlitchVideo({ src, label, kind, calm, onError }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const video = useRef<HTMLVideoElement>(null)
 
@@ -117,7 +119,7 @@ export function GlitchVideo({ src, label, kind, calm }: Props) {
 
   return (
     <>
-      <video ref={video} src={src} muted playsInline autoPlay={!calm} controls={false} preload="auto" crossOrigin="anonymous" style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
+      <video ref={video} src={src} muted playsInline autoPlay={!calm} controls={false} preload="auto" crossOrigin="anonymous" onError={onError} style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
       <canvas ref={canvas} width={W} height={H} role="img" aria-label={label} onClick={() => video.current?.play()} />
     </>
   )

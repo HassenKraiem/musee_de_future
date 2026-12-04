@@ -30,6 +30,9 @@ export default function App() {
   const [fade, setFade] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [galleryOpen, setGalleryOpen] = useState(false)
+  // Reset confirmation (game-styled), and a counter that remounts the room after a room reset.
+  const [confirm, setConfirm] = useState<null | 'room' | 'all'>(null)
+  const [roomRun, setRoomRun] = useState(0)
   const [recent, setRecent] = useState<GalleryEntry[]>([])
 
   // Live feed of other visitors' 2046 futures (Supabase, optional: hidden when not configured).
@@ -86,6 +89,7 @@ export default function App() {
         {view.screen === 'room' && (
           <Room
             key={view.roomId}
+            resetToken={roomRun}
             room={getRoom(view.roomId)}
             progress={getProgress(state, view.roomId)}
             dispatch={dispatch}
@@ -97,9 +101,19 @@ export default function App() {
       {view.screen !== 'prologue' && (
         <nav className="hud2" aria-label="Menu">
           {view.screen === 'room' ? (
-            <button className="hud2-btn" onClick={() => go({ screen: 'lobby' })}>
-              <span aria-hidden="true">←</span> Le hall
-            </button>
+            <span className="hud2-left">
+              <button className="hud2-btn" onClick={() => go({ screen: 'lobby' })}>
+                <span aria-hidden="true">←</span> Le hall
+              </button>
+              {(() => {
+                const p = getProgress(state, view.roomId)
+                return p.choices.length > 0 || !!p.endingId ? (
+                  <button className="hud2-btn hud2-btn--quiet" onClick={() => setConfirm('room')}>
+                    <span aria-hidden="true">↺</span> Recommencer la salle
+                  </button>
+                ) : null
+              })()}
+            </span>
           ) : (
             <button className="hud2-btn" onClick={() => setGalleryOpen(true)}>
               Galerie des futurs · {done.length}/4
@@ -157,6 +171,9 @@ export default function App() {
               </>
             )}
             <div className="narr-actions">
+              <button className="narr-btn narr-btn--danger" onClick={() => setConfirm('all')}>
+                ↺ Nouvelle partie
+              </button>
               <button
                 className="narr-btn"
                 onClick={() => {
@@ -178,11 +195,46 @@ export default function App() {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         onResetAll={() => {
-          dispatch({ type: 'resetAll' })
           setSettingsOpen(false)
-          setView({ screen: 'lobby' })
+          setConfirm('all')
         }}
       />
+
+      {confirm && (
+        <div className="gallery2 confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-text">
+          <div className="gallery2-sheet confirm-sheet">
+            <h2 id="cf-title">{confirm === 'room' ? 'Recommencer la salle ?' : 'Nouvelle partie ?'}</h2>
+            <p id="cf-text" className="gallery2-sub">
+              {confirm === 'room' && view.screen === 'room'
+                ? `Tes trois choix et ton futur de 2046 dans la salle ${getRoom(view.roomId).title} seront effacés. Les souvenirs réels restent lus. Les autres salles ne changent pas.`
+                : 'Les quatre salles, tes choix et ta Galerie des futurs seront effacés, et l’introduction recommencera. Cette action est définitive.'}
+            </p>
+            <div className="narr-actions">
+              <button className="narr-btn" onClick={() => setConfirm(null)} autoFocus>
+                Annuler
+              </button>
+              <button
+                className="narr-btn narr-btn--danger"
+                onClick={() => {
+                  sfx.rewind()
+                  if (confirm === 'room' && view.screen === 'room') {
+                    dispatch({ type: 'resetRoom', roomId: view.roomId })
+                    setRoomRun((n) => n + 1)
+                  } else {
+                    // Leave the 3D lobby first, then erase (avoids updating the lobby while it unmounts).
+                    setGalleryOpen(false)
+                    setView({ screen: 'prologue' })
+                    window.setTimeout(() => dispatch({ type: 'resetAll' }), 60)
+                  }
+                  setConfirm(null)
+                }}
+              >
+                {confirm === 'room' ? 'Oui, recommencer' : 'Oui, tout effacer'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }
