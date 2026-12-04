@@ -3,16 +3,17 @@ import { useSettings } from '../lib/settings'
 import { sfx, startAmbient } from '../lib/sound'
 import { YearCounter } from '../components/YearCounter'
 import { SceneView } from './SceneView'
-import { ATTIC, type Grade } from './scenes'
+import { LOBBY, type Grade } from './scenes'
 import { ChapterTitle, Narration } from './ui'
 
 /**
- * Opening, as told in the subject: in an old study, a strange machine answers a careless prompt,
+ * Opening, as told in the subject: in the deserted museum, a strange machine answers a prompt,
  * throws you twenty years ahead, lets you glimpse 2046, then a temporal error sends you back to 2026.
+ * Uses the team's own rotunda painting (the attic placeholder can't be published).
  */
 type Phase = 'start' | 'title' | 'prompt' | 'warp' | 'visions' | 'error' | 'back'
 const AUTO: Partial<Record<Phase, number>> = { title: 4200, warp: 3200, error: 2400 }
-const PROMPT = "écris n'importe quoi"
+const PROMPT = "Montre-moi l'Humanité dans vingt ans"
 const VISIONS = [
   'La fusion nucléaire éclaire les villes.',
   'Des pas humains sur le sol de Mars.',
@@ -62,7 +63,8 @@ export function Prologue({ onDone }: { onDone: () => void }) {
 
   return (
     <div className={`prologue2 prologue2--${phase}`} role="dialog" aria-modal="true" aria-label="Introduction">
-      <SceneView scene={ATTIC} grade={grade} glitch={phase === 'error' || phase === 'visions'} focus={phase === 'prompt' ? { x: 62, y: 58 } : null} />
+      {/* The rotunda without the walking layer; the camera pushes toward the central machine when it is used. */}
+      <SceneView scene={LOBBY} grade={grade} glitch={phase === 'error'} focus={phase === 'prompt' || phase === 'warp' ? { x: 50, y: 62 } : null} />
 
       {phase === 'start' && (
         <div className="pro2-start">
@@ -83,20 +85,20 @@ export function Prologue({ onDone }: { onDone: () => void }) {
         </div>
       )}
 
-      {phase === 'title' && <ChapterTitle kicker="Jeudi 3 décembre 2026 · 16h39" title="Un grenier, la veille de la Nuit de l'Info" sub="Sur le bureau, une étrange machine attend une question…" />}
+      {phase === 'title' && <ChapterTitle kicker="Jeudi 3 décembre 2026 · 16h39" title="Quelques minutes avant la Nuit de l'Info" sub="Au centre du Musée des Futurs, une étrange machine attend une question…" />}
 
       {phase === 'prompt' && (
         <>
           <div className="pro2-paper" aria-live="polite">
             <p className="pro2-machine">— La Machine aux Souvenirs —</p>
-            <p>Que veux-tu voir ?</p>
+            <p>Quel futur veux-tu voir ?</p>
             <p className="pro2-typed">
               {typed}
               <span className="narr-caret">▍</span>
             </p>
           </div>
           {typed === PROMPT && (
-            <Narration speaker="La machine" text="Les engrenages s'emballent. Une lumière aveuglante jaillit de la machine…" onNext={() => setPhase('warp')} nextLabel="…" />
+            <Narration speaker="La machine" text="Le portail se met à tourner de plus en plus vite. Une lumière aveuglante t'aspire…" onNext={() => setPhase('warp')} nextLabel="Traverser la lumière" />
           )}
         </>
       )}
@@ -117,7 +119,7 @@ export function Prologue({ onDone }: { onDone: () => void }) {
           kicker="Des visions du futur"
           title={VISIONS[vision]}
           text="Malgré des évènements parfois terribles, l'Humanité a trouvé un moyen de vivre et de se développer de manière intelligente."
-          nextLabel={vision < VISIONS.length - 1 ? 'Vision suivante' : '…'}
+          nextLabel={vision < VISIONS.length - 1 ? 'Vision suivante' : 'Rester en 2046…'}
           onNext={() => (vision < VISIONS.length - 1 ? setVision(vision + 1) : setPhase('error'))}
         />
       )}

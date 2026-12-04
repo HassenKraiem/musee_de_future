@@ -1648,3 +1648,17 @@ html.reduced-motion .mk-tag--next { animation: none; }
 .confirm-sheet {
   width: min(480px, calc(100vw - 32px));
 }
+
+/* Chapter titles stay readable over bright scenes (soft dark halo behind the text). */
+.chapter-card::before {
+  content: '';
+  position: absolute;
+  inset: -18% -8%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(15, 9, 4, 0.62) 0%, rgba(15, 9, 4, 0.35) 45%, transparent 72%);
+  filter: blur(6px);
+}
+.cc-kicker {
+  color: #ffe6b0;
+  text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.9);
+}
