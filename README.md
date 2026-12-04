@@ -60,13 +60,13 @@ The same museum, served as 80-column UTF-8 text to `curl`, `wget`, HTTPie, Power
 the normal site at the same addresses. **Step-by-step guide (French, for the jury): [`terminal/README.md`](terminal/README.md).**
 
 ```bash
-curl -sL https://<site>/                       # accueil : propos + commandes
-curl -sL https://<site>/salle/espace           # le grand livre 2006–2026 + 1er souvenir brouillé
-curl -sL -d choix=A https://<site>/salle/espace  # réparer un souvenir (écrit dans Supabase)
-curl -sL https://<site>/galerie                # futurs exposés, web + terminal
-curl -sL https://<site>/archives               # frise 2006 → 2046 (82 évènements)
-curl -sN https://<site>/machine                # animation (~6 s)
-curl -sL https://<site>/jouer | sh             # LE JEU : hall, portails, salles, traveller au clavier
+curl -sL https://musee-de-future.vercel.app/                       # accueil : propos + commandes
+curl -sL https://musee-de-future.vercel.app/salle/espace           # le grand livre 2006–2026 + 1er souvenir brouillé
+curl -sL -d choix=A https://musee-de-future.vercel.app/salle/espace  # réparer un souvenir (écrit dans Supabase)
+curl -sL https://musee-de-future.vercel.app/galerie                # futurs exposés, web + terminal
+curl -sL https://musee-de-future.vercel.app/archives               # frise 2006 → 2046 (82 évènements)
+curl -sN https://musee-de-future.vercel.app/machine                # animation (~6 s)
+curl -sL https://musee-de-future.vercel.app/jouer | sh             # LE JEU : hall, portails, salles, traveller au clavier
 ```
 
 **The playable game** (`terminal/game.ts`, `terminal/canvas.ts`): the web game as a top-down 2D world in 80×24
@@ -94,21 +94,21 @@ through the [Model Context Protocol](https://modelcontextprotocol.io): read the 
 see what real visitors chose, **play a room and exhibit its future in the public gallery** (tagged « 🤖 IA »,
 live on the web site and in the terminal), and ask the museum's AI curator.
 
-**Endpoint (Streamable HTTP, stateless):** `https://<site>/api/mcp` (local: `http://localhost:5173/api/mcp`)
+**Endpoint (Streamable HTTP, stateless):** `https://musee-de-future.vercel.app/api/mcp` (local: `http://localhost:5173/api/mcp`)
 
-> **Pour le jury :** guide pas à pas dans [`mcp/README.md`](mcp/README.md). En bref : ouvrez `https://<site>/api/mcp` dans un navigateur. La page explique comment brancher votre IA
+> **Pour le jury :** guide pas à pas dans [`mcp/README.md`](mcp/README.md). En bref : ouvrez `https://musee-de-future.vercel.app/api/mcp` dans un navigateur. La page explique comment brancher votre IA
 > en une minute (boutons « Copier »), propose 3 prompts prêts à coller et un lien vers le conservateur IA du site
-> (`https://<site>/ai`) si vous n'avez pas de client MCP sous la main. Le serveur expose aussi 3 prompts MCP
+> (`https://musee-de-future.vercel.app/ai`) si vous n'avez pas de client MCP sous la main. Le serveur expose aussi 3 prompts MCP
 > (`exposer_un_futur`, `visite_guidee`, `quiz_du_futur`) visibles dans le menu des clients comme Claude Desktop.
 
 ### Connect a client
 
 ```bash
 # Claude Code
-claude mcp add --transport http musee-des-futurs https://<site>/api/mcp
+claude mcp add --transport http musee-des-futurs https://musee-de-future.vercel.app/api/mcp
 
 # MCP Inspector (browse and call the tools by hand)
-npx @modelcontextprotocol/inspector   # Transport: Streamable HTTP, URL: https://<site>/api/mcp
+npx @modelcontextprotocol/inspector   # Transport: Streamable HTTP, URL: https://musee-de-future.vercel.app/api/mcp
 ```
 
 Claude Desktop / Cursor / any client that only speaks stdio (`claude_desktop_config.json`, `.cursor/mcp.json`):
@@ -116,12 +116,12 @@ Claude Desktop / Cursor / any client that only speaks stdio (`claude_desktop_con
 ```json
 {
   "mcpServers": {
-    "musee-des-futurs": { "command": "npx", "args": ["-y", "mcp-remote", "https://<site>/api/mcp"] }
+    "musee-des-futurs": { "command": "npx", "args": ["-y", "mcp-remote", "https://musee-de-future.vercel.app/api/mcp"] }
   }
 }
 ```
 
-Claude.ai / ChatGPT (custom connectors): add `https://<site>/api/mcp` as a remote MCP server URL.
+Claude.ai / ChatGPT (custom connectors): add `https://musee-de-future.vercel.app/api/mcp` as a remote MCP server URL.
 
 Then just ask: *« Fais-moi visiter le Musée des Futurs »*, *« Joue la salle planète en choisissant le futur le plus
 optimiste et expose-le »*, *« Le musée parle-t-il de Mars ? »*, *« Qu'ont choisi les visiteurs dans la salle espace ? »*.
@@ -179,7 +179,7 @@ check runs in parallel with the model to avoid an extra round trip.
 
 - `mcp/museum.ts`: the museum as plain functions (shared by MCP and the chat), on the same content and engine as the game.
 - `mcp/server.ts`: MCP tool definitions. `mcp/security.ts`: tokens, rate limits, prompt guard. `mcp/groq.ts`: curator + agent.
-- `api/mcp.ts`, `api/ask.ts`: Vercel Edge functions (also served by `npm run dev`).
+- `api/mcp.ts`, `api/ask.ts`: Vercel functions on the Node.js runtime (also served by `npm run dev`).
 - `scripts/test-mcp.mjs [url] [--read-only]`: end-to-end test with the official MCP client (tools, prompts, security); `--read-only` skips the real write.
 - `mcp/guide.ts`: the guide page a browser gets on `GET /api/mcp`.
 - `scripts/eval-models.mjs [baseUrl] [rounds]`: the model benchmark (needs `ALLOW_MODEL_OVERRIDE=1` on the dev server).

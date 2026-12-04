@@ -6,7 +6,7 @@ Une IA (Claude, ChatGPT, Cursor…) peut **visiter notre musée comme un vrai vi
 lire la frise 2006 → 2046, voir ce que les autres visiteurs ont choisi, **jouer une salle et exposer son futur
 dans la galerie publique du site**.
 
-> **Le plus rapide (30 secondes, rien à installer) :** ouvrez **https://&lt;site&gt;/ai**
+> **Le plus rapide (30 secondes, rien à installer) :** ouvrez **https://musee-de-future.vercel.app/ai**
 > Vous arrivez directement dans le hall du musée avec le conservateur IA ouvert.
 > Cliquez sur une suggestion ou tapez une question.
 
@@ -16,8 +16,8 @@ dans la galerie publique du site**.
 
 | Lien | Ce que vous voyez |
 |---|---|
-| **https://&lt;site&gt;/ai** | Le hall du musée, conservateur IA ouvert (même agent et mêmes outils que le serveur MCP) |
-| **https://&lt;site&gt;/api/mcp** | Page « Branchez votre IA » avec boutons *Copier* |
+| **https://musee-de-future.vercel.app/ai** | Le hall du musée, conservateur IA ouvert (même agent et mêmes outils que le serveur MCP) |
+| **https://musee-de-future.vercel.app/api/mcp** | Page « Branchez votre IA » avec boutons *Copier* |
 
 À essayer dans le conservateur :
 
@@ -31,12 +31,12 @@ apparaît en direct avec le tag **🤖 IA**.
 
 ## 2. Brancher votre propre IA
 
-Adresse du serveur MCP (Streamable HTTP) : **`https://<site>/api/mcp`**
+Adresse du serveur MCP (Streamable HTTP) : **`https://musee-de-future.vercel.app/api/mcp`**
 
 **Claude Code** :
 
 ```bash
-claude mcp add --transport http musee-des-futurs https://<site>/api/mcp
+claude mcp add --transport http musee-des-futurs https://musee-de-future.vercel.app/api/mcp
 claude
 ```
 
@@ -47,7 +47,7 @@ claude
 ```json
 {
   "mcpServers": {
-    "musee-des-futurs": { "command": "npx", "args": ["-y", "mcp-remote", "https://<site>/api/mcp"] }
+    "musee-des-futurs": { "command": "npx", "args": ["-y", "mcp-remote", "https://musee-de-future.vercel.app/api/mcp"] }
   }
 }
 ```
@@ -68,7 +68,7 @@ Ces scénarios existent aussi comme **prompts MCP** tout prêts dans le menu de 
 `exposer_un_futur`, `visite_guidee`, `quiz_du_futur`.
 
 **Où voir le résultat d'une écriture :** sur le site (*Galerie des futurs*, tag 🤖 IA), dans le terminal
-(`curl -sL https://<site>/galerie`, tag ◆ IA mcp) ou avec l'outil `recent_gallery`.
+(`curl -sL https://musee-de-future.vercel.app/galerie`, tag ◆ IA mcp) ou avec l'outil `recent_gallery`.
 
 ## 4. Les outils
 
@@ -115,4 +115,4 @@ Si un modèle atteint son quota, la requête bascule automatiquement sur le suiv
 
 `server.ts` (outils et prompts MCP) · `museum.ts` (logique partagée) · `security.ts` (jetons, limites,
 anti-injection) · `groq.ts` (conservateur et agent) · `guide.ts` (page `/api/mcp`) ·
-`../api/mcp.ts` (point d'entrée Vercel Edge) · test de bout en bout : `node scripts/test-mcp.mjs <url>/api/mcp`.
+`../api/mcp.ts` (point d'entrée, fonction Vercel) · test de bout en bout : `node scripts/test-mcp.mjs <url>/api/mcp`.

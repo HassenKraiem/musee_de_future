@@ -8,13 +8,13 @@ PowerShell, **à la même adresse que le site**. Un navigateur reçoit le jeu we
 > **Le plus rapide :**
 >
 > ```bash
-> curl -sL https://<site>/
+> curl -sL https://musee-de-future.vercel.app/
 > ```
 >
 > Et pour **jouer au jeu complet au clavier** (macOS, Linux, WSL, Git Bash) :
 >
 > ```bash
-> curl -sL https://<site>/jouer | sh
+> curl -sL https://musee-de-future.vercel.app/jouer | sh
 > ```
 
 ---
@@ -23,15 +23,15 @@ PowerShell, **à la même adresse que le site**. Un navigateur reçoit le jeu we
 
 | Commande | Écran |
 |---|---|
-| `curl -sL https://<site>/` | Accueil : le musée et la liste des commandes |
-| `curl -sL https://<site>/salles` | Les 4 salles et leurs statistiques |
-| `curl -sL https://<site>/salle/espace` | Le grand livre 2006 – 2026 (faits réels) et le 1er souvenir brouillé |
-| `curl -sL https://<site>/salle/espace/AB` | Ton parcours après les choix A puis B |
-| `curl -sL https://<site>/archives` | La frise 2006 → 2046 (82 événements) |
-| `curl -sL https://<site>/archives/ia` | La frise filtrée : une année (`/archives/2035`), un thème (`/archives/ia`) ou un événement |
-| `curl -sL https://<site>/galerie` | Les futurs exposés par les visiteurs : web, terminal et IA |
-| `curl -sN https://<site>/machine` | Animation : le voyage vers 2046 (≈ 7 s, `-N` pour la voir en direct) |
-| `curl -sL https://<site>/aide` | Toutes les commandes |
+| `curl -sL https://musee-de-future.vercel.app/` | Accueil : le musée et la liste des commandes |
+| `curl -sL https://musee-de-future.vercel.app/salles` | Les 4 salles et leurs statistiques |
+| `curl -sL https://musee-de-future.vercel.app/salle/espace` | Le grand livre 2006 – 2026 (faits réels) et le 1er souvenir brouillé |
+| `curl -sL https://musee-de-future.vercel.app/salle/espace/AB` | Ton parcours après les choix A puis B |
+| `curl -sL https://musee-de-future.vercel.app/archives` | La frise 2006 → 2046 (82 événements) |
+| `curl -sL https://musee-de-future.vercel.app/archives/ia` | La frise filtrée : une année (`/archives/2035`), un thème (`/archives/ia`) ou un événement |
+| `curl -sL https://musee-de-future.vercel.app/galerie` | Les futurs exposés par les visiteurs : web, terminal et IA |
+| `curl -sN https://musee-de-future.vercel.app/machine` | Animation : le voyage vers 2046 (≈ 7 s, `-N` pour la voir en direct) |
+| `curl -sL https://musee-de-future.vercel.app/aide` | Toutes les commandes |
 
 Salles : `sante` · `planete` · `espace` · `societe`
 
@@ -40,19 +40,19 @@ Salles : `sante` · `planete` · `espace` · `societe`
 Chaque salle a 3 souvenirs du futur (2030, 2035, 2040) à réparer en choisissant **A** ou **B** :
 
 ```bash
-curl -sL -d choix=A https://<site>/salle/espace       # 1er souvenir
-curl -sL -d choix=B https://<site>/salle/espace/A     # 2e souvenir, après A
-curl -sL -d choix=A https://<site>/salle/espace/AB    # 3e souvenir → ta fin en 2046
+curl -sL -d choix=A https://musee-de-future.vercel.app/salle/espace       # 1er souvenir
+curl -sL -d choix=B https://musee-de-future.vercel.app/salle/espace/A     # 2e souvenir, après A
+curl -sL -d choix=A https://musee-de-future.vercel.app/salle/espace/AB    # 3e souvenir → ta fin en 2046
 ```
 
 Chaque choix est **enregistré dans la même base que le jeu web** : il compte dans les statistiques
 « X % des visiteurs ont choisi ce futur », et la fin apparaît en direct dans la galerie du site
-(tag **>_ terminal**) et dans `curl -sL https://<site>/galerie`.
+(tag **>_ terminal**) et dans `curl -sL https://musee-de-future.vercel.app/galerie`.
 
 ## 3. Le jeu complet au clavier
 
 ```bash
-curl -sL https://<site>/jouer | sh
+curl -sL https://musee-de-future.vercel.app/jouer | sh
 ```
 
 | Touche | Action |
@@ -74,7 +74,7 @@ npm install
 npm run dev               # affiche « Local: http://localhost:5173 »
 ```
 
-Puis, dans **un autre** terminal, remplace `https://<site>` par l'adresse affichée par `npm run dev` :
+Puis, dans **un autre** terminal, remplace `https://musee-de-future.vercel.app` par l'adresse affichée par `npm run dev` :
 
 ```bash
 curl -sL localhost:5173/
@@ -90,7 +90,7 @@ Sans elles, la version terminal marche quand même avec une mémoire locale (non
 |---|---|
 | **Rien ne s'affiche**, la commande se termine aussitôt | Mauvaise adresse ou mauvais port : `-s` cache l'erreur. Vérifie le port affiché par `npm run dev` (5173 peut être pris : Vite passe alors à 5174…) et essaie `curl -L <adresse>/` sans `| sh`. |
 | Codes bizarres comme `[38;5;…m` | Ton terminal n'affiche pas les couleurs : ajoute `?couleur=non` à l'adresse. |
-| Page trop longue | `curl -sL https://<site>/archives \| less -R` |
+| Page trop longue | `curl -sL https://musee-de-future.vercel.app/archives \| less -R` |
 | Windows (PowerShell) | Tape `curl.exe` au lieu de `curl`. Le jeu au clavier (`/jouer \| sh`) demande WSL ou Git Bash. |
 | Le jeu ne réagit pas aux touches | Clique dans la fenêtre du terminal, puis relance la commande. |
 
