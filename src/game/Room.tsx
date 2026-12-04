@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { useSettings } from '../lib/settings'
 import credits from '../content/credits.json'
 import type { Action } from '../engine/gameState'
 import type { Choice, ChoiceId, Room as RoomData, RoomProgress } from '../engine/types'
@@ -9,14 +10,18 @@ import { getChoiceStats, saveChoice, saveRun } from '../lib/supabase'
 import { useNarration } from '../lib/speech'
 import { sfx } from '../lib/sound'
 import { SceneView } from './SceneView'
-import { ChapterTitle, Narration, PinnedPhoto } from './ui'
+import { ChapterTitle, MemoryFilm, Narration, PinnedPhoto } from './ui'
+import cinematics from '../content/cinematics.json'
 import { Explorer, type ExplorerSpot } from './Explorer'
 import { roomScene, type Grade } from './scenes'
+
+const RoomWorld = lazy(() => import('../rooms3d/RoomWorld'))
+const EXIT = 5
 
 type Mode =
   | { kind: 'explore' }
   | { kind: 'intro'; step: number }
-  | { kind: 'future'; idx: number; chosen: Choice | null; stats: Record<ChoiceId, number> | null }
+  | { kind: 'future'; idx: number; chosen: Choice | null; stats: Record<ChoiceId, number> | null; review?: boolean }
   | { kind: 'ending' }
 
 type Credit = { author: string; license: string }
@@ -47,6 +52,11 @@ function roomGrade(room: RoomData, p: RoomProgress): Grade {
  */
 export function Room({ room, progress, dispatch, onLobby }: Props) {
   const scene = roomScene(room.id)
+  const { settings } = useSettings()
+  const use3d = settings.mode3d
+  const [nearIndex, setNearIndex] = useState<number | null>(null)
+  const [activateRequest, setActivateRequest] = useState(0)
+  const [exiting, setExiting] = useState(false)
   const [mode, setMode] = useState<Mode>({ kind: 'explore' })
   const [title, setTitle] = useState(true)
   const states = doorStates(progress)
@@ -58,11 +68,37 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
   }, [room.id])
 
   const open = (i: number) => {
+    if (states[i] === 'locked') return sfx.bad()
     if (i === 0) setMode({ kind: 'intro', step: 0 })
-    else if (i <= 3) setMode({ kind: 'future', idx: i - 1, chosen: null, stats: null })
-    else setMode({ kind: 'ending' })
+    else if (i <= 3) {
+      // Already restored: show the future chosen back then, without changing it.
+      const made = states[i] === 'done' ? resolvePath(room, progress.choices)[i - 1]?.choice ?? null : null
+      setMode({ kind: 'future', idx: i - 1, chosen: made, stats: null, review: !!made })
+    } else setMode({ kind: 'ending' })
     sfx.door()
   }
+
+  const activate = (i: number) => {
+    if (i === EXIT) {
+      if (exiting) return
+      setExiting(true)
+      onLobby()
+    } else open(i)
+  }
+
+  // 3D: E / Enter uses the exhibit (or the exit portal) the traveller stands at.
+  useEffect(() => {
+    if (!use3d || mode.kind !== 'explore') return
+    const onKey = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase()
+      if ((k === 'e' || (k === 'enter' && !(e.target as HTMLElement).closest('button'))) && nearIndex !== null) {
+        e.preventDefault()
+        setActivateRequest((n) => n + 1)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [use3d, mode.kind, nearIndex])
 
   // ---------------- Grade, glitch and camera, per moment of the story ----------------
   let grade: Grade = roomGrade(room, progress)
@@ -138,22 +174,37 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
     const door = room.doors[mode.idx]
     const variant = currentVariant(room, progress, mode.idx)
     const prevGood = prevGoodFor(room, progress, mode.idx)
+    const filmKey = `${room.id}/${door.year}-${prevGood === null ? 'n' : prevGood ? 'g' : 'b'}`
+    const film = cinematics.available.includes(filmKey)
+      ? `/cinematics/${filmKey}-${mode.chosen ? (mode.chosen.good ? 'success' : 'failure') : 'decision'}.gif`
+      : null
+    const filmEl = film && (
+      <MemoryFilm
+        src={film}
+        alt={mode.chosen ? `Animation : ${mode.chosen.outcome.title}` : `Animation : le souvenir brouillé de ${door.year}`}
+      />
+    )
     narration = mode.chosen ? (
+      <>
+      {filmEl}
       <Narration
         key={`outcome-${mode.idx}`}
         kicker={mode.chosen.good ? `✦ ${door.year} · Une avancée` : `⚠ ${door.year} · Une crise`}
         title={mode.chosen.outcome.title}
         text={mode.chosen.outcome.text}
-        nextLabel={mode.idx < 2 ? 'Retourner dans la salle' : 'Il reste un dernier souvenir…'}
+        nextLabel={mode.review || mode.idx < 2 ? 'Retourner dans la salle' : 'Il reste un dernier souvenir…'}
         onNext={() => {
-          dispatch({ type: 'choose', roomId: room.id, choice: mode.chosen!.id })
+          if (!mode.review) dispatch({ type: 'choose', roomId: room.id, choice: mode.chosen!.id })
           setMode({ kind: 'explore' })
         }}
       >
         <GlitchText template={variant.glitch} fills={mode.chosen.fills} state="restored" />
         {mode.stats && <p className="narr-stats">{mode.stats[mode.chosen.id]} % des visiteurs ont choisi ce futur.</p>}
       </Narration>
+      </>
     ) : (
+      <>
+      {filmEl}
       <FutureChoice
         key={`future-${mode.idx}`}
         year={door.year}
@@ -171,6 +222,7 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
           setMode((m) => (m.kind === 'future' && m.chosen === c ? { ...m, stats } : m))
         }}
       />
+      </>
     )
   }
 
@@ -193,11 +245,48 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
 
   return (
     <div className="room">
-      <SceneView scene={scene} grade={grade} glitch={glitch} focus={focus}>
-        {mode.kind === 'explore' && scene.walk && (
-          <Explorer walk={scene.walk} spots={spots} memoryKey={room.id} onActivate={(id) => open(Number(id))} />
-        )}
-      </SceneView>
+      {use3d ? (
+        <Suspense fallback={<div className="lobby3d" />}>
+          <RoomWorld
+            roomId={room.id}
+            roomColor={room.color}
+            states={spots.map((x) => x.state)}
+            nearIndex={nearIndex}
+            focusIndex={mode.kind === 'explore' ? null : focusKey === 'intro' ? 0 : focusKey === 'ending' ? 4 : Number(focusKey) + 1}
+            grade={grade}
+            glitch={glitch}
+            exiting={exiting}
+            activateRequest={activateRequest}
+            onNear={setNearIndex}
+            onActivate={activate}
+          />
+          {mode.kind === 'explore' && nearIndex !== null && !exiting && (
+            <button className="lobby3d-prompt" onClick={() => activate(nearIndex)}>
+              <kbd>E</kbd>{' '}
+              {nearIndex === EXIT
+                ? 'Retour au hall du musée'
+                : spots[nearIndex]?.state === 'locked'
+                  ? `${spots[nearIndex].label} · verrouillé`
+                  : spots[nearIndex]?.label}
+            </button>
+          )}
+          {mode.kind === 'explore' && (
+            <nav className="sr-only" aria-label="Objets de la salle">
+              {spots.map((x, i) => (
+                <button key={x.id} onClick={() => activate(i)} disabled={x.state === 'locked'}>
+                  {x.label}
+                </button>
+              ))}
+            </nav>
+          )}
+        </Suspense>
+      ) : (
+        <SceneView scene={scene} grade={grade} glitch={glitch} focus={focus}>
+          {mode.kind === 'explore' && scene.walk && (
+            <Explorer walk={scene.walk} spots={spots} memoryKey={room.id} onActivate={(id) => open(Number(id))} />
+          )}
+        </SceneView>
+      )}
       {title && mode.kind === 'explore' && <ChapterTitle kicker="Salle" title={room.title} sub={room.tagline} />}
       {mode.kind === 'future' && mode.chosen?.good && (
         <div className="room-burst">

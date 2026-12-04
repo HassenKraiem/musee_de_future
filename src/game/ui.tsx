@@ -146,3 +146,12 @@ export function PinnedPhoto({ src, alt, caption }: { src: string; alt: string; c
     </figure>
   )
 }
+
+/** An animated memory scene (GIF) shown above the storyteller box. Restarts whenever the source changes. */
+export function MemoryFilm({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure className="film" key={src}>
+      <img src={src} alt={alt} />
+    </figure>
+  )
+}

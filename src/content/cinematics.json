@@ -1,0 +1,4 @@
+{
+  "_help": "Memories that have animated scenes in public/cinematics/{room}/{year}-{p}-{decision|success|failure}.gif (p = n first decision, g after a good choice, b after a bad one). Add a key here once its 3 GIFs exist.",
+  "available": ["espace/2030-n"]
+}
