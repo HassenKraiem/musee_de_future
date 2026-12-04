@@ -430,6 +430,7 @@ function Player({ portals, entering, onNear, onEnter, enterRequest }: Props & { 
   const pendingPortal = useRef<number | null>(null)
   const heading = useRef(Math.PI)
   const nearRef = useRef<number | null>(null)
+  const touchedRef = useRef<number | null>(null)
   const stepAcc = useRef(0)
   const camera = useThree((s) => s.camera)
   const camPos = useRef(new Vector3(0, 12, 21))
@@ -520,6 +521,16 @@ function Player({ portals, entering, onNear, onEnter, enterRequest }: Props & { 
       root.current.position.copy(p)
       root.current.rotation.y = heading.current
       if (enteringIdx >= 0) root.current.scale.setScalar(MathUtils.damp(root.current.scale.x, 0.2, 2.5, dt))
+    }
+
+    // Walking into a portal goes through it (no key needed).
+    if (enteringIdx < 0) {
+      PORTAL_POS.forEach((pp, i) => {
+        if (touchedRef.current === null && Math.hypot(pp.x - p.x, pp.z - p.z) < 1.7) {
+          touchedRef.current = i
+          onEnter(portals[i].id)
+        }
+      })
     }
 
     // Nearest portal.

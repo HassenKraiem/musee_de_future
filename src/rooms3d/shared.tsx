@@ -5,6 +5,7 @@ import { AdditiveBlending, Color, MathUtils, Vector3 } from 'three'
 import { sfx } from '../lib/sound'
 import type { Grade } from '../game/scenes'
 import { Traveller3D } from '../lobby3d/Traveller3D'
+import { ImageProp } from './ImageProp'
 
 // ---------- Keyboard (shared by all 3D scenes) ----------
 export const keysDown = { l: false, r: false, u: false, d: false }
@@ -113,36 +114,28 @@ export function PortalDisc({ tex, color, size, spin, intensity = 1 }: { tex: Tex
 export type MarkState = 'open' | 'next' | 'done' | 'locked'
 const MARK_COLOR: Record<MarkState, string> = { open: '#f6d9a0', next: '#ffd27a', done: '#7cf0e0', locked: '#6d6a66' }
 
-/** Glowing floor ring and a floating crystal above the exhibit; pulses when it's the next one or when near. */
+/** Glowing floor ring (team image) where to stand, and a floating crystal (team image) above the exhibit. */
 export function Marker({ x, z, top, state, near }: { x: number; z: number; top: number; state: MarkState; near: boolean }) {
-  const ring = useRef<Mesh>(null)
+  const ring = useRef<Group>(null)
   const gem = useRef<Group>(null)
   const sp = standPoint(x, z)
   const color = MARK_COLOR[state]
   useFrame((s, dt) => {
     const t = s.clock.elapsedTime
-    if (ring.current) {
-      const pulse = state === 'next' || near ? 1 + Math.sin(t * 4) * 0.12 : 1
-      ring.current.scale.setScalar(pulse)
-    }
+    if (ring.current) ring.current.scale.setScalar(state === 'next' || near ? 1 + Math.sin(t * 4) * 0.1 : 1)
     if (gem.current) {
-      gem.current.rotation.y += dt * (near ? 3 : 1.2)
-      gem.current.position.y = top + 0.5 + Math.sin(t * 2) * 0.12
-      gem.current.scale.setScalar(MathUtils.damp(gem.current.scale.x, near ? 1.4 : 1, 6, dt))
+      gem.current.position.y = top + 0.15 + Math.sin(t * 2) * 0.12
+      gem.current.scale.setScalar(MathUtils.damp(gem.current.scale.x, near ? 1.35 : 1, 6, dt))
     }
   })
   return (
     <group>
-      <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[sp.x, 0.03, sp.z]}>
-        <ringGeometry args={[0.55, 0.72, 40]} />
-        <meshBasicMaterial color={color} transparent opacity={state === 'locked' ? 0.35 : 0.85} toneMapped={false} />
-      </mesh>
-      <group ref={gem} position={[x, top + 0.5, z]}>
-        <mesh>
-          <octahedronGeometry args={[0.2, 0]} />
-          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={state === 'locked' ? 0.2 : 2} toneMapped={false} />
-        </mesh>
-        {state !== 'locked' && <pointLight color={color} intensity={near ? 6 : 2.5} distance={4} />}
+      <group ref={ring} position={[sp.x, 0, sp.z]}>
+        <ImageProp name="marker-ring" mode="face" height={0.9} position={[0, 0.02, 0]} color={color} opacity={state === 'locked' ? 0.35 : 1} />
+      </group>
+      <group ref={gem} position={[x, top + 0.15, z]}>
+        <ImageProp name="marker-crystal" mode="face" height={state === 'locked' ? 0.9 : 1.35} position={[0, 0, 0]} color={color} opacity={state === 'locked' ? 0.4 : 1} />
+        {state !== 'locked' && <pointLight color={color} intensity={near ? 6 : 2.5} distance={4} position={[0, 0.5, 0]} />}
       </group>
     </group>
   )
@@ -224,11 +217,15 @@ export interface PlayerProps {
   onArrive: (i: number) => void
   activateRequest: number
   onActivate: (i: number) => void
+  /** Point that activates by simply walking onto it (the exit portal). */
+  autoIndex?: number
 }
 
 const WALK = 4.2
 
-export function Player({ start, bounds, obstacles, points, focus, exiting, camUp, camBack, onNear, onArrive, activateRequest, onActivate }: PlayerProps) {
+export function Player({ start, bounds, obstacles, points, focus, exiting, camUp, camBack, onNear, onArrive, activateRequest, onActivate, autoIndex }: PlayerProps) {
+  // Inside the auto zone at the previous frame (starts true so spawning near it doesn't trigger).
+  const wasInAuto = useRef(true)
   const root = useRef<Group>(null)
   const speed = useRef(0)
   const pos = useRef(new Vector3(start[0], 0, start[1]))
@@ -325,6 +322,14 @@ export function Player({ start, bounds, obstacles, points, focus, exiting, camUp
       root.current.position.copy(p)
       root.current.rotation.y = heading.current
       root.current.scale.setScalar(MathUtils.damp(root.current.scale.x, exiting ? 0.2 : 1, 2.5, dt))
+    }
+
+    // Walking onto the auto point (exit portal) activates it, once, when entering its zone.
+    if (autoIndex !== undefined && !exiting && !focus) {
+      const ap = points[autoIndex]
+      const inside = Math.hypot(ap.x - p.x, ap.z - p.z) < 0.9
+      if (inside && !wasInAuto.current) onActivate(autoIndex)
+      wasInAuto.current = inside
     }
 
     let best: number | null = null

@@ -1,10 +1,13 @@
-import { Suspense, useMemo } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Suspense, useMemo, useRef } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import type { Group } from 'three'
+import { MathUtils } from 'three'
+import { ImageProp } from './ImageProp'
 import { useTexture } from '@react-three/drei'
 import { SRGBColorSpace } from 'three'
 import type { Grade } from '../game/scenes'
 import { THEMES } from './themes'
-import { GradeLights, Marker, Player, PortalDisc, focusOn, standPoint, useMoveKeys, type MarkState } from './shared'
+import { GradeLights, Marker, Player, focusOn, standPoint, useMoveKeys, type MarkState } from './shared'
 
 interface Props {
   roomId: string
@@ -25,6 +28,19 @@ interface Props {
 
 export const EXIT_INDEX = 5
 
+function ExitPortal({ x, z, active, color }: { x: number; z: number; active: boolean; color: string }) {
+  const g = useRef<Group>(null)
+  useFrame((s, dt) => {
+    if (g.current) g.current.scale.setScalar(MathUtils.damp(g.current.scale.x, active ? 1.2 + Math.sin(s.clock.elapsedTime * 6) * 0.04 : 1, 5, dt))
+  })
+  return (
+    <group ref={g} position={[x, 0, z]}>
+      <ImageProp name="exit-portal" mode="face" height={2.2} position={[0, -0.5, 0]} />
+      <pointLight color={color} intensity={active ? 8 : 3} distance={5} position={[0, 0.6, 0]} />
+    </group>
+  )
+}
+
 function Scene(props: Props) {
   const theme = THEMES[props.roomId]
   const tex = useTexture('/scenes/portal.webp')
@@ -41,10 +57,8 @@ function Scene(props: Props) {
       <Env tex={tex} unlocked={unlocked} />
       {props.focusIndex === null &&
         theme.exhibits.map((e, i) => <Marker key={i} x={e.x} z={e.z} top={e.top} state={props.states[i]} near={props.nearIndex === i} />)}
-      {/* exit portal on the floor, back to the hall */}
-      <group position={[exitPos.x, 0.05, exitPos.z]} rotation={[-Math.PI / 2, 0, 0]}>
-        <PortalDisc tex={tex} color={props.roomColor} size={2.6} spin={props.nearIndex === EXIT_INDEX || props.exiting ? 2 : 0.6} intensity={1.2} />
-      </group>
+      {/* exit portal (team image) at the entrance, back to the hall */}
+      <ExitPortal x={exitPos.x} z={exitPos.z} active={props.nearIndex === EXIT_INDEX || props.exiting} color={props.roomColor} />
       <Player
         start={theme.start}
         bounds={theme.bounds}
@@ -58,6 +72,7 @@ function Scene(props: Props) {
         onArrive={props.onActivate}
         activateRequest={props.activateRequest}
         onActivate={props.onActivate}
+        autoIndex={EXIT_INDEX}
       />
       {/* click the floor to walk; click an exhibit to walk to it */}
       <mesh
