@@ -100,8 +100,8 @@ export default function App() {
             </button>
           )}
           <span className="hud2-right">
-            <button className="hud2-btn" onClick={() => setCuratorOpen((o) => !o)} aria-pressed={curatorOpen} aria-label="Conservateur IA">
-              <span className="hud2-long">Conservateur </span>IA
+            <button className="hud2-btn hud2-ai" onClick={() => setCuratorOpen((o) => !o)} aria-pressed={curatorOpen} aria-label="Conservateur IA" title="Conservateur IA">
+              <span aria-hidden="true">✦</span> IA
             </button>
             <button
               className="hud2-icon"

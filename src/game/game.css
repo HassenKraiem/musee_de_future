@@ -1564,10 +1564,13 @@ html.reduced-motion .mk-tag--next { animation: none; }
 .curator-form .narr-btn:disabled {
   opacity: 0.5;
 }
+.hud2-ai {
+  padding: 0.55rem 0.85rem;
+}
+.hud2-ai span {
+  color: #f2c94c;
+}
 @media (max-width: 560px) {
-  .hud2-long {
-    display: none;
-  }
   .curator {
     left: 8px;
     right: 8px;
