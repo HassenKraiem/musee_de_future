@@ -4,6 +4,7 @@ import { getProgress, useGame } from './engine/gameState'
 import { resolveEnding } from './engine/resolve'
 import { useSettings } from './lib/settings'
 import { sfx, startAmbient, stopAmbient } from './lib/sound'
+import { PublicGallery } from './components/PublicGallery'
 import { SettingsPanel } from './components/SettingsPanel'
 import { Prologue } from './game/Prologue'
 import { Lobby } from './game/Lobby'
@@ -130,6 +131,7 @@ export default function App() {
                 )
               })}
             </ul>
+            <PublicGallery />
             <div className="narr-actions">
               <button
                 className="narr-btn"

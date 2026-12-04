@@ -39,3 +39,7 @@ group by room_id, door_year, prev_good, choice;
 grant select on public.choice_stats to anon;
 
 alter publication supabase_realtime add table public.runs;
+
+-- Where a run was played: 'web' (the game) or 'terminal' (curl version, see terminal/).
+-- Safe to run again on an existing database.
+alter table public.runs add column if not exists source text check (source in ('web', 'terminal'));

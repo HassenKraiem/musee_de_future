@@ -54,6 +54,39 @@ Note: free projects pause after ~1 week of inactivity; the game keeps working if
 2. vercel.com → *Add New Project* → import the repo (Vite is auto-detected).
 3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in *Environment Variables* (optional) → Deploy.
 
+## Terminal version (défi « curl-moi ça »)
+
+The same museum, served as 80-column UTF-8 text to `curl`, `wget`, HTTPie, PowerShell… Browsers still get
+the normal site at the same addresses.
+
+```bash
+curl -sL https://<site>/                       # accueil : propos + commandes
+curl -sL https://<site>/salle/espace           # le grand livre 2006–2026 + 1er souvenir brouillé
+curl -sL -d choix=A https://<site>/salle/espace  # réparer un souvenir (écrit dans Supabase)
+curl -sL https://<site>/galerie                # futurs exposés, web + terminal
+curl -sL https://<site>/archives               # frise 2006 → 2046 (82 évènements)
+curl -sN https://<site>/machine                # animation (~6 s)
+curl -sL https://<site>/jouer | sh             # LE JEU : hall, portails, salles, traveller au clavier
+```
+
+**The playable game** (`terminal/game.ts`, `terminal/canvas.ts`): the web game as a top-down 2D world in 80×24
+coloured cells — prologue (machine, warp to 2046, visions, temporal error, Mémo), the hall with its four portals,
+each room with its five objects, the grand livre, the corrupted memories with A/B choices, the 2046 endings and
+the gallery. The traveller is the web character drawn in half-block pixels. `/jouer` serves a tiny POSIX
+launcher that puts the terminal in raw mode and sends each key (as hex) to `POST /jeu`; the server draws every
+frame and streams animations (iris transitions, warp, glitch, sparkles). Progress lives in a cookie jar
+(like localStorage on the web), so it works on serverless hosting; choices and endings go to Supabase like the web game.
+
+- `terminal/`: framework-free renderer (standard `Request` → `Response`). It reads the same JSON content and
+  calls the same engine (`src/engine/resolve.ts`) as the web game.
+- `middleware.ts`: Vercel Routing Middleware. A terminal User-Agent, or an `Accept` without `text/html`, gets
+  text; anything else falls through to the Vite site. `?format=text|html` forces a side, `?couleur=non` strips colours.
+- `npm run dev`: the Vite dev server serves the terminal version too (`curl localhost:5173`).
+- Shared state: `-d choix=…` writes the same `choice_events` / `runs` rows as the web game, so the
+  « X % des visiteurs » stats and the live list in the web *Galerie des futurs* show terminal visitors
+  (tagged `>_ terminal`). Run the last line of `supabase/schema.sql` once to add `runs.source`.
+  Without Supabase the terminal falls back to an in-memory store (fine locally, not shared on Vercel).
+
 ## Accessibility
 
 - Full keyboard play: Tab / Enter, Esc closes a door, focus moves into each opened door.

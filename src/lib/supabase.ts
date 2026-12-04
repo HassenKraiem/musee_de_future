@@ -13,6 +13,8 @@ export interface GalleryEntry {
   ending_id: string
   score: number
   created_at: string
+  /** 'web' or 'terminal' (curl version of the museum); null on runs saved before the column existed. */
+  source?: string | null
 }
 
 export async function saveChoice(roomId: string, doorYear: number, prevGood: boolean | null, choice: ChoiceId) {
@@ -49,7 +51,10 @@ export async function getChoiceStats(
 export async function saveRun(roomId: string, choices: ChoiceId[], score: number, endingId: string) {
   if (!supabase) return
   try {
-    await supabase.from('runs').insert({ room_id: roomId, choices, score, ending_id: endingId })
+    const row = { room_id: roomId, choices, score, ending_id: endingId }
+    // `source` is optional in the schema: older databases reject it, so retry without.
+    const { error } = await supabase.from('runs').insert({ ...row, source: 'web' })
+    if (error) await supabase.from('runs').insert(row)
   } catch {
     // ignore
   }
@@ -60,7 +65,7 @@ export async function getRecentRuns(limit = 12): Promise<GalleryEntry[]> {
   try {
     const { data } = await supabase
       .from('runs')
-      .select('id,room_id,ending_id,score,created_at')
+      .select('*')
       .order('created_at', { ascending: false })
       .limit(limit)
     return (data as GalleryEntry[]) ?? []

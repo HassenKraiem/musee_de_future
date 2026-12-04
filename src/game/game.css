@@ -751,6 +751,25 @@ body {
 .g2-end {
   font: 0.95rem var(--serif);
 }
+.gallery2-sheet {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+.g2-public h3 {
+  font: 700 1.05rem var(--serif-display);
+  margin: 0;
+}
+.g2-public ul {
+  margin-top: 0.6rem;
+}
+.g2-via {
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  font: 600 0.75rem ui-monospace, Menlo, monospace;
+  color: #e8f6ff;
+  background: #1d2a38;
+  border-radius: 3px;
+}
 
 /* ---------- Prologue ---------- */
 
