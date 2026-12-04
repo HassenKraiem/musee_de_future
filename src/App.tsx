@@ -26,8 +26,8 @@ type View = { screen: 'prologue' } | { screen: 'lobby' } | { screen: 'room'; roo
 export default function App() {
   const [state, dispatch] = useGame()
   const { settings, update } = useSettings()
-  // ?ia=1 (link from the MCP guide page): straight to the hall with the AI curator open.
-  const iaLink = new URLSearchParams(window.location.search).has('ia')
+  // /ai (the link given to the jury) or ?ia=1: straight to the hall, no intro, with the AI curator open.
+  const iaLink = /^\/ai\/?$/.test(window.location.pathname) || new URLSearchParams(window.location.search).has('ia')
   const [view, setView] = useState<View>(() => (introSeen() || iaLink ? { screen: 'lobby' } : { screen: 'prologue' }))
   const [entering, setEntering] = useState<string | null>(null)
   const [fade, setFade] = useState(false)
@@ -77,7 +77,7 @@ export default function App() {
         <h1 className="sr-only">Le Musée des Futurs, un jeu narratif</h1>
         {view.screen === 'prologue' && <Prologue onDone={endPrologue} />}
         {view.screen === 'lobby' && (
-          <Lobby progress={state.progress} entering={entering} onEnter={(id) => go({ screen: 'room', roomId: id }, id)} />
+          <Lobby progress={state.progress} entering={entering} skipTitle={iaLink} onEnter={(id) => go({ screen: 'room', roomId: id }, id)} />
         )}
         {view.screen === 'room' && (
           <Room

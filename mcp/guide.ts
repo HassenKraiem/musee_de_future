@@ -101,7 +101,7 @@ export function guideHtml(origin: string) {
       <li>dans le terminal : <code>curl -sL ${esc(origin)}/galerie</code> (tag <b>◆ IA mcp</b>).</li>
     </ul>
     <p>Pas de client IA sous la main ? Essayez le même agent directement sur le site :</p>
-    <a class="cta" href="${esc(origin)}/?ia=1">Ouvrir le conservateur IA du site</a>
+    <a class="cta" href="${esc(origin)}/ai">Ouvrir le conservateur IA du site</a>
   </section>
 
   <section class="step">

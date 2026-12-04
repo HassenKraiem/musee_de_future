@@ -18,12 +18,14 @@ interface Props {
   /** Door being entered (the explorer walks in, the camera pushes toward it). */
   entering: string | null
   onEnter: (roomId: string) => void
+  /** Arriving through the /ai link: no « Le Musée des Futurs » title card. */
+  skipTitle?: boolean
 }
 
 /** The museum's entrance hall: walk between the four doors, one per theme. */
-export function Lobby({ progress, entering, onEnter }: Props) {
+export function Lobby({ progress, entering, onEnter, skipTitle }: Props) {
   const { settings } = useSettings()
-  const [title, setTitle] = useState(true)
+  const [title, setTitle] = useState(!skipTitle)
   const [nearId, setNearId] = useState<string | null>(null)
   const [enterRequest, setEnterRequest] = useState(0)
   const use3d = settings.mode3d

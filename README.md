@@ -96,9 +96,9 @@ live on the web site and in the terminal), and ask the museum's AI curator.
 
 **Endpoint (Streamable HTTP, stateless):** `https://<site>/api/mcp` (local: `http://localhost:5173/api/mcp`)
 
-> **Pour le jury :** ouvrez `https://<site>/api/mcp` dans un navigateur. La page explique comment brancher votre IA
+> **Pour le jury :** guide pas à pas dans [`mcp/README.md`](mcp/README.md). En bref : ouvrez `https://<site>/api/mcp` dans un navigateur. La page explique comment brancher votre IA
 > en une minute (boutons « Copier »), propose 3 prompts prêts à coller et un lien vers le conservateur IA du site
-> (`https://<site>/?ia=1`) si vous n'avez pas de client MCP sous la main. Le serveur expose aussi 3 prompts MCP
+> (`https://<site>/ai`) si vous n'avez pas de client MCP sous la main. Le serveur expose aussi 3 prompts MCP
 > (`exposer_un_futur`, `visite_guidee`, `quiz_du_futur`) visibles dans le menu des clients comme Claude Desktop.
 
 ### Connect a client

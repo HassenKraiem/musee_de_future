@@ -1614,3 +1614,13 @@ html.reduced-motion .mk-tag--next { animation: none; }
   max-height: 88vh;
   overflow-y: auto;
 }
+/* With the AI curator open on a wide screen, story boxes move into the space left of the panel. */
+@media (min-width: 900px) {
+  body:has(.curator) .narr {
+    left: calc((100vw - 400px) / 2);
+    width: min(1060px, calc(100vw - 440px));
+  }
+  body:has(.curator) .narr--top {
+    width: min(820px, calc(100vw - 440px));
+  }
+}
