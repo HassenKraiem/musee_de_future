@@ -8,6 +8,7 @@ import { SettingsPanel } from './components/SettingsPanel'
 import { Prologue } from './game/Prologue'
 import { Lobby } from './game/Lobby'
 import { Room } from './game/Room'
+import { getRecentRuns, subscribeGallery, supabase, type GalleryEntry } from './lib/supabase'
 
 const INTRO_KEY = 'musee-des-futurs:intro-seen'
 
@@ -29,6 +30,14 @@ export default function App() {
   const [fade, setFade] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [galleryOpen, setGalleryOpen] = useState(false)
+  const [recent, setRecent] = useState<GalleryEntry[]>([])
+
+  // Live feed of other visitors' 2046 futures (Supabase, optional: hidden when not configured).
+  useEffect(() => {
+    if (!galleryOpen || !supabase) return
+    getRecentRuns(6).then(setRecent)
+    return subscribeGallery((run) => setRecent((r) => [run, ...r].slice(0, 6)))
+  }, [galleryOpen])
 
   // Browsers only allow audio after a user gesture.
   useEffect(() => {
@@ -130,6 +139,23 @@ export default function App() {
                 )
               })}
             </ul>
+            {recent.length > 0 && (
+              <>
+                <h3 className="g2-live">En direct : les futurs des autres visiteurs</h3>
+                <ul aria-live="polite">
+                  {recent.map((run) => {
+                    const room = ROOMS.find((r) => r.id === run.room_id)
+                    const end = room?.endings.find((e) => e.id === run.ending_id)
+                    return (
+                      <li key={run.id} className="g2-other">
+                        <span className="g2-room">{room?.title ?? run.room_id}</span>
+                        <span className="g2-end">{end?.title ?? run.ending_id}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </>
+            )}
             <div className="narr-actions">
               <button
                 className="narr-btn"
