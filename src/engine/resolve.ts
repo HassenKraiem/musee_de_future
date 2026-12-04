@@ -66,6 +66,20 @@ export function doorStates(progress: RoomProgress): DoorState[] {
   return states
 }
 
+/**
+ * The single permission check for entering a point of a room (0 = real history, 1–3 = decisions in
+ * chronological order, 4 = final outcome). Completed points stay enterable; future ones are refused.
+ */
+export function canEnter(progress: RoomProgress, door: number): boolean {
+  return doorStates(progress)[door] !== 'locked'
+}
+
+/** Repairs saved progress that breaks chronological rules (e.g. edited or older saves). */
+export function sanitizeProgress(p: RoomProgress): RoomProgress {
+  const choices = p.introDone ? (p.choices ?? []).filter((c) => c === 'A' || c === 'B').slice(0, FUTURE_DOORS) : []
+  return { introDone: !!p.introDone, choices, endingId: choices.length >= FUTURE_DOORS ? p.endingId : undefined }
+}
+
 export function nextDoor(progress: RoomProgress): DoorIndex {
   const i = doorStates(progress).findIndex((s) => s === 'open')
   return (i === -1 ? 4 : i) as DoorIndex

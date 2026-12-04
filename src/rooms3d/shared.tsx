@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
+import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { AmbientLight, DirectionalLight, Group, HemisphereLight, Mesh, Texture } from 'three'
 import { AdditiveBlending, Color, MathUtils, Vector3 } from 'three'
@@ -115,7 +116,7 @@ export type MarkState = 'open' | 'next' | 'done' | 'locked'
 const MARK_COLOR: Record<MarkState, string> = { open: '#f6d9a0', next: '#ffd27a', done: '#7cf0e0', locked: '#6d6a66' }
 
 /** Glowing floor ring (team image) where to stand, and a floating crystal (team image) above the exhibit. */
-export function Marker({ x, z, top, state, near }: { x: number; z: number; top: number; state: MarkState; near: boolean }) {
+export function Marker({ x, z, top, state, near, tag }: { x: number; z: number; top: number; state: MarkState; near: boolean; tag?: string | null }) {
   const ring = useRef<Group>(null)
   const gem = useRef<Group>(null)
   const sp = standPoint(x, z)
@@ -133,9 +134,15 @@ export function Marker({ x, z, top, state, near }: { x: number; z: number; top: 
       <group ref={ring} position={[sp.x, 0, sp.z]}>
         <ImageProp name="marker-ring" mode="face" height={0.9} position={[0, 0.02, 0]} color={color} opacity={state === 'locked' ? 0.35 : 1} />
       </group>
+      {/* progression label on the floor spot in front of the exhibit (always on screen) */}
+      {tag && !(near && state !== 'next') && (
+        <Html center position={[sp.x, state === 'next' ? 1.5 : 1.1, sp.z]} zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+          <span className={`mk-tag mk-tag--${state}`}>{tag}</span>
+        </Html>
+      )}
       <group ref={gem} position={[x, top + 0.15, z]}>
         <ImageProp name="marker-crystal" mode="face" height={state === 'locked' ? 0.9 : 1.35} position={[0, 0, 0]} color={color} opacity={state === 'locked' ? 0.4 : 1} />
-        {state !== 'locked' && <pointLight color={color} intensity={near ? 6 : 2.5} distance={4} position={[0, 0.5, 0]} />}
+        {state !== 'locked' && <pointLight color={color} intensity={near ? 6 : state === 'next' ? 4 : 1.5} distance={4} position={[0, 0.5, 0]} />}
       </group>
     </group>
   )

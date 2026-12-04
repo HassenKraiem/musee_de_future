@@ -14,6 +14,8 @@ interface Props {
   roomColor: string
   /** State of the 5 exhibits, in story order. */
   states: MarkState[]
+  /** Label shown above each exhibit: COMMENCE ICI / SUIVANT / ✓ / 🔒. */
+  tags: (string | null)[]
   nearIndex: number | null
   /** Exhibit whose story is open (camera frames it), or null while exploring. */
   focusIndex: number | null
@@ -56,7 +58,7 @@ function Scene(props: Props) {
       <GradeLights grade={props.grade} glitch={props.glitch} scale={theme.light} size={theme.size} />
       <Env tex={tex} unlocked={unlocked} />
       {props.focusIndex === null &&
-        theme.exhibits.map((e, i) => <Marker key={i} x={e.x} z={e.z} top={e.top} state={props.states[i]} near={props.nearIndex === i} />)}
+        theme.exhibits.map((e, i) => <Marker key={i} x={e.x} z={e.z} top={e.top} state={props.states[i]} near={props.nearIndex === i} tag={props.tags[i]} />)}
       {/* exit portal (team image) at the entrance, back to the hall */}
       <ExitPortal x={exitPos.x} z={exitPos.z} active={props.nearIndex === EXIT_INDEX || props.exiting} color={props.roomColor} />
       <Player
