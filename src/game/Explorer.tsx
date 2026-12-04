@@ -147,6 +147,7 @@ export function Explorer({ walk, spots, exiting, memoryKey, onActivate }: Props)
   const facing = useRef<1 | -1>(1)
   const [near, setNear] = useState<ExplorerSpot | null>(null)
   const nearRef = useRef<ExplorerSpot | null>(null)
+  const touched = useRef<string | null>(null)
   const spotsRef = useRef(spots)
   const activate = useRef(onActivate)
   spotsRef.current = spots
@@ -258,6 +259,12 @@ export function Explorer({ walk, spots, exiting, memoryKey, onActivate }: Props)
           best = s
         }
       }
+      // Portals: walking into one goes through it (no key needed), once.
+      if (best?.portal && bd < 2.2 && !exiting && touched.current !== best.id && best.state !== 'locked') {
+        touched.current = best.id
+        trigger(best.id)
+      }
+      if (!best || bd > 4) touched.current = null
       if (best?.id !== nearRef.current?.id) {
         nearRef.current = best
         setNear(best)

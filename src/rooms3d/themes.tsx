@@ -1,10 +1,11 @@
 import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Sparkles } from '@react-three/drei'
-import type { Group, Mesh, Points, Texture } from 'three'
+import type { Group, Points, Texture } from 'three'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, DoubleSide, RepeatWrapping, SRGBColorSpace } from 'three'
 import type { Bounds, Obstacle } from './shared'
 import { PortalDisc } from './shared'
+import { ImageProp } from './ImageProp'
 
 /** Exhibit positions in story order: intro (2006–2026), 2030, 2035, 2040, ending (2046). */
 export interface Exhibit {
@@ -233,27 +234,6 @@ function Person({ x, z, rot = 0, coat = '#f4f4f0' }: { x: number; z: number; rot
   )
 }
 
-function Book({ x, z }: { x: number; z: number }) {
-  return (
-    <group position={[x, 0, z]}>
-      <mesh position={[0, 0.5, 0]} castShadow>
-        <cylinderGeometry args={[0.12, 0.3, 1, 8]} />
-        <meshStandardMaterial color="#5a3a1c" roughness={0.6} />
-      </mesh>
-      <mesh position={[0, 1.08, 0]} rotation={[-0.5, 0, 0]} castShadow>
-        <boxGeometry args={[1, 0.08, 0.7]} />
-        <meshStandardMaterial color="#6b2a1c" roughness={0.7} />
-      </mesh>
-      {[-0.24, 0.24].map((dx) => (
-        <mesh key={dx} position={[dx, 1.14, 0.03]} rotation={[-0.5, 0, dx > 0 ? -0.08 : 0.08]}>
-          <boxGeometry args={[0.46, 0.02, 0.64]} />
-          <meshStandardMaterial color="#f4ecd8" emissive="#ffe7b0" emissiveIntensity={0.3} />
-        </mesh>
-      ))}
-      <pointLight color="#ffd9a0" intensity={2.5} distance={3} position={[0, 1.6, 0.3]} />
-    </group>
-  )
-}
 
 // =====================================================================
 // SANTÉ — an academy of medicine: glass tanks, a DNA column, a skylight
@@ -284,7 +264,7 @@ const santeFloor = () =>
     1,
   )
 
-function SanteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
+function SanteEnv({ unlocked }: { tex: Texture; unlocked: boolean[] }) {
   const floor = useMemo(santeFloor, [])
   return (
     <group>
@@ -299,9 +279,8 @@ function SanteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
         <meshBasicMaterial color="#fff4d8" transparent opacity={0.08} blending={AdditiveBlending} side={DoubleSide} depthWrite={false} />
       </mesh>
       {/* central glass column with a rotating DNA helix */}
-      <GlassTank x={0} z={-2.5} h={4.6} r={1.25} color="#9fdcff">
-        <Helix height={3.8} color="#ff8fb0" />
-      </GlassTank>
+      <ImageProp name="sante-2-column" height={5.6} depth={0.75} position={[0, 0, -2.5]} />
+      <pointLight color="#ff9fc8" intensity={6} distance={6} position={[0, 3, -1.5]} />
       {/* tanks along the walls */}
       <GlassTank x={-9.4} z={-5}>
         <mesh>
@@ -309,26 +288,14 @@ function SanteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
           <meshStandardMaterial color="#c7fff5" emissive="#7cf0e0" emissiveIntensity={0.8} wireframe />
         </mesh>
       </GlassTank>
-      <GlassTank x={-9.4} z={-1}>
-        <Helix height={2} color="#7cf0ff" speed={1} />
-      </GlassTank>
+      <ImageProp name="sante-1-tank" height={3.6} depth={0.55} position={[-9.4, 0, -1]} />
       <GlassTank x={9.4} z={-5}>
         <mesh>
           <torusKnotGeometry args={[0.32, 0.1, 64, 8]} />
           <meshStandardMaterial color="#c7fff5" emissive="#7cf0e0" emissiveIntensity={0.8} />
         </mesh>
       </GlassTank>
-      <GlassTank x={9.4} z={-1}>
-        {/* a human figure of light */}
-        <mesh position={[0, -0.3, 0]}>
-          <capsuleGeometry args={[0.22, 1, 4, 10]} />
-          <meshStandardMaterial color="#d8fff8" emissive="#7cf0e0" emissiveIntensity={0.9} transparent opacity={0.85} />
-        </mesh>
-        <mesh position={[0, 0.6, 0]}>
-          <sphereGeometry args={[0.18, 12, 10]} />
-          <meshStandardMaterial color="#d8fff8" emissive="#7cf0e0" emissiveIntensity={0.9} />
-        </mesh>
-      </GlassTank>
+      <ImageProp name="sante-3-body" height={3.6} depth={0.55} position={[9.4, 0, -1]} />
       <GlassTank x={-6} z={-6.6} h={2.4} r={0.7}>
         <Helix height={1.6} color="#ffd27a" speed={0.8} />
       </GlassTank>
@@ -338,12 +305,12 @@ function SanteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
           <meshStandardMaterial color="#c7fff5" emissive="#7cf0e0" emissiveIntensity={0.8} wireframe />
         </mesh>
       </GlassTank>
-      <Book x={-6.5} z={2} />
+      <ImageProp name="sante-0-book" height={1.9} depth={0.35} position={[-6.5, 0, 2]} />
       <Desk x={-3.5} z={4.2} hue={185} />
       <Desk x={4} z={4.2} hue={330} />
       <Person x={-3.5} z={5} rot={Math.PI} />
       <Person x={5.6} z={1.5} rot={-1} />
-      <Window2046 tex={tex} x={0} z={-8} y={5.6} unlocked={unlocked[4]} />
+      <ImageProp name="sante-window-2046" mode="wall" height={3.6} position={[0, 3.8, -7.85]} color={unlocked[4] ? '#ffffff' : '#6a6470'} />
       <Sparkles count={120} scale={[20, 7, 14]} position={[0, 3.5, 0]} size={2} speed={0.15} color="#fff1d0" opacity={0.6} />
     </group>
   )
@@ -382,72 +349,6 @@ const planeteFloor = () =>
     }
   })
 
-function Tree({ x, z }: { x: number; z: number }) {
-  const g = useRef<Group>(null)
-  useFrame((s) => {
-    if (g.current) g.current.rotation.z = Math.sin(s.clock.elapsedTime * 0.5) * 0.015
-  })
-  const blobs: [number, number, number, number][] = [
-    [0, 4.6, 0, 1.6],
-    [1.2, 4.1, 0.4, 1.2],
-    [-1.1, 4.2, -0.3, 1.25],
-    [0.3, 5.4, -0.6, 1.1],
-    [-0.4, 4, 1, 1],
-    [0.6, 3.8, -1.1, 1],
-  ]
-  return (
-    <group ref={g} position={[x, 0, z]}>
-      <mesh position={[0, 1.8, 0]} castShadow>
-        <cylinderGeometry args={[0.35, 0.6, 3.6, 10]} />
-        <meshStandardMaterial color="#6b4a2a" roughness={0.9} />
-      </mesh>
-      {blobs.map(([bx, by, bz, r], i) => (
-        <mesh key={i} position={[bx, by, bz]} castShadow>
-          <icosahedronGeometry args={[r, 1]} />
-          <meshStandardMaterial color={i % 2 ? '#4f8f3a' : '#3f7a30'} roughness={0.8} flatShading />
-        </mesh>
-      ))}
-      <Sparkles count={40} scale={[4, 3, 4]} position={[0, 4.4, 0]} size={4} speed={0.4} color="#ffe98a" />
-    </group>
-  )
-}
-
-function Pond({ x, z, r = 2.2 }: { x: number; z: number; r?: number }) {
-  const rip = useRef<Group>(null)
-  useFrame((s) => {
-    rip.current?.children.forEach((c, i) => {
-      const k = ((s.clock.elapsedTime * 0.4 + i / 3) % 1) * 0.9 + 0.1
-      c.scale.setScalar(k)
-      ;((c as Mesh).material as { opacity: number }).opacity = 0.6 * (1 - k)
-    })
-  })
-  return (
-    <group position={[x, 0, z]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
-        <circleGeometry args={[r + 0.35, 40]} />
-        <meshStandardMaterial color="#8a7a5c" roughness={0.9} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]}>
-        <circleGeometry args={[r, 40]} />
-        <meshStandardMaterial color="#2e7f8f" emissive="#1f6a7a" emissiveIntensity={0.5} roughness={0.05} metalness={0.4} />
-      </mesh>
-      <group ref={rip} position={[0, 0.08, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        {[0, 1, 2].map((i) => (
-          <mesh key={i}>
-            <ringGeometry args={[r * 0.85, r * 0.9, 40]} />
-            <meshBasicMaterial color="#cfffff" transparent opacity={0.4} />
-          </mesh>
-        ))}
-      </group>
-      {[0, 1.3, 2.6, 4].map((a, i) => (
-        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[Math.cos(a) * r * 0.6, 0.09, Math.sin(a) * r * 0.6]}>
-          <circleGeometry args={[0.28, 12]} />
-          <meshStandardMaterial color="#4f9a3a" />
-        </mesh>
-      ))}
-    </group>
-  )
-}
 
 function Plants({ x, z, n = 9, spread = 1.6, tall = 1, colors = ['#3f7a30', '#2f6a28', '#5a9a3a'] }: { x: number; z: number; n?: number; spread?: number; tall?: number; colors?: string[] }) {
   const items = useMemo(
@@ -471,33 +372,6 @@ function Plants({ x, z, n = 9, spread = 1.6, tall = 1, colors = ['#3f7a30', '#2f
   )
 }
 
-function FlowerBed({ x, z }: { x: number; z: number }) {
-  const flowers = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ a: i * 0.9, r: 0.3 + ((i * 41) % 10) / 9, c: ['#e8434a', '#ff9ac0', '#ffd27a', '#c84aff'][i % 4] })), [])
-  return (
-    <group position={[x, 0, z]}>
-      <mesh position={[0, 0.2, 0]} receiveShadow castShadow>
-        <cylinderGeometry args={[1.6, 1.7, 0.4, 28]} />
-        <meshStandardMaterial color="#7a6a50" />
-      </mesh>
-      <mesh position={[0, 0.41, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[1.5, 28]} />
-        <meshStandardMaterial color="#3a2a1a" />
-      </mesh>
-      {flowers.map((f, i) => (
-        <group key={i} position={[Math.cos(f.a) * f.r, 0.4, Math.sin(f.a) * f.r]}>
-          <mesh position={[0, 0.25, 0]}>
-            <cylinderGeometry args={[0.02, 0.02, 0.5]} />
-            <meshStandardMaterial color="#3f7a30" />
-          </mesh>
-          <mesh position={[0, 0.52, 0]}>
-            <sphereGeometry args={[0.1, 8, 6]} />
-            <meshStandardMaterial color={f.c} emissive={f.c} emissiveIntensity={0.25} />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  )
-}
 
 function GlassDome({ r, color = '#cfeee6', ribs = '#d8d2c0' }: { r: number; color?: string; ribs?: string }) {
   // back half only (cutaway for the camera)
@@ -523,7 +397,7 @@ function GlassDome({ r, color = '#cfeee6', ribs = '#d8d2c0' }: { r: number; colo
   )
 }
 
-function PlaneteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
+function PlaneteEnv({ unlocked }: { tex: Texture; unlocked: boolean[] }) {
   const floor = useMemo(planeteFloor, [])
   return (
     <group>
@@ -532,10 +406,10 @@ function PlaneteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
         <meshStandardMaterial map={floor} roughness={0.9} />
       </mesh>
       <GlassDome r={12} />
-      <Tree x={0} z={-1} />
-      <Pond x={-6} z={3} />
-      <FlowerBed x={5} z={3} />
-      <Plants x={7} z={-5} n={12} spread={1.8} tall={1.8} colors={['#2f6a28', '#3f8a30', '#1f5a20']} />
+      <ImageProp name="planete-0-tree" height={6.8} depth={1.6} position={[0, 0, -1]} />
+      <ImageProp name="planete-3-pond" mode="flat" height={3} depth={0.35} position={[-6, 0, 3]} />
+      <ImageProp name="planete-1-flowerbed" mode="flat" height={2.6} depth={0.6} position={[5, 0, 3]} />
+      <ImageProp name="planete-2-jungle" height={3.4} depth={1.1} position={[7, 0, -5]} />
       <Plants x={-7.5} z={-5} n={10} spread={1.6} tall={1.4} />
       <Plants x={-9.5} z={1} n={6} spread={1} tall={1} />
       <Plants x={9.5} z={1} n={6} spread={1} tall={1} colors={['#3f7a30', '#c84a3a', '#5a9a3a']} />
@@ -547,7 +421,7 @@ function PlaneteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
         <meshBasicMaterial color="#fff2c0" transparent opacity={0.07} blending={AdditiveBlending} side={DoubleSide} depthWrite={false} />
       </mesh>
       <Person x={-3} z={4.5} rot={2.6} coat="#e8f0d8" />
-      <Window2046 tex={tex} x={0} z={-11.4} y={5} unlocked={unlocked[4]} />
+      <ImageProp name="planete-window-2046" mode="wall" height={3.4} position={[0, 3.2, -10.8]} color={unlocked[4] ? '#ffffff' : '#6a6470'} />
       <Sparkles count={90} scale={[20, 6, 20]} position={[0, 3, 0]} size={3} speed={0.3} color="#f3ffb8" opacity={0.7} />
     </group>
   )
@@ -676,61 +550,9 @@ function Telescope({ x, z, scale = 1, rot = 0 }: { x: number; z: number; scale?:
   )
 }
 
-function Orrery({ x, z }: { x: number; z: number }) {
-  const g = useRef<Group>(null)
-  useFrame((_, dt) => {
-    if (g.current) g.current.rotation.y += dt * 0.6
-  })
-  return (
-    <group position={[x, 0, z]}>
-      <mesh position={[0, 0.6, 0]} castShadow>
-        <cylinderGeometry args={[0.25, 0.45, 1.2, 12]} />
-        <meshStandardMaterial color="#3a2c22" />
-      </mesh>
-      <group ref={g} position={[0, 1.7, 0]}>
-        <mesh castShadow>
-          <sphereGeometry args={[0.45, 24, 18]} />
-          <meshStandardMaterial color="#d8c8a8" roughness={0.6} />
-        </mesh>
-        <mesh rotation={[1.2, 0, 0.2]}>
-          <torusGeometry args={[0.8, 0.08, 4, 48]} />
-          <meshStandardMaterial color="#e8d8b0" />
-        </mesh>
-      </group>
-    </group>
-  )
-}
 
-function CelestialGlobe({ x, z }: { x: number; z: number }) {
-  const g = useRef<Group>(null)
-  useFrame((_, dt) => {
-    if (g.current) g.current.rotation.y += dt * 0.3
-  })
-  return (
-    <group position={[x, 0, z]}>
-      <mesh position={[0, 0.55, 0]} castShadow>
-        <cylinderGeometry args={[0.3, 0.5, 1.1, 12]} />
-        <meshStandardMaterial color="#3a2c22" />
-      </mesh>
-      <group ref={g} position={[0, 1.6, 0]} rotation={[0.4, 0, 0]}>
-        <mesh castShadow>
-          <sphereGeometry args={[0.6, 32, 24]} />
-          <meshStandardMaterial color="#2a3a6a" emissive="#1a2a5a" emissiveIntensity={0.6} metalness={0.3} roughness={0.4} />
-        </mesh>
-        <mesh>
-          <sphereGeometry args={[0.62, 16, 12]} />
-          <meshBasicMaterial color="#ffd27a" wireframe transparent opacity={0.5} />
-        </mesh>
-        <mesh>
-          <torusGeometry args={[0.72, 0.03, 6, 48]} />
-          <meshStandardMaterial color="#c99a52" metalness={0.8} />
-        </mesh>
-      </group>
-    </group>
-  )
-}
 
-function EspaceEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
+function EspaceEnv({ unlocked }: { tex: Texture; unlocked: boolean[] }) {
   const floor = useMemo(espaceFloor, [])
   return (
     <group>
@@ -740,25 +562,14 @@ function EspaceEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
       </mesh>
       <StarDome r={12} />
       <HangingPlanets />
-      <CelestialGlobe x={-5} z={2} />
-      <Orrery x={-7} z={-4} />
-      <Telescope x={6} z={2} rot={2.4} />
-      {/* big telescope on a stepped platform */}
-      <group position={[0, 0, -5]}>
-        {[0, 1, 2].map((k) => (
-          <mesh key={k} position={[0, 0.15 + k * 0.3, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[2.2 - k * 0.5, 2.3 - k * 0.5, 0.3, 32]} />
-            <meshStandardMaterial color="#c9b48a" roughness={0.5} />
-          </mesh>
-        ))}
-        <group position={[0, 0.9, 0]}>
-          <Telescope x={0} z={0} scale={1.7} rot={1.2} />
-        </group>
-      </group>
+      <ImageProp name="espace-0-globe" height={2.5} depth={0.65} position={[-5, 0, 2]} />
+      <ImageProp name="espace-1-orrery" height={2.5} depth={0.4} position={[-7, 0, -4]} />
+      <ImageProp name="espace-2-telescope" height={2.9} depth={0.18} position={[6, 0, 2]} />
+      <ImageProp name="espace-3-big-telescope" height={4.6} depth={0.7} position={[0, 0, -5]} />
       <Telescope x={8.5} z={-4} scale={0.8} rot={2} />
       <Telescope x={-9} z={1} scale={0.8} rot={-0.4} />
       <Person x={4} z={4.5} rot={2.4} coat="#2a3460" />
-      <Window2046 tex={tex} x={0} z={-11.4} y={4} unlocked={unlocked[4]} />
+      <ImageProp name="espace-4-sun" mode="face" height={4} position={[0, 2.2, -11]} color={unlocked[4] ? '#ffffff' : '#4a4650'} />
       <Sparkles count={100} scale={[20, 8, 20]} position={[0, 4, 0]} size={2.5} speed={0.2} color="#cfe0ff" />
     </group>
   )
@@ -801,63 +612,6 @@ const societeFloor = () =>
     }
   })
 
-function DataSpiral({ x, z }: { x: number; z: number }) {
-  const g = useRef<Group>(null)
-  useFrame((s) => {
-    g.current?.children.forEach((c, i) => {
-      c.rotation.y = s.clock.elapsedTime * (0.3 + i * 0.12) * (i % 2 ? -1 : 1)
-      c.position.y = 1 + i * 0.75 + Math.sin(s.clock.elapsedTime + i) * 0.08
-    })
-  })
-  return (
-    <group position={[x, 0, z]}>
-      <group ref={g}>
-        {Array.from({ length: 6 }, (_, i) => (
-          <mesh key={i} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[1.8 - i * 0.18, 0.04, 6, 64, Math.PI * 1.6]} />
-            <meshBasicMaterial color={i % 2 ? '#7cf0ff' : '#b8fbff'} transparent opacity={0.85} toneMapped={false} />
-          </mesh>
-        ))}
-      </group>
-      <mesh position={[0, 2.6, 0]}>
-        <cylinderGeometry args={[0.05, 1.6, 5, 24, 1, true]} />
-        <meshBasicMaterial color="#7cf0ff" transparent opacity={0.06} blending={AdditiveBlending} side={DoubleSide} depthWrite={false} />
-      </mesh>
-      <pointLight color="#7cf0ff" intensity={10} distance={8} position={[0, 2.5, 0]} />
-    </group>
-  )
-}
-
-function HoloOrb({ x, z }: { x: number; z: number }) {
-  const g = useRef<Group>(null)
-  useFrame((_, dt) => {
-    if (g.current) {
-      g.current.rotation.y += dt * 0.7
-      g.current.rotation.x += dt * 0.25
-    }
-  })
-  return (
-    <group position={[x, 0, z]}>
-      <mesh position={[0, 0.2, 0]}>
-        <cylinderGeometry args={[0.7, 0.85, 0.4, 32]} />
-        <meshStandardMaterial color="#1a2236" metalness={0.7} roughness={0.3} />
-      </mesh>
-      <group ref={g} position={[0, 2, 0]}>
-        {[0, 1, 2].map((i) => (
-          <mesh key={i} rotation={[i * 1.05, i * 0.6, 0]}>
-            <torusGeometry args={[0.9, 0.03, 6, 48]} />
-            <meshBasicMaterial color="#ff9ae0" toneMapped={false} />
-          </mesh>
-        ))}
-        <mesh>
-          <sphereGeometry args={[0.35, 24, 16]} />
-          <meshBasicMaterial color="#ffd0f2" toneMapped={false} />
-        </mesh>
-      </group>
-      <pointLight color="#ff9ae0" intensity={8} distance={6} position={[0, 2, 0]} />
-    </group>
-  )
-}
 
 function ScreenWall({ x, z, rot, hue }: { x: number; z: number; rot: number; hue: number }) {
   const texes = useMemo(() => [screenTex(hue, 0), screenTex(hue + 40, 1), screenTex(hue - 30, 0), screenTex(hue + 80, 1)], [hue])
@@ -873,36 +627,9 @@ function ScreenWall({ x, z, rot, hue }: { x: number; z: number; rot: number; hue
   )
 }
 
-function LightCircle({ x, z }: { x: number; z: number }) {
-  const g = useRef<Group>(null)
-  useFrame((s) => {
-    g.current?.children.forEach((c, i) => {
-      const k = ((s.clock.elapsedTime * 0.35 + i / 4) % 1) * 1.2 + 0.4
-      c.scale.setScalar(k)
-      ;((c as Mesh).material as { opacity: number }).opacity = 0.9 * (1.6 - k) / 1.2
-    })
-  })
-  return (
-    <group position={[x, 0.04, z]} rotation={[-Math.PI / 2, 0, 0]}>
-      <mesh>
-        <ringGeometry args={[1.4, 1.5, 64]} />
-        <meshBasicMaterial color="#7cf0ff" toneMapped={false} />
-      </mesh>
-      <group ref={g}>
-        {[0, 1, 2, 3].map((i) => (
-          <mesh key={i}>
-            <ringGeometry args={[1, 1.06, 64]} />
-            <meshBasicMaterial color="#b8fbff" transparent opacity={0.6} toneMapped={false} />
-          </mesh>
-        ))}
-      </group>
-    </group>
-  )
-}
 
 function SocieteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
   const floor = useMemo(societeFloor, [])
-  const archive = useMemo(() => [screenTex(30, 0), screenTex(200, 1), screenTex(120, 0)], [])
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 4]} receiveShadow>
@@ -921,27 +648,14 @@ function SocieteEnv({ tex, unlocked }: { tex: Texture; unlocked: boolean[] }) {
         <planeGeometry args={[22, 0.08]} />
         <meshBasicMaterial color="#7cf0ff" toneMapped={false} />
       </mesh>
-      {/* archive gallery: framed pictures on the left wall */}
-      <group position={[-10.9, 0, 2]} rotation={[0, Math.PI / 2, 0]}>
-        {[-1.6, 0, 1.6].map((dx, i) => (
-          <group key={dx} position={[dx, 2, 0]}>
-            <mesh position={[0, 0, -0.02]}>
-              <planeGeometry args={[1.4, 1.1]} />
-              <meshStandardMaterial color="#e8dcc0" />
-            </mesh>
-            <mesh>
-              <planeGeometry args={[1.2, 0.9]} />
-              <meshBasicMaterial map={archive[i]} toneMapped={false} />
-            </mesh>
-          </group>
-        ))}
-        <pointLight color="#ffe7c0" intensity={5} distance={5} position={[0, 2.5, 1.5]} />
-      </group>
-      <HoloOrb x={-6} z={-3} />
-      <ScreenWall x={10.9} z={-1} rot={-Math.PI / 2} hue={190} />
+      {/* archive gallery on the left wall */}
+      <ImageProp name="societe-0-archive" height={2.2} depth={0.15} position={[-9.6, 0.6, 2]} />
+      <pointLight color="#ffe7c0" intensity={5} distance={5} position={[-9.4, 2.5, 2]} />
+      <ImageProp name="societe-1-holo" mode="face" height={3.4} position={[-6, 0, -3]} />
+      <ImageProp name="societe-2-screens" height={2.8} depth={0.12} position={[9.6, 0.5, -1]} />
       <ScreenWall x={-3} z={-7.9} rot={0} hue={300} />
-      <LightCircle x={3} z={3} />
-      <DataSpiral x={4} z={-5.5} />
+      <ImageProp name="societe-3-circle" mode="face" height={3} position={[3, -0.2, 3]} />
+      <ImageProp name="societe-4-spiral" mode="face" height={5.8} position={[4, 0, -5.5]} />
       {/* display cases */}
       {[
         [-8, 5],
@@ -1060,9 +774,9 @@ export const THEMES: Record<string, Theme> = {
     size: 14,
     light: 0.8,
     exhibits: [
-      { x: -10.4, z: 2, top: 3 },
+      { x: -9.6, z: 2, top: 3 },
       { x: -6, z: -3, top: 3 },
-      { x: 10.4, z: -1, top: 3.5 },
+      { x: 9.6, z: -1, top: 3.5 },
       { x: 3, z: 3, top: 0.4 },
       { x: 4, z: -5.5, top: 5.6 },
     ],
