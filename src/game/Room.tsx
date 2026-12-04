@@ -3,7 +3,7 @@ import { useSettings } from '../lib/settings'
 import credits from '../content/credits.json'
 import type { Action } from '../engine/gameState'
 import type { Choice, ChoiceId, Room as RoomData, RoomProgress } from '../engine/types'
-import { currentVariant, doorStates, prevGoodFor, resolveEnding, resolvePath, score } from '../engine/resolve'
+import { canEnter, currentVariant, doorStates, prevGoodFor, resolveEnding, resolvePath, score } from '../engine/resolve'
 import { GlitchText } from '../components/GlitchText'
 import { Burst, shockScreen } from '../components/Burst'
 import { getChoiceStats, saveChoice, saveRun } from '../lib/supabase'
@@ -60,15 +60,36 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
   const [mode, setMode] = useState<Mode>({ kind: 'explore' })
   const [title, setTitle] = useState(true)
   const states = doorStates(progress)
+  // The next point the progression allows (chronological), or -1 when the room is complete.
   const next = states.findIndex((s) => s === 'open')
+  const [refusal, setRefusal] = useState<{ n: number; text: string } | null>(null)
+  useEffect(() => {
+    if (!refusal) return
+    const t = window.setTimeout(() => setRefusal(null), 5000)
+    return () => window.clearTimeout(t)
+  }, [refusal])
 
   useEffect(() => {
     const t = window.setTimeout(() => setTitle(false), 3200)
     return () => window.clearTimeout(t)
   }, [room.id])
 
+  const pointName = (i: number) => {
+    const label = scene.objects?.[OBJECT_KEYS[i]]?.label ?? 'ce souvenir'
+    return `${label.toLowerCase()} (${i === 0 ? '2006 – 2026' : i === 4 ? '2046' : room.doors[i - 1].year})`
+  }
+
+  /** Every entry into a point goes through here: future points are refused until their prerequisites are done. */
   const open = (i: number) => {
-    if (states[i] === 'locked') return sfx.bad()
+    if (!canEnter(progress, i)) {
+      sfx.bad()
+      setRefusal((r) => ({
+        n: (r?.n ?? 0) + 1,
+        text: `Ce souvenir est encore verrouillé. Les souvenirs se restaurent dans l'ordre : va d'abord vers ${pointName(next)}.`,
+      }))
+      return
+    }
+    setRefusal(null)
     if (i === 0) setMode({ kind: 'intro', step: 0 })
     else if (i <= 3) {
       // Already restored: show the future chosen back then, without changing it.
@@ -126,7 +147,9 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
 
   if (mode.kind === 'explore') {
     const nextLabel = next >= 0 ? scene.objects?.[OBJECT_KEYS[next]]?.label : null
-    narration = title ? null : (
+    narration = title ? null : refusal ? (
+      <Narration compact key={`refusal-${refusal.n}`} speaker="Mémo, l’archiviste" text={refusal.text} />
+    ) : (
       <Narration
         compact
         key={`explore-${next}`}
@@ -237,7 +260,7 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
         id: String(i),
         x: spot.x,
         y: spot.y,
-        label: `${spot.label} · ${i === 0 ? '2006 – 2026' : i === 4 ? '2046' : room.doors[i - 1].year}`,
+        label: `${i === next ? (next === 0 && !progress.introDone ? 'COMMENCE ICI · ' : 'SUIVANT · ') : ''}${spot.label} · ${i === 0 ? '2006 – 2026' : i === 4 ? '2046' : room.doors[i - 1].year}`,
         state: st === 'locked' ? ('locked' as const) : st === 'done' ? ('done' as const) : i === next ? ('next' as const) : ('open' as const),
       },
     ]
@@ -251,6 +274,9 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
             roomId={room.id}
             roomColor={room.color}
             states={spots.map((x) => x.state)}
+            tags={spots.map((x, i) =>
+              x.state === 'next' ? (next === 0 && !progress.introDone ? 'COMMENCE ICI' : 'SUIVANT') : x.state === 'done' ? '✓' : x.state === 'locked' ? '🔒' : i === next ? 'SUIVANT' : null,
+            )}
             nearIndex={nearIndex}
             focusIndex={mode.kind === 'explore' ? null : focusKey === 'intro' ? 0 : focusKey === 'ending' ? 4 : Number(focusKey) + 1}
             grade={grade}
@@ -287,6 +313,7 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
           )}
         </SceneView>
       )}
+      {mode.kind === 'explore' && next === -1 && !title && <p className="room-complete">✦ Salle terminée · tous les souvenirs sont restaurés</p>}
       {title && mode.kind === 'explore' && <ChapterTitle kicker="Salle" title={room.title} sub={room.tagline} />}
       {mode.kind === 'future' && mode.chosen?.good && (
         <div className="room-burst">

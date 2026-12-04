@@ -23,6 +23,8 @@ export interface Variant {
 
 export interface Door {
   year: number
+  /** Tie-breaker when two decision points share the same year (lower first). */
+  order?: number
   variants: Variant[]
 }
 

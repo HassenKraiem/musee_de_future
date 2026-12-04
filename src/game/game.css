@@ -1342,3 +1342,68 @@ html.reduced-motion .portal-swirl {
 @keyframes film-in {
   from { opacity: 0; transform: translateX(-50%) scale(0.92); filter: brightness(2) blur(6px); }
 }
+
+/* ---------- Progression labels above exhibits (3D) ---------- */
+.mk-tag {
+  display: inline-block;
+  white-space: nowrap;
+  font: 700 0.78rem var(--serif-display);
+  letter-spacing: 0.14em;
+  padding: 0.28rem 0.7rem;
+  border-radius: 3px;
+  user-select: none;
+}
+.mk-tag--next {
+  color: var(--ink);
+  background: linear-gradient(180deg, #f6d9a0, #c99a52);
+  border: 1px solid #6b4a1f;
+  box-shadow: 0 0 0 0 rgba(255, 210, 130, 0.6), 0 6px 16px rgba(0, 0, 0, 0.45);
+  animation: mk-pulse 2s ease-out infinite;
+}
+@keyframes mk-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 210, 130, 0.65), 0 6px 16px rgba(0, 0, 0, 0.45); }
+  100% { box-shadow: 0 0 0 14px rgba(255, 210, 130, 0), 0 6px 16px rgba(0, 0, 0, 0.45); }
+}
+.mk-tag--done {
+  color: #0b2a28;
+  background: #7cf0e0;
+  border-radius: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+.mk-tag--locked {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  padding: 0.15rem 0.3rem;
+  background: rgba(20, 16, 12, 0.55);
+  opacity: 0.6;
+}
+.mk-tag--open {
+  color: var(--gold-hi);
+  background: rgba(24, 15, 8, 0.7);
+  border: 1px solid var(--gold);
+}
+html.reduced-motion .mk-tag--next { animation: none; }
+
+.room-complete {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 11;
+  transform: translateX(-50%);
+  margin: 0;
+  font: 700 0.95rem var(--serif-display);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f6d9a0, #c99a52);
+  border: 1px solid #6b4a1f;
+  border-radius: 3px;
+  padding: 0.6rem 1.2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
