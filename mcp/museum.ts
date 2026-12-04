@@ -148,7 +148,7 @@ export async function recentGallery(env: Env, limit = 8) {
         room: r?.title ?? x.room_id,
         ending: r?.endings.find((e) => e.id === x.ending_id)?.title ?? x.ending_id,
         score: x.score,
-        played_from: x.source ?? 'web',
+        played_from: x.source ?? 'inconnu',
         at: x.created_at,
       }
     }),
