@@ -4,11 +4,12 @@ import { getProgress, useGame } from './engine/gameState'
 import { resolveEnding } from './engine/resolve'
 import { useSettings } from './lib/settings'
 import { sfx, startAmbient, stopAmbient } from './lib/sound'
+import { Curator } from './components/Curator'
+import { PublicGallery } from './components/PublicGallery'
 import { SettingsPanel } from './components/SettingsPanel'
 import { Prologue } from './game/Prologue'
 import { Lobby } from './game/Lobby'
 import { Room } from './game/Room'
-import { getRecentRuns, subscribeGallery, supabase, type GalleryEntry } from './lib/supabase'
 
 const INTRO_KEY = 'musee-des-futurs:intro-seen'
 
@@ -25,22 +26,17 @@ type View = { screen: 'prologue' } | { screen: 'lobby' } | { screen: 'room'; roo
 export default function App() {
   const [state, dispatch] = useGame()
   const { settings, update } = useSettings()
-  const [view, setView] = useState<View>(() => (introSeen() ? { screen: 'lobby' } : { screen: 'prologue' }))
+  // /ai (the link given to the jury) or ?ia=1: straight to the hall, no intro, with the AI curator open.
+  const iaLink = /^\/ai\/?$/.test(window.location.pathname) || new URLSearchParams(window.location.search).has('ia')
+  const [view, setView] = useState<View>(() => (introSeen() || iaLink ? { screen: 'lobby' } : { screen: 'prologue' }))
   const [entering, setEntering] = useState<string | null>(null)
   const [fade, setFade] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [galleryOpen, setGalleryOpen] = useState(false)
+  const [curatorOpen, setCuratorOpen] = useState(iaLink)
   // Reset confirmation (game-styled), and a counter that remounts the room after a room reset.
   const [confirm, setConfirm] = useState<null | 'room' | 'all'>(null)
   const [roomRun, setRoomRun] = useState(0)
-  const [recent, setRecent] = useState<GalleryEntry[]>([])
-
-  // Live feed of other visitors' 2046 futures (Supabase, optional: hidden when not configured).
-  useEffect(() => {
-    if (!galleryOpen || !supabase) return
-    getRecentRuns(6).then(setRecent)
-    return subscribeGallery((run) => setRecent((r) => [run, ...r].slice(0, 6)))
-  }, [galleryOpen])
 
   // Browsers only allow audio after a user gesture.
   useEffect(() => {
@@ -84,7 +80,7 @@ export default function App() {
         <h1 className="sr-only">Le Musée des Futurs, un jeu narratif</h1>
         {view.screen === 'prologue' && <Prologue onDone={endPrologue} />}
         {view.screen === 'lobby' && (
-          <Lobby progress={state.progress} entering={entering} onEnter={(id) => go({ screen: 'room', roomId: id }, id)} />
+          <Lobby progress={state.progress} entering={entering} skipTitle={iaLink} onEnter={(id) => go({ screen: 'room', roomId: id }, id)} />
         )}
         {view.screen === 'room' && (
           <Room
@@ -120,6 +116,9 @@ export default function App() {
             </button>
           )}
           <span className="hud2-right">
+            <button className="hud2-btn hud2-ai" onClick={() => setCuratorOpen((o) => !o)} aria-pressed={curatorOpen} aria-label="Conservateur IA" title="Conservateur IA">
+              <span aria-hidden="true">✦</span> IA
+            </button>
             <button
               className="hud2-icon"
               onClick={() => update({ sound: !settings.sound })}
@@ -134,6 +133,8 @@ export default function App() {
           </span>
         </nav>
       )}
+
+      {curatorOpen && view.screen !== 'prologue' && <Curator onClose={() => setCuratorOpen(false)} />}
 
       {fade && <div className="scene-fade" aria-hidden="true" />}
 
@@ -153,23 +154,7 @@ export default function App() {
                 )
               })}
             </ul>
-            {recent.length > 0 && (
-              <>
-                <h3 className="g2-live">En direct : les futurs des autres visiteurs</h3>
-                <ul aria-live="polite">
-                  {recent.map((run) => {
-                    const room = ROOMS.find((r) => r.id === run.room_id)
-                    const end = room?.endings.find((e) => e.id === run.ending_id)
-                    return (
-                      <li key={run.id} className="g2-other">
-                        <span className="g2-room">{room?.title ?? run.room_id}</span>
-                        <span className="g2-end">{end?.title ?? run.ending_id}</span>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </>
-            )}
+            <PublicGallery />
             <div className="narr-actions">
               <button className="narr-btn narr-btn--danger" onClick={() => setConfirm('all')}>
                 ↺ Nouvelle partie

@@ -51,3 +51,9 @@ begin
   alter publication supabase_realtime add table public.runs;
 exception when duplicate_object then null;
 end $$;
+
+-- Where a run was played: 'web' (the game), 'terminal' (curl version, see terminal/)
+-- or 'mcp' (an AI assistant through the MCP server, see mcp/ and api/mcp.ts). Safe to run again.
+alter table public.runs add column if not exists source text;
+alter table public.runs drop constraint if exists runs_source_check;
+alter table public.runs add constraint runs_source_check check (source in ('web', 'terminal', 'mcp'));

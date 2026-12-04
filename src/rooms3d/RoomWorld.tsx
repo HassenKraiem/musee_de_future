@@ -49,7 +49,8 @@ function Scene(props: Props) {
   tex.colorSpace = SRGBColorSpace
   const exitPos = useMemo(() => standPoint(theme.exit[0], theme.exit[1], 0), [theme])
   const points = useMemo(() => [...theme.exhibits.map((e) => standPoint(e.x, e.z)), exitPos], [theme, exitPos])
-  const focus = props.focusIndex !== null ? focusOn(theme.exhibits[props.focusIndex].x, theme.exhibits[props.focusIndex].z, theme.exhibits[props.focusIndex].top) : null
+  const focused = props.focusIndex !== null ? theme.exhibits[props.focusIndex] : null
+  const focus = focused ? focusOn(focused.x, focused.z, focused.top, props.focusIndex === theme.exhibits.length - 1) : null
   const unlocked = props.states.map((s) => s !== 'locked')
   const Env = theme.Env
 

@@ -87,6 +87,8 @@ export function Narration({
 }) {
   const { settings } = useSettings()
   const { shown, done, skip } = useTypewriter(text, settings.reducedMotion)
+  // Hint bubbles (compact) can be dismissed; a new hint (new key) shows again.
+  const [closed, setClosed] = useState(false)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -101,9 +103,23 @@ export function Narration({
     return () => window.removeEventListener('keydown', onKey)
   }, [done, skip, onNext, compact])
 
+  if (closed) return null
   return (
     <section className={`narr ${compact ? 'narr--top' : ''}`} aria-live="polite" onClick={() => !done && skip()}>
       <div className="narr-frame">
+        {compact && (
+          <button
+            className="narr-close"
+            onClick={(e) => {
+              e.stopPropagation()
+              setClosed(true)
+            }}
+            aria-label="Masquer ce message"
+            title="Masquer"
+          >
+            ✕
+          </button>
+        )}
         <p className="narr-speaker">
           <span className="narr-seal" aria-hidden="true" />
           {speaker}
