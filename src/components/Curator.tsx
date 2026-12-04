@@ -47,7 +47,10 @@ export function Curator({ onClose }: { onClose: () => void }) {
   const [exhibited, setExhibited] = useState<string[]>([])
   const end = useRef<HTMLDivElement>(null)
 
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [messages, busy])
+  // Block body on purpose: some browsers return a Promise from scrollIntoView, and an effect must not return one.
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end' })
+  }, [messages, busy])
 
   const ask = async (question: string) => {
     const q = question.trim()
