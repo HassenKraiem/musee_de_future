@@ -1,6 +1,5 @@
 // Vercel Routing Middleware: terminal clients (curl, wget…) get the text version of the museum,
 // browsers fall through to the normal Vite site. See terminal/handler.ts.
-import { next } from '@vercel/functions'
 import { handleTerminal } from './terminal/handler'
 
 export const config = {
@@ -8,6 +7,15 @@ export const config = {
   matcher: ['/((?!api/|assets/|images/|scenes/|cinematics/|favicon).*)'],
 }
 
+// Same as `next()` from @vercel/functions, inlined: that package's entry pulls Node-only modules into the Edge bundle.
+const next = () => new Response(null, { headers: { 'x-middleware-next': '1' } })
+
 export default async function middleware(request: Request) {
-  return (await handleTerminal(request, process.env)) ?? next()
+  try {
+    return (await handleTerminal(request, process.env)) ?? next()
+  } catch (e) {
+    // Never take the site down: on any terminal-version error, serve the normal page.
+    console.error(e)
+    return next()
+  }
 }
