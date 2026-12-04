@@ -1465,7 +1465,12 @@ html.reduced-motion .mk-tag--next { animation: none; }
 .curator-sub {
   flex: 1;
   font-size: 0.72rem;
-  opacity: 0.7;
+  color: var(--gold-hi);
+  opacity: 0.8;
+}
+.curator-sub:hover,
+.curator-sub:focus-visible {
+  opacity: 1;
 }
 .curator-head .hud2-icon {
   width: 32px;

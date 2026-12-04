@@ -170,5 +170,46 @@ export function createMcpServer(env: Env, client: string) {
       }),
   )
 
+  // Ready-made prompts: clients like Claude Desktop list them, so a first-time user (or a jury) has nothing to type.
+  const say = (text: string) => ({ messages: [{ role: 'user' as const, content: { type: 'text' as const, text } }] })
+
+  server.registerPrompt(
+    'visite_guidee',
+    { title: 'Visite guidée du musée', description: 'Une visite rapide : les 4 salles, un événement marquant de la frise et ce que les visiteurs ont choisi.' },
+    () =>
+      say(
+        'Fais-moi une visite guidée du Musée des Futurs : présente les 4 salles (list_rooms), raconte-moi un événement marquant de la frise ' +
+          '(search_timeline puis get_event), et dis-moi ce que les vrais visiteurs ont choisi dans une salle (visitor_stats). Sois bref et vivant.',
+      ),
+  )
+
+  server.registerPrompt(
+    'exposer_un_futur',
+    {
+      title: 'Jouer et exposer un futur',
+      description: "Joue une salle selon un style (optimiste, pessimiste…), montre le futur de 2046 obtenu, puis l'expose dans la galerie publique après ton accord.",
+      argsSchema: {
+        salle: z.string().optional().describe('sante, planete, espace ou societe (défaut : planete)'),
+        style: z.string().optional().describe('ex. « le plus optimiste », « les pires choix », « au hasard » (défaut : le plus optimiste)'),
+      },
+    },
+    ({ salle, style }) =>
+      say(
+        `Joue la salle ${salle || 'planete'} du Musée des Futurs en choisissant ${style || 'le futur le plus optimiste'} à chaque porte ` +
+          '(explore_room puis play_future). Raconte-moi les 3 souvenirs et le futur de 2046, puis demande-moi si je veux l’exposer dans la galerie ' +
+          'publique ; si je dis oui, confirme avec le confirm_token et montre-moi la galerie (recent_gallery).',
+      ),
+  )
+
+  server.registerPrompt(
+    'quiz_du_futur',
+    { title: 'Quiz du futur', description: 'Un quiz de 3 questions sur la frise 2006-2046 : vrai fait, recherche, prévision ou fiction ?' },
+    () =>
+      say(
+        "Prépare-moi un quiz de 3 questions à partir de la frise du Musée des Futurs (search_timeline, get_event) : pour chaque événement, " +
+          "je dois deviner s'il est un fait réel, en recherche, une prévision ou une fiction du musée. Pose une question à la fois et corrige-moi.",
+      ),
+  )
+
   return server
 }

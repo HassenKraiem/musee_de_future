@@ -1,9 +1,11 @@
 // End-to-end test of the MCP server with the official client SDK.
-// Usage: node scripts/test-mcp.mjs [url]   (default http://localhost:5173/api/mcp)
+// Usage: node scripts/test-mcp.mjs [url] [--read-only]   (default http://localhost:5173/api/mcp)
+// --read-only skips the confirmed write, so a re-test does not add a real run to the public gallery.
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 
-const url = process.argv[2] ?? 'http://localhost:5173/api/mcp'
+const readOnly = process.argv.includes('--read-only')
+const url = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'http://localhost:5173/api/mcp'
 const client = new Client({ name: 'musee-test', version: '1.0.0' })
 await client.connect(new StreamableHTTPClientTransport(new URL(url)))
 
@@ -26,6 +28,11 @@ const call = async (name, args = {}) => {
 
 const tools = (await client.listTools()).tools.map((t) => t.name)
 check('tools/list has 8 tools', tools.length === 8, tools.join(', '))
+
+const prompts = (await client.listPrompts()).prompts.map((p) => p.name)
+check('prompts/list has the 3 ready-made prompts', ['visite_guidee', 'exposer_un_futur', 'quiz_du_futur'].every((n) => prompts.includes(n)), prompts.join(', '))
+const pr = await client.getPrompt({ name: 'exposer_un_futur', arguments: { salle: 'espace', style: 'les pires choix' } })
+check('getPrompt fills its arguments', pr.messages[0].content.text.includes('salle espace') && pr.messages[0].content.text.includes('les pires choix'))
 
 let r = await call('list_rooms')
 check('list_rooms', !r.error && r.data.rooms.length === 4, r.data.rooms?.map((x) => x.id).join(','))
@@ -68,11 +75,13 @@ check('forged token rejected', r.error)
 r = await call('play_future', { room: 'planete', choices: ['B', 'B', 'B'], confirm_token: `${Date.now() - 1000}.${token.split('.')[1]}` })
 check('expired token rejected', r.error)
 
-r = await call('play_future', { room: 'planete', choices: ['B', 'B', 'B'], confirm_token: token, visitor_name: 'Jury\u0007 <b>NDI</b>' })
-check('play_future confirmed → saved', !r.error && r.data.saved === true, r.data.message)
+if (!readOnly) {
+  r = await call('play_future', { room: 'planete', choices: ['B', 'B', 'B'], confirm_token: token, visitor_name: 'Jury\u0007 <b>NDI</b>' })
+  check('play_future confirmed → saved', !r.error && r.data.saved === true, r.data.message)
 
-r = await call('recent_gallery', { limit: 30 })
-check('gallery shows the AI run', r.data.runs[0]?.played_from === 'mcp' && r.data.runs.length === before + 1, JSON.stringify(r.data.runs[0]))
+  r = await call('recent_gallery', { limit: 30 })
+  check('gallery shows the AI run', r.data.runs[0]?.played_from === 'mcp' && r.data.runs.length === before + 1, JSON.stringify(r.data.runs[0]))
+}
 
 r = await call('play_future', { room: 'planete', choices: ['B', 'B'] })
 check('play_future rejects 2 choices (schema)', r.error, r.text.slice(0, 80))

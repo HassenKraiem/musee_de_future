@@ -1,5 +1,6 @@
 // MCP endpoint (Streamable HTTP, stateless): https://<site>/api/mcp — see README « Serveur MCP ».
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
+import { guideHtml } from '../mcp/guide'
 import { createMcpServer } from '../mcp/server'
 import { clientId, rateLimited } from '../mcp/security'
 
@@ -18,6 +19,9 @@ const json = (status: number, body: unknown) =>
 export default async function handler(request: Request): Promise<Response> {
   const env = process.env as Record<string, string | undefined>
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
+  // A browser opening the endpoint gets the « plug your AI in » guide; other GETs get a short JSON description.
+  if (request.method === 'GET' && request.headers.get('accept')?.includes('text/html'))
+    return new Response(guideHtml(new URL(request.url).origin), { headers: { ...CORS, 'Content-Type': 'text/html; charset=utf-8' } })
   if (request.method === 'GET' && !request.headers.get('accept')?.includes('text/event-stream'))
     return json(200, { name: 'Musée des Futurs — serveur MCP', transport: 'streamable-http', endpoint: new URL(request.url).pathname, docs: 'Voir le README du projet' })
 

@@ -26,12 +26,14 @@ type View = { screen: 'prologue' } | { screen: 'lobby' } | { screen: 'room'; roo
 export default function App() {
   const [state, dispatch] = useGame()
   const { settings, update } = useSettings()
-  const [view, setView] = useState<View>(() => (introSeen() ? { screen: 'lobby' } : { screen: 'prologue' }))
+  // ?ia=1 (link from the MCP guide page): straight to the hall with the AI curator open.
+  const iaLink = new URLSearchParams(window.location.search).has('ia')
+  const [view, setView] = useState<View>(() => (introSeen() || iaLink ? { screen: 'lobby' } : { screen: 'prologue' }))
   const [entering, setEntering] = useState<string | null>(null)
   const [fade, setFade] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [galleryOpen, setGalleryOpen] = useState(false)
-  const [curatorOpen, setCuratorOpen] = useState(false)
+  const [curatorOpen, setCuratorOpen] = useState(iaLink)
 
   // Browsers only allow audio after a user gesture.
   useEffect(() => {

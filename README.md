@@ -96,6 +96,11 @@ live on the web site and in the terminal), and ask the museum's AI curator.
 
 **Endpoint (Streamable HTTP, stateless):** `https://<site>/api/mcp` (local: `http://localhost:5173/api/mcp`)
 
+> **Pour le jury :** ouvrez `https://<site>/api/mcp` dans un navigateur. La page explique comment brancher votre IA
+> en une minute (boutons « Copier »), propose 3 prompts prêts à coller et un lien vers le conservateur IA du site
+> (`https://<site>/?ia=1`) si vous n'avez pas de client MCP sous la main. Le serveur expose aussi 3 prompts MCP
+> (`exposer_un_futur`, `visite_guidee`, `quiz_du_futur`) visibles dans le menu des clients comme Claude Desktop.
+
 ### Connect a client
 
 ```bash
@@ -175,7 +180,8 @@ check runs in parallel with the model to avoid an extra round trip.
 - `mcp/museum.ts`: the museum as plain functions (shared by MCP and the chat), on the same content and engine as the game.
 - `mcp/server.ts`: MCP tool definitions. `mcp/security.ts`: tokens, rate limits, prompt guard. `mcp/groq.ts`: curator + agent.
 - `api/mcp.ts`, `api/ask.ts`: Vercel Edge functions (also served by `npm run dev`).
-- `scripts/test-mcp.mjs [url]`: end-to-end test with the official MCP client (19 checks).
+- `scripts/test-mcp.mjs [url] [--read-only]`: end-to-end test with the official MCP client (tools, prompts, security); `--read-only` skips the real write.
+- `mcp/guide.ts`: the guide page a browser gets on `GET /api/mcp`.
 - `scripts/eval-models.mjs [baseUrl] [rounds]`: the model benchmark (needs `ALLOW_MODEL_OVERRIDE=1` on the dev server).
 
 | Variable | |

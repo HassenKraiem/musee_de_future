@@ -80,7 +80,9 @@ export function Curator({ onClose }: { onClose: () => void }) {
     <aside className="curator" role="dialog" aria-label="Conservateur IA">
       <header className="curator-head">
         <strong>Conservateur IA</strong>
-        <span className="curator-sub">répond avec le contenu du musée</span>
+        <a className="curator-sub" href="/api/mcp" target="_blank" rel="noreferrer">
+          Brancher votre IA (MCP) ↗
+        </a>
         <button className="hud2-icon" onClick={onClose} aria-label="Fermer le conservateur">
           ✕
         </button>
