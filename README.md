@@ -57,7 +57,7 @@ Note: free projects pause after ~1 week of inactivity; the game keeps working if
 ## Terminal version (défi « curl-moi ça »)
 
 The same museum, served as 80-column UTF-8 text to `curl`, `wget`, HTTPie, PowerShell… Browsers still get
-the normal site at the same addresses.
+the normal site at the same addresses. **Step-by-step guide (French, for the jury): [`terminal/README.md`](terminal/README.md).**
 
 ```bash
 curl -sL https://<site>/                       # accueil : propos + commandes
