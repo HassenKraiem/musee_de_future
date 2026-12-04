@@ -382,13 +382,24 @@ export function Player({ start, bounds, obstacles, points, focus, exiting, camUp
   )
 }
 
-/** Camera framing for a story moment on an exhibit at (x, z) with its top at `top`. */
-export function focusOn(x: number, z: number, top: number) {
-  const d = Math.hypot(x, z) || 1
-  const inx = -x / d
-  const inz = -z / d
+/**
+ * Camera framing for a story moment on an exhibit at (x, z) with its top at `top`.
+ * The exhibits are cut-out pictures facing the front of the room (+z), so the camera stands in front of them
+ * (slightly toward the centre to stay clear of the side walls), far enough for tall ones to fit, and looks
+ * low so the exhibit sits above the story box at the bottom of the screen.
+ */
+export function focusOn(x: number, z: number, top: number, back = false) {
+  // The 2046 piece at the back of the room: a closer, higher view that stays in front of the exhibits standing before it.
+  if (back) {
+    const d = Math.hypot(x, z) || 1
+    return {
+      pos: new Vector3(x - (x / d) * 5.2, Math.max(3.2, top + 1.6), z - (z / d) * 5.2 + 1.2),
+      look: new Vector3(x, Math.max(1.2, top * 0.6), z),
+    }
+  }
+  const dist = 4.2 + top * 0.75
   return {
-    pos: new Vector3(x + inx * 5.2, Math.max(3.2, top + 1.6), z + inz * 5.2 + 1.2),
-    look: new Vector3(x, Math.max(1.2, top * 0.6), z),
+    pos: new Vector3(x * 0.82, Math.max(2.4, top * 0.75 + 1), z + dist),
+    look: new Vector3(x, Math.max(0.5, top * 0.32), z),
   }
 }
