@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, useRef } from 'react'
 import { useSettings } from '../lib/settings'
 import credits from '../content/credits.json'
 import type { Action } from '../engine/gameState'
@@ -198,8 +198,9 @@ export function Room({ room, progress, dispatch, onLobby }: Props) {
     const variant = currentVariant(room, progress, mode.idx)
     const prevGood = prevGoodFor(room, progress, mode.idx)
     const filmKey = `${room.id}/${door.year}-${prevGood === null ? 'n' : prevGood ? 'g' : 'b'}`
-    const film = cinematics.available.includes(filmKey)
-      ? `/cinematics/${filmKey}-${mode.chosen ? (mode.chosen.good ? 'success' : 'failure') : 'decision'}.gif`
+    const filmExt = (cinematics.available as Record<string, string>)[filmKey]
+    const film = filmExt
+      ? `/cinematics/${filmKey}-${mode.chosen ? (mode.chosen.good ? 'success' : 'failure') : 'decision'}.${filmExt}`
       : null
     const filmEl = film && (
       <MemoryFilm
@@ -382,8 +383,11 @@ function Ending({
 }) {
   const ending = resolveEnding(room, progress)
   const s = score(room, progress)
+  const saved = useRef(false)
   useEffect(() => {
-    if (progress.endingId) return
+    // Guard: record the ending only once, even if the effect runs twice (React dev mode).
+    if (progress.endingId || saved.current) return
+    saved.current = true
     s === 0 ? sfx.bad() : sfx.reveal()
     dispatch({ type: 'setEnding', roomId: room.id, endingId: ending.id })
     saveRun(room.id, progress.choices, s, ending.id)

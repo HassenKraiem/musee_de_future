@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useSettings } from '../lib/settings'
+import { GlitchVideo } from './GlitchVideo'
 import { sfx } from '../lib/sound'
 import type { Spot } from './scenes'
 
@@ -149,9 +150,21 @@ export function PinnedPhoto({ src, alt, caption }: { src: string; alt: string; c
 
 /** An animated memory scene (GIF) shown above the storyteller box. Restarts whenever the source changes. */
 export function MemoryFilm({ src, alt }: { src: string; alt: string }) {
+  const { settings } = useSettings()
+  const video = /\.(mp4|webm)$/i.test(src)
   return (
     <figure className="film" key={src}>
-      <img src={src} alt={alt} />
+      {video ? (
+        // Live glitch layer over the video (files untouched); muted so browsers allow autoplay.
+        <GlitchVideo
+          src={src}
+          label={alt}
+          kind={/-success\./.test(src) ? 'success' : /-failure\./.test(src) ? 'failure' : 'decision'}
+          calm={settings.reducedMotion}
+        />
+      ) : (
+        <img src={src} alt={alt} />
+      )}
     </figure>
   )
 }
