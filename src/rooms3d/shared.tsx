@@ -351,7 +351,6 @@ export function Player({ start, bounds, obstacles, points, focus, exiting, camUp
     if (best !== nearRef.current) {
       nearRef.current = best
       onNear(best)
-      if (best !== null) sfx.hover()
     }
 
     // High-angle follow camera (portrait screens: further back). Story open: frame the exhibit.

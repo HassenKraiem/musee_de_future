@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { glitchBurst, memoryRestored } from '../lib/sound'
 
 export type GlitchKind = 'decision' | 'success' | 'failure'
 
@@ -37,6 +38,8 @@ export function GlitchVideo({ src, label, kind, calm, onError }: Props) {
     let burstUntil = 0
     let nextBurst = performance.now() + 300
     const start = performance.now()
+    let restored = false
+    let openingCrackle = false
 
     const channel = (color: string, dx: number) => {
       tg.globalCompositeOperation = 'source-over'
@@ -55,10 +58,22 @@ export function GlitchVideo({ src, label, kind, calm, onError }: Props) {
       // How strong the glitch is right now.
       let level = 0
       if (!calm) {
-        if (kind === 'success') level = Math.max(0, 1 - t / 1.1)
+        if (kind === 'success') {
+          level = Math.max(0, 1 - t / 1.1)
+          // Sound: a crackle as the memory opens, then a chime when it comes into focus.
+          if (!openingCrackle && v.currentTime > 0) {
+            openingCrackle = true
+            glitchBurst(1)
+          }
+          if (!restored && openingCrackle && level === 0) {
+            restored = true
+            memoryRestored()
+          }
+        }
         if (now > nextBurst) {
           const dur = kind === 'decision' ? 220 + Math.random() * 380 : 120 + Math.random() * 220
           burstUntil = now + dur
+          if (!v.paused && !v.ended) glitchBurst(kind === 'decision' ? 0.7 : 0.55, kind === 'failure')
           nextBurst = burstUntil + (kind === 'decision' ? 200 + Math.random() * 500 : kind === 'failure' ? 700 + Math.random() * 1400 : 1e9)
         }
         if (now < burstUntil) level = Math.max(level, kind === 'decision' ? 0.85 : 0.6)

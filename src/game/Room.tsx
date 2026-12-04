@@ -8,7 +8,7 @@ import { GlitchText } from '../components/GlitchText'
 import { Burst, shockScreen } from '../components/Burst'
 import { getChoiceStats, saveChoice, saveRun } from '../lib/supabase'
 import { useNarration } from '../lib/speech'
-import { sfx } from '../lib/sound'
+import { objectSound, sfx, startRoomAmbience, type ObjectSound } from '../lib/sound'
 import { SceneView } from './SceneView'
 import { ChapterTitle, MemoryFilm, Narration, PinnedPhoto } from './ui'
 import cinematics from '../content/cinematics.json'
@@ -16,6 +16,14 @@ import { Explorer, type ExplorerSpot } from './Explorer'
 import { roomScene, type Grade } from './scenes'
 
 const RoomWorld = lazy(() => import('../rooms3d/RoomWorld'))
+
+/** Sound of each exhibit (story order: history, 2030, 2035, 2040, 2046). */
+const OBJECT_SOUNDS: Record<string, ObjectSound[]> = {
+  sante: ['book', 'tank', 'dna', 'body', 'window'],
+  planete: ['tree', 'flowers', 'jungle', 'pond', 'window'],
+  espace: ['globe', 'orrery', 'telescope', 'bigTelescope', 'sun'],
+  societe: ['archive', 'holo', 'screens', 'circle', 'spiral'],
+}
 const EXIT = 5
 
 type Mode =
@@ -59,6 +67,9 @@ export function Room({ room, progress, dispatch, onLobby, resetToken }: Props) {
   const [nearIndex, setNearIndex] = useState<number | null>(null)
   const [activateRequest, setActivateRequest] = useState(0)
   const [exiting, setExiting] = useState(false)
+
+  // Room atmosphere (soft background events), stopped when leaving the room.
+  useEffect(() => startRoomAmbience(room.id), [room.id])
   const [mode, setMode] = useState<Mode>({ kind: 'explore' })
   useEffect(() => {
     if (resetToken) setMode({ kind: 'explore' })
@@ -289,7 +300,12 @@ export function Room({ room, progress, dispatch, onLobby, resetToken }: Props) {
             glitch={glitch}
             exiting={exiting}
             activateRequest={activateRequest}
-            onNear={setNearIndex}
+            onNear={(i) => {
+              setNearIndex(i)
+              // Each exhibit has its own sound when the traveller walks up to it (dull thud if locked).
+              if (i === EXIT) objectSound('portal')
+              else if (i !== null) objectSound(OBJECT_SOUNDS[room.id]?.[i] ?? 'holo', states[i] === 'locked')
+            }}
             onActivate={activate}
           />
           {mode.kind === 'explore' && nearIndex !== null && !exiting && (

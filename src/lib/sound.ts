@@ -170,3 +170,131 @@ export function stopAmbient() {
   ambient?.stop()
   ambient = null
 }
+
+// ---------------------------------------------------------------------------
+// Glitch sounds (synced with the video glitch bursts) and room object sounds
+// ---------------------------------------------------------------------------
+
+let lastGlitch = 0
+
+/** Digital crackle for a visual glitch burst. `level` 0..1; `cold` = failure (lower, harsher). Rate-limited. */
+export function glitchBurst(level: number, cold = false) {
+  const a = audio()
+  if (!a) return
+  const now = performance.now()
+  if (now - lastGlitch < 140) return
+  lastGlitch = now
+  const n = 2 + Math.round(level * 4)
+  for (let i = 0; i < n; i++) {
+    const d = i * (0.025 + Math.random() * 0.03)
+    noise(0.03 + Math.random() * 0.05, { delay: d, from: (cold ? 600 : 1800) + Math.random() * 3500, gain: 0.05 + level * 0.07, q: 10 })
+    if (Math.random() < 0.5) tone((cold ? 90 : 180) + Math.random() * 400, 0.03, { type: 'square', gain: 0.02 + level * 0.02, delay: d })
+  }
+  if (level > 0.6) tone(cold ? 55 : 110, 0.12, { type: 'sawtooth', gain: 0.03, slideTo: cold ? 40 : 70 })
+}
+
+/** The memory comes back into focus (end of a success glitch). */
+export function memoryRestored() {
+  ;[784, 1175, 1568].forEach((f, i) => tone(f, 0.5, { type: 'sine', gain: 0.045, delay: i * 0.07 }))
+}
+
+export type ObjectSound =
+  | 'book' | 'tank' | 'dna' | 'body' | 'window'
+  | 'tree' | 'flowers' | 'jungle' | 'pond'
+  | 'globe' | 'orrery' | 'telescope' | 'bigTelescope' | 'sun'
+  | 'archive' | 'holo' | 'screens' | 'circle' | 'spiral' | 'portal'
+
+/** A short sound for an exhibit, played when the traveller walks up to it. */
+export function objectSound(kind: ObjectSound, locked = false) {
+  if (locked) {
+    tone(140, 0.18, { type: 'triangle', gain: 0.05, slideTo: 110 })
+    return
+  }
+  switch (kind) {
+    case 'book':
+    case 'archive':
+      for (let i = 0; i < 3; i++) noise(0.12, { delay: i * 0.09, from: 2500, to: 5000, gain: 0.05, q: 0.7 })
+      break
+    case 'tank':
+    case 'body':
+      for (let i = 0; i < 6; i++) tone(500 + Math.random() * 700, 0.08, { type: 'sine', gain: 0.04, delay: i * 0.07, slideTo: 1400 + Math.random() * 600 })
+      break
+    case 'dna':
+      ;[523, 659, 784, 988, 1175].forEach((f, i) => tone(f, 0.4, { type: 'sine', gain: 0.035, delay: i * 0.06 }))
+      break
+    case 'window':
+    case 'sun':
+      tone(220, 1.2, { type: 'sine', gain: 0.05, slideTo: 330 })
+      tone(330, 1.2, { type: 'sine', gain: 0.035, delay: 0.1, slideTo: 495 })
+      break
+    case 'tree':
+    case 'jungle':
+      noise(0.6, { from: 1200, to: 3000, gain: 0.06, q: 0.5 })
+      ;[2400, 2900, 2600].forEach((f, i) => tone(f, 0.07, { type: 'sine', gain: 0.03, delay: 0.25 + i * 0.09, slideTo: f * 1.3 }))
+      break
+    case 'flowers':
+      ;[1047, 1319, 1568].forEach((f, i) => tone(f, 0.35, { type: 'triangle', gain: 0.03, delay: i * 0.08 }))
+      break
+    case 'pond':
+      tone(1400, 0.15, { type: 'sine', gain: 0.06, slideTo: 500 })
+      tone(1100, 0.12, { type: 'sine', gain: 0.04, delay: 0.25, slideTo: 450 })
+      break
+    case 'globe':
+    case 'orrery':
+      for (let i = 0; i < 4; i++) noise(0.02, { delay: i * 0.14, from: 3500, gain: 0.07, q: 6 })
+      tone(880, 0.6, { type: 'sine', gain: 0.03, delay: 0.55 })
+      break
+    case 'telescope':
+    case 'bigTelescope':
+      tone(kind === 'bigTelescope' ? 70 : 110, 0.6, { type: 'sawtooth', gain: 0.025, slideTo: kind === 'bigTelescope' ? 140 : 220 })
+      noise(0.05, { delay: 0.6, from: 2000, gain: 0.05, q: 4 })
+      break
+    case 'holo':
+    case 'circle':
+      tone(300, 0.5, { type: 'sine', gain: 0.04, slideTo: 900 })
+      tone(305, 0.5, { type: 'sine', gain: 0.03, slideTo: 910 })
+      break
+    case 'screens':
+    case 'spiral':
+      for (let i = 0; i < 5; i++) tone(900 + Math.random() * 1500, 0.04, { type: 'square', gain: 0.018, delay: i * 0.06 })
+      break
+    case 'portal':
+      noise(0.7, { from: 300, to: 2500, gain: 0.07, q: 0.8 })
+      tone(150, 0.7, { type: 'sine', gain: 0.04, slideTo: 300 })
+      break
+  }
+}
+
+/** Soft background atmosphere for a themed room: random small events over a low bed. Returns a stop function. */
+export function startRoomAmbience(room: string): () => void {
+  if (!audio()) return () => {}
+  let alive = true
+  const events: Record<string, () => void> = {
+    sante: () => {
+      for (let i = 0; i < 3; i++) tone(400 + Math.random() * 500, 0.06, { type: 'sine', gain: 0.012, delay: i * 0.08, slideTo: 1100 })
+      if (Math.random() < 0.3) tone(1760, 0.05, { type: 'sine', gain: 0.01 })
+    },
+    planete: () => {
+      if (Math.random() < 0.6) [2800, 3300, 3000].forEach((f, i) => tone(f, 0.06, { type: 'sine', gain: 0.012, delay: i * 0.08, slideTo: f * 1.25 }))
+      else noise(1.2, { from: 400, to: 900, gain: 0.025, q: 0.4 })
+    },
+    espace: () => {
+      tone(1800 + Math.random() * 1800, 0.5, { type: 'sine', gain: 0.008 })
+      if (Math.random() < 0.3) tone(55, 2.5, { type: 'sine', gain: 0.02, slideTo: 50 })
+    },
+    societe: () => {
+      for (let i = 0; i < 3; i++) tone(1200 + Math.random() * 1600, 0.03, { type: 'square', gain: 0.007, delay: i * 0.05 })
+    },
+  }
+  const ev = events[room]
+  const loop = () => {
+    if (!alive) return
+    ev?.()
+    window.setTimeout(loop, 1600 + Math.random() * 2600)
+  }
+  const first = window.setTimeout(loop, 1200)
+  return () => {
+    alive = false
+    window.clearTimeout(first)
+  }
+}
