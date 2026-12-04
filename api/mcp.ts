@@ -4,7 +4,7 @@ import { guideHtml } from '../mcp/guide'
 import { createMcpServer } from '../mcp/server'
 import { clientId, rateLimited } from '../mcp/security'
 
-export const config = { runtime: 'edge' }
+// Node.js runtime: the Edge bundler cannot load the MCP SDK's subpath modules.
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -16,7 +16,7 @@ const CORS = {
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
 
-export default async function handler(request: Request): Promise<Response> {
+async function handler(request: Request): Promise<Response> {
   const env = process.env as Record<string, string | undefined>
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   // A browser opening the endpoint gets the « plug your AI in » guide; other GETs get a short JSON description.
@@ -41,3 +41,9 @@ export default async function handler(request: Request): Promise<Response> {
   for (const [k, v] of Object.entries(CORS)) headers.set(k, v)
   return new Response(response.body, { status: response.status, headers })
 }
+
+// Web-standard handlers on the Node.js runtime.
+export const GET = handler
+export const POST = handler
+export const DELETE = handler
+export const OPTIONS = handler

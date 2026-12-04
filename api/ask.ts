@@ -4,11 +4,11 @@ import { MuseumError, playFuture } from '../mcp/museum'
 import { clean, clientId, INJECTION_THRESHOLD, injectionScore, rateLimited } from '../mcp/security'
 import type { ChoiceId } from '../src/engine/types'
 
-export const config = { runtime: 'edge' }
+// Node.js runtime: the Edge bundler cannot load the MCP SDK's subpath modules.
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
-export default async function handler(request: Request): Promise<Response> {
+async function handler(request: Request): Promise<Response> {
   if (request.method !== 'POST') return json(405, { error: 'POST uniquement' })
   const env = process.env as Record<string, string | undefined>
   const client = clientId(request)
@@ -45,3 +45,7 @@ export default async function handler(request: Request): Promise<Response> {
     return json(e instanceof MuseumError ? 400 : 500, { error: e instanceof MuseumError ? e.message : 'Erreur interne du musée.' })
   }
 }
+
+// Web-standard handlers on the Node.js runtime (non-POST methods get the 405 above).
+export const GET = handler
+export const POST = handler
